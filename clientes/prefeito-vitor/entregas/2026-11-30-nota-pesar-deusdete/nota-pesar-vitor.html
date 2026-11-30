@@ -1,37 +1,38 @@
 <!doctype html><meta charset="utf-8"><meta name="tamanho" content="1080x1350"><link rel="stylesheet" href="../../../../ferramentas/fontes.css">
-<!-- Nota de pesar conjunta Vitor e Deni (1080x1350). Dados copiados do convite da Vida Cerimonial. -->
+<!-- Nota de pesar no layout do modelo card-mensagem do Vitor. Dados copiados do convite da Vida Cerimonial. -->
 <style>
-:root{--verde:#015927;--tinta:#1F2A24;--suave:#4A5650}
+:root{--verde:#0AA514;--escuro:#015927;--claro:#7CF07F;--texto:#DDF5E0;--barra:#0AA514}
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1350px;background:#F4F2EE;font-family:Montserrat,sans-serif;color:var(--tinta);position:relative;overflow:hidden}
-.faixa{position:absolute;top:0;left:0;right:0;height:14px;background:#1F2A24}
-.laco{position:absolute;top:0;right:70px;width:44px;height:96px;background:#1F2A24;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
-.topo{position:absolute;top:66px;left:0;right:0;text-align:center}
-.topo h1{font:900 64px/1 Montserrat;letter-spacing:.14em;text-transform:uppercase}
-.topo .linha{width:120px;height:4px;background:var(--verde);margin:22px auto 0}
-.oval{position:absolute;top:190px;left:50%;transform:translateX(-50%);width:300px;height:390px;border-radius:50%;padding:8px;background:#B9B3A8}
-.oval div{width:100%;height:100%;border-radius:50%;background:url(foto-deusdete.jpg) center 30%/cover;filter:grayscale(.15)}
-.nome{position:absolute;top:608px;left:60px;right:60px;text-align:center}
-.nome small{font:600 26px Montserrat;letter-spacing:.2em;color:var(--suave);text-transform:uppercase}
-.nome h2{font:900 50px/1.1 Montserrat;margin-top:10px;text-transform:uppercase}
-.nome .datas{font:600 30px Montserrat;margin-top:14px;color:var(--suave)}
-.texto{position:absolute;top:800px;left:96px;right:96px;text-align:center;font:600 29px/1.45 Montserrat;color:var(--tinta)}
-.info{position:absolute;top:1010px;left:60px;right:60px;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:2px solid #CFCAC0;border-bottom:2px solid #CFCAC0;padding:22px 0}
-.info div{text-align:center;padding:0 14px;font:600 22px/1.35 Montserrat;color:var(--suave)}
-.info div+div{border-left:2px solid #CFCAC0}
-.info b{display:block;font:800 24px Montserrat;color:var(--verde);letter-spacing:.08em;margin-bottom:6px}
-.assina{position:absolute;bottom:40px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:40px}
-.assina img{height:130px}
-.assina span{width:2px;height:90px;background:#CFCAC0}
+body{width:1080px;height:1350px;background:var(--escuro);font-family:Montserrat,sans-serif;color:#fff;position:relative;overflow:hidden}
+.fundo{position:absolute;inset:0 0 700px 0;background:url(foto-deusdete.jpg) center 25%/cover;filter:blur(28px) grayscale(.6) brightness(.55);transform:scale(1.2)}
+.fade{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 10%,var(--escuro) 46%)}
+.selo{position:absolute;top:48px;left:48px;background:#fff;border-radius:24px;padding:10px 22px}
+.selo img{height:150px;display:block}
+.oval{position:absolute;top:56px;right:72px;width:400px;height:530px;border-radius:50%;padding:8px;background:#fff}
+.oval div{width:100%;height:100%;border-radius:50%;background:url(foto-deusdete.jpg) center 30%/cover}
+.nome{position:absolute;top:300px;left:72px;width:470px}
+.nome small{font:600 28px Montserrat;letter-spacing:.2em;color:var(--texto)}
+.nome h2{font:900 54px/1.05 Montserrat;text-transform:uppercase;margin-top:8px}
+.nome .datas{font:600 28px/1.5 Montserrat;color:var(--texto);margin-top:16px}
+.txt{position:absolute;left:72px;right:72px;top:650px;display:grid;gap:24px}
+h1{font:900 96px/1 Montserrat;letter-spacing:-.02em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--claro)}
+p{font:600 33px/1.38 Montserrat;color:var(--texto)}
+.info{position:absolute;left:72px;right:72px;top:1010px;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:16px}
+.info div{background:rgba(255,255,255,.1);border-radius:18px;padding:20px 20px;font:600 23px/1.35 Montserrat;color:#fff}
+.info b{display:block;font:900 22px Montserrat;letter-spacing:.08em;color:var(--claro);margin-bottom:8px}
+.arroba{position:absolute;right:72px;bottom:44px;font:800 30px Montserrat;color:var(--texto);letter-spacing:.02em}
+.barra{position:absolute;left:0;right:0;bottom:0;height:20px;background:var(--barra)}
 </style>
-<div class="faixa"></div><div class="laco"></div>
-<div class="topo"><h1>Nota de pesar</h1><div class="linha"></div></div>
+<div class="fundo"></div><div class="fade"></div>
+<div class="selo"><img src="../../identidade/logo-vitor-prefeito-do-povo.png" alt=""></div>
 <div class="oval"><div></div></div>
-<div class="nome"><small>Dona</small><h2>Deusdete Cunha de Matos</h2><div class="datas">★ 17/04/1940 &nbsp;·&nbsp; ✝ 30/11/2026</div></div>
-<p class="texto">Recebemos com profunda tristeza a notícia do falecimento de Dona Deusdete. Neste momento de dor, nos solidarizamos com familiares e amigos e pedimos a Deus que conforte o coração de todos.</p>
+<div class="nome"><small>DONA</small><h2>Deusdete Cunha de Matos</h2><div class="datas">★ 17/04/1940<br>✝ 30/11/2026</div></div>
+<div class="txt"><h1>Nota de <em>pesar</em></h1><p>Recebemos com profunda tristeza a notícia do falecimento de Dona Deusdete. Neste momento de dor, nos solidarizamos com familiares e amigos e pedimos a Deus que conforte o coração de todos.</p></div>
 <div class="info">
-<div><b>VELÓRIO</b>Rua Hermógenes Adeodato, nº 101<br>Centro, Santanópolis</div>
+<div><b>VELÓRIO</b>Rua Hermógenes Adeodato, nº 101, Centro</div>
 <div><b>CORTEJO</b>01/12/2026<br>às 11h00</div>
-<div><b>SEPULTAMENTO</b>01/12/2026 às 11h30<br>Cemitério de Santanópolis</div>
+<div><b>SEPULTAMENTO</b>01/12/2026, 11h30<br>Cemitério de Santanópolis</div>
 </div>
-<div class="assina"><img src="../../identidade/logo-vitor-prefeito-do-povo.png" alt=""></div>
+<div class="arroba">@prefeitovitor</div>
+<div class="barra"></div>

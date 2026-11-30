@@ -7,6 +7,6 @@
 - Fontes usadas nos modelos: Montserrat 900/600
 - Arquivos de marca em `identidade/`: `logo-deni-de-vitor.jpg` (original), `logo-deni-de-vitor-transparente.png`, `logo-deni-de-vitor-branco.png`
 - Formatos: card 1080×1350, vídeo 9:16
-- Modelos prontos em `modelos/`: `card-mensagem.html`
+- Modelos prontos em `modelos/`: `card-mensagem.html`, `nota-pesar.html` (stories 1080×1920, estilo preto)
 - Assinatura Quirino permitida? (sim/não, onde):
 - Observações:

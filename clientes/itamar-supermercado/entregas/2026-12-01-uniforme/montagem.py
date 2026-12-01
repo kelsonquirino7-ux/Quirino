@@ -1,25 +1,18 @@
-from PIL import Image, ImageFilter, ImageChops, ImageOps
-S=2  # upscale for print
-base=Image.open('clientes/itamar-supermercado/entregas/2026-12-01-uniforme/mockup-original.jpg').convert('RGB')
+# Mockup do uniforme Itamar: logo oficial opaco, centralizado no meio das costas.
+from PIL import Image
+D='clientes/itamar-supermercado/entregas/2026-12-01-uniforme'
+S=2  # amplia 2x para impressão
+base=Image.open(D+'/mockup-original.jpg').convert('RGB')
 base=base.resize((base.width*S,base.height*S),Image.LANCZOS)
 logo=Image.open('clientes/itamar-supermercado/identidade/logo-itamar-3d-transparente.png').convert('RGBA')
-w=330*S; h=round(logo.height*w/logo.width)
-logo=logo.resize((w,h),Image.LANCZOS).rotate(-3,resample=Image.BICUBIC,expand=True)
-cx,cy=1225*S,445*S
-x,y=cx-logo.width//2, cy-logo.height//2
-# fabric shading: local luminance relative to blurred mean
-reg=base.crop((x,y,x+logo.width,y+logo.height)).convert('L')
-mean=reg.filter(ImageFilter.GaussianBlur(60))
-sh=ImageChops.add(ImageChops.subtract(reg,mean,1,0),ImageChops.constant(reg,0))
-shade=Image.eval(ImageChops.subtract(reg.filter(ImageFilter.GaussianBlur(6)),mean.filter(ImageFilter.GaussianBlur(6)),1,128),lambda v:max(0,min(255,int(255+(v-128)*0.8))) )
-lr=Image.merge('RGB',[ImageChops.multiply(c,shade) for c in logo.convert('RGB').split()])
-lr.putalpha(logo.getchannel('A'))
-out=base.copy(); out.paste(lr,(x,y),lr)
-out.save('clientes/itamar-supermercado/entregas/2026-12-01-uniforme/itamar-uniforme-costas.png')
-# A4 landscape 300dpi page, white bg, image centred with margin
-W,H=3508,2480
+w=300*S; h=round(logo.height*w/logo.width)
+logo=logo.resize((w,h),Image.LANCZOS)
+cx,cy=1165*S,690*S   # centro do tronco das costas (x 960-1370, gola~280 a barra~1110)
+out=base.copy(); out.paste(logo,(cx-w//2,cy-h//2),logo)
+out.save(D+'/itamar-uniforme-costas.png')
+W,H=3508,2480        # A4 deitado, 300 dpi
 page=Image.new('RGB',(W,H),'white')
 r=min((W-240)/out.width,(H-240)/out.height)
 im=out.resize((round(out.width*r),round(out.height*r)),Image.LANCZOS)
 page.paste(im,((W-im.width)//2,(H-im.height)//2))
-page.save('clientes/itamar-supermercado/entregas/2026-12-01-uniforme/itamar-uniforme.pdf','PDF',resolution=300,quality=95)
+page.save(D+'/itamar-uniforme.pdf','PDF',resolution=300,quality=95)

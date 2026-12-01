@@ -1,4 +1,4 @@
-# Mockup do uniforme Itamar: logo oficial opaco, centralizado no meio das costas.
+# Mockup do uniforme Itamar: logo oficial opaco, centralizado na parte superior das costas.
 from PIL import Image
 D='clientes/itamar-supermercado/entregas/2026-12-01-uniforme'
 S=2  # amplia 2x para impressão
@@ -7,7 +7,7 @@ base=base.resize((base.width*S,base.height*S),Image.LANCZOS)
 logo=Image.open('clientes/itamar-supermercado/identidade/logo-itamar-3d-transparente.png').convert('RGBA')
 w=300*S; h=round(logo.height*w/logo.width)
 logo=logo.resize((w,h),Image.LANCZOS)
-cx,cy=1165*S,690*S   # centro do tronco das costas (x 960-1370, gola~280 a barra~1110)
+cx,cy=1165*S,420*S   # centro horizontal das costas, parte superior (abaixo da gola)
 out=base.copy(); out.paste(logo,(cx-w//2,cy-h//2),logo)
 out.save(D+'/itamar-uniforme-costas.png')
 W,H=3508,2480        # A4 deitado, 300 dpi

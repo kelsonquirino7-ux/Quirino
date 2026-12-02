@@ -1,7 +1,7 @@
 # v2: trilha animada; uso: bash audio.sh <dir> <ganho_voz>
 D=$1; SV=$2; cd $D
 END=39.5
-W=(2.85 11.36 17.36 19.40 23.37 27.36 33.25 35.90)
+W=(2.85 11.36 17.36 19.40 23.37 27.36 33.35 35.90)
 inputs="-ss 0 -t 8.49 -i bruto/obra/IMG_6669.MOV -ss 0 -t 2.4 -i bruto/obra/IMG_6672.MOV -ss 6.62 -t 41 -i trilha/trilha2.mp3 -i sfx/impact.wav"
 V="highpass=f=90,afftdn=nf=-25,acompressor=threshold=-24dB:ratio=3.5:attack=5:release=120:makeup=2,volume=$SV"
 fc="[0:a]$V,afade=t=out:st=8.25:d=0.24,adelay=3020|3020,apad[s1];[1:a]$V,afade=t=out:st=2.2:d=0.2,adelay=33530|33530,apad[s2];"

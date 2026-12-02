@@ -20,7 +20,8 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #prog .seg{position:absolute;top:0;height:14px;border-radius:7px;background:rgba(255,255,255,.35);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #prog .seg i{position:absolute;left:0;top:0;bottom:0;background:#0AA514;border-radius:7px}
 #prog .lab{position:absolute;top:26px;font-family:Montserrat;font-weight:800;font-size:17px;letter-spacing:0;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8);white-space:nowrap}
-#card{background:#015927}
+#card{background:transparent}
+#cardsvg{position:absolute;left:0;top:0}
 #glow{position:absolute;left:-160px;top:400px;width:1180px;height:1080px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,165,20,.6),rgba(10,165,20,.2) 55%,rgba(10,165,20,0));filter:blur(30px)}
 #ct{position:absolute;left:90px;right:40px;top:680px;font-size:150px;line-height:.92;color:#fff;text-shadow:0 0 40px rgba(10,165,20,.6)}
 #ct .w{display:block;width:max-content}
@@ -38,12 +39,19 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <div id=capL class=L><div id=cap class=B></div></div>
 <div id=stages></div>
 <div id=progL class=L><div id=prog></div></div>
-<div id=card class=L><div id=glow></div>
+<div id=card class=L>
+ <svg id=cardsvg width=1080 height=1920 viewBox="0 0 1080 1920"><defs><mask id=hole maskUnits=userSpaceOnUse x=0 y=0 width=1080 height=1920>
+  <rect width=1080 height=1920 fill=#fff /><text id=mtx style="font-family:'Baloo 2';font-weight:800;font-size:150px;letter-spacing:-1px" text-anchor=middle fill="#fff">VIDAS</text></mask></defs>
+  <rect width=1080 height=1920 fill=#015927 mask="url(#hole)"/>
+ </svg><div id=glow></div>
+ <svg class=cardsvg2 width=1080 height=1920 viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+  <g id=vg><rect id=vbox rx=22 fill=#fff mask="url(#hole)"/><text id=vtx style="font-family:'Baloo 2';font-weight:800;font-size:150px;letter-spacing:-1px" text-anchor=middle fill=#015927>VIDAS</text></g>
+ </svg>
  <svg id=cap2 viewBox="0 0 240 190" fill="none" stroke="#0AA514" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
  <path d="M120 20 L230 65 L120 110 L10 65 Z" fill="#0AA514" fill-opacity=".18"/><path d="M55 85 V135 C55 160 185 160 185 135 V85"/>
  <path d="M120 65 L200 82 V140"/><circle cx="200" cy="152" r="12" fill="#0AA514"/></svg>
  <div id=bar></div>
- <div id=ct class=B><span class=w>Educação</span><span class=w>transforma</span><span class="w box">vidas</span></div>
+ <div id=ct class=B><span class=w>Educação</span><span class=w>transforma</span><span class="w box" id=vspan style="visibility:hidden">vidas</span></div>
  <img id=clogo src="logo.png"></div>
 <div id=flash class=L></div>
 <div id=vin class=L><img id=vlogo src="logo.png"><div id=vbar></div></div>
@@ -96,17 +104,29 @@ const CH1=[["Estamos aqui hoje",[0,.36,.66],1.20],["acompanhando mais",[1.20,1.6
 ["Tempo Integral",[4.70,4.94],5.24],["de seis salas",[5.24,5.38,5.62],6.24],["modelo municipal",[6.24,6.52],7.14],["Maria Elizabeth",[7.14,7.64],8.49]];
 const CH2=[["Investir em educação",[0,.5,.58],.98],["é construir",[.98,1.12],1.40],["um futuro melhor",[1.40,1.50,1.76],2.48]];
 // ---- card
+let VC=null;
+function layoutV(){ if(VC) return; const b=$('vspan').getBoundingClientRect();
+  const R=$('vbox'); R.setAttribute('x',b.left);R.setAttribute('y',b.top);R.setAttribute('width',b.width);R.setAttribute('height',b.height);
+  for(const id of ['mtx','vtx']){const T=$(id); T.setAttribute('x',b.left+b.width/2); T.setAttribute('y',b.top+b.height*0.80);}
+  const e=$('vtx').getExtentOfChar(2); VC={x:e.x+e.width*0.25,y:b.top+b.height*0.49}; }
 const CA=29.53, CB=33.53, BEAT=0.5;
 function card(t){
-  const on=t>=CA&&t<CB; $('card').style.opacity=on?1:0; if(!on) return;
-  const r=t-CA; const out=ei((t-(CB-0.26))/0.26);
-  $('card').style.transform=`translateY(${-out*1920}px)`;
-  $('glow').style.opacity=0.65+0.35*Math.sin(r*2.4); $('glow').style.transform=`scale(${1+0.04*Math.sin(r*1.7)})`;
+  const on=t>=CA&&t<CB+0.33; $('card').style.opacity=on?1:0; if(!on) return;
+  const r=t-CA; layoutV();
+  // letras viram janela (32.9) e zoom por dentro do D (33.0 -> 33.53)
+  // dissolve simples: card some com leve zoom enquanto o Vitor aparece
+  const f=eo((t-CB+0.08)/0.4); const win=0;
+  $('card').style.transformOrigin='50% 50%'; $('card').style.transform=`scale(${1+0.08*f})`;
+  $('card').style.opacity=1-f; $('card').style.filter=f>0?`blur(${f*4}px)`:'none';
+  $('glow').style.opacity=(0.65+0.35*Math.sin(r*2.4)); $('glow').style.transform=`scale(${1+0.04*Math.sin(r*1.7)})`;
   const cp=eb((r-0.1)/0.7); $('cap2').style.transform=`translate(${(1-cp)*300}px,${-(1-cp)*200}px) rotate(${-12-(1-cp)*90+3*Math.sin(r*2)}deg)`; $('cap2').style.opacity=cl(r/0.2);
   $('bar').style.width=(eo((r-0.05)/0.4)*160)+'px';
   [...$('ct').children].forEach((e,i)=>{const s=0.08+i*BEAT*2; const p=eb((r-s)/0.32);
     e.style.opacity=cl((r-s)/0.08); e.style.transform=`translateY(${(1-p)*100}px) scale(${0.7+0.3*p})`; e.style.transformOrigin='left bottom';
-    if(e.classList.contains('box')) e.style.clipPath=`inset(0 ${(1-eo((r-s-0.05)/0.3))*100}% 0 0 round 22px)`;});
+    if(e.classList.contains('box')){ e.style.clipPath=`inset(0 ${(1-eo((r-s-0.05)/0.3))*100}% 0 0 round 22px)`;
+      const g=$('vg'); g.style.opacity=e.style.opacity; g.style.transformBox='fill-box'; g.style.transformOrigin='left bottom';
+      g.style.transform=e.style.transform; $('vbox').style.clipPath=e.style.clipPath;
+      $('mtx').style.opacity=cl((r-s)/0.08);}});
   $('clogo').style.opacity=cl((r-0.6)/0.4);
 }
 // ---- vinheta (sem @)
@@ -121,7 +141,7 @@ function vin(t){
   $('vbar').style.width=(eo((r-0.9)/0.6)*100)+'%';
 }
 window.render=function(t){
-  $('lg').style.opacity=(t>=3.02&&t<CA)?cl((t-3.02)/0.3):(t>=CB&&t<VA?1:0);
+  $('lg').style.opacity=(t>=3.02&&t<CA)?cl((t-3.02)/0.3):(t>=CB&&t<VA?cl((t-CB-0.2)/0.3):0);
   const c=caps(t,3.02,CH1,8.49)||caps(t,33.53,CH2,2.48); $('capL').style.opacity=c?1:0;
   stages(t); card(t);
   $('flash').style.opacity=t>=CA&&t<CA+0.2?1-(t-CA)/0.2:0;

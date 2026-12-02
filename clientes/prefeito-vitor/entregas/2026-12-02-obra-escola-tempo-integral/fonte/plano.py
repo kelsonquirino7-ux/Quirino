@@ -17,6 +17,6 @@ SEG=[
  ("6664",2.0, t(51), t(55),None,0,   1.00,1.06),    # ACABAMENTO
  ("6665",0.5, t(55), t(59),"whipR",0.3,1.06,1.00),  # PINTURA
  ("6665",2.5, t(59), t(67),None,0,   1.00,1.00),    # sob o card
- ("6672",0.0, t(67), t(72),None,0,   1.00,1.05),    # fala final
+ ("6672",0.0, t(67), t(72),None,0,   1.00,1.05),    # fala final (card se dissolve por cima)
  ("6672",2.4, t(72), END, None,0,    1.00,1.00),    # sob a vinheta
 ]

@@ -1,5 +1,5 @@
 import sys,cv2,numpy as np,subprocess
-D=sys.argv[1]; WID=int(sys.argv[2]); Y0=int(sys.argv[3])
+D=sys.argv[1]; WID=int(sys.argv[2]); Y0=int(sys.argv[3]); FIXO=len(sys.argv)>4 and sys.argv[4]=='fixo'
 Ts0=np.load(f"{D}/track.npy")
 import math
 ang=np.array([math.atan2(T[1,0],T[0,0]) for T in Ts0]); tr=Ts0[:,:2,2]*0.3
@@ -12,7 +12,9 @@ nuv=cv2.resize(nuv,(WID,int(WID*nuv.shape[0]/nuv.shape[1])),interpolation=cv2.IN
 base=np.zeros((1920,1080,4),np.float32); x0=(1080-WID)//2
 cx,cy=540,Y0+nuv.shape[0]/2
 for a_,x_,y_ in zip(ang,tx,ty):
-    M=cv2.getRotationMatrix2D((cx,cy),-0.75*math.degrees(a_),1.0); M[:,2]+=[x_*0.1,y_]; Ts.append(np.vstack([M,[0,0,1]]))
+    M=cv2.getRotationMatrix2D((cx,cy),-0.75*math.degrees(a_),1.0); M[:,2]+=[x_*0.1,y_]
+    if FIXO: M=np.float64([[1,0,0],[0,1,0]])
+    Ts.append(np.vstack([M,[0,0,1]]))
 base[Y0:Y0+nuv.shape[0],x0:x0+WID]=nuv
 a=base[...,3:]/255; pre=np.dstack([base[...,:3]*a,a])
 # zona de limpeza: letreiro dilatado e borrado

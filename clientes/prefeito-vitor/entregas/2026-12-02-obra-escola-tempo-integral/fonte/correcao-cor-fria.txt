@@ -1,0 +1,1 @@
+colorbalance=rs=-0.09:bs=0.10:rm=-0.08:gm=0.01:bm=0.08:rh=-0.05:bh=0.05,eq=saturation=0.94

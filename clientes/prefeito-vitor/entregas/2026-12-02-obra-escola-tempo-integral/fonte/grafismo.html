@@ -4,51 +4,49 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 *{box-sizing:border-box}
 .L{position:absolute;inset:0;opacity:0}
 .B{font-family:"Baloo 2";font-weight:800;text-transform:uppercase;letter-spacing:-1px}
-.w{display:inline-block;will-change:transform}
+.w{display:inline-block}
 .box{display:inline-block;background:#015927;color:#fff;border-radius:22px;padding:4px 24px 0}
 .stk{color:#fff;paint-order:stroke fill;-webkit-text-stroke:14px rgba(0,0,0,.55);text-shadow:0 6px 24px rgba(0,0,0,.45)}
 #logo{position:absolute;right:48px;top:70px;height:118px;filter:brightness(0) invert(1) drop-shadow(0 3px 10px rgba(0,0,0,.45))}
-/* titulo abertura e letterings */
-.tit{position:absolute;left:70px;right:70px;bottom:330px;line-height:.9}
-.tit .l{display:block;overflow:visible;white-space:nowrap}
-.kick{font-family:Montserrat;font-weight:800;font-size:40px;letter-spacing:4px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6);margin-bottom:14px;display:inline-block}
-.kick:before{content:"";display:inline-block;width:60px;height:12px;border-radius:6px;background:#0AA514;margin-right:16px;vertical-align:middle}
-/* legenda */
+.tit{position:absolute;left:64px;right:40px;bottom:400px;line-height:.92}
+.tit .l{display:block;white-space:nowrap}
+.kick{font-family:Montserrat;font-weight:800;font-size:38px;letter-spacing:5px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.7);margin-bottom:12px}
+.kick em{font-style:normal;display:inline-block;background:#015927;color:#fff;border:3px solid #0AA514;border-radius:10px;padding:0 12px;margin-right:14px;text-shadow:none}
+.sub{font-family:Montserrat;font-weight:600;font-size:40px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.8);margin-top:14px;text-transform:none;letter-spacing:0}
 #cap{position:absolute;left:40px;right:40px;top:1330px;text-align:center;font-size:92px;line-height:1.08}
 #cap .w{margin:0 8px}
-/* card */
+#cap.big{font-size:112px;top:1280px}
+#prog{position:absolute;left:64px;right:64px;bottom:190px}
+#prog .seg{position:absolute;top:0;height:14px;border-radius:7px;background:rgba(255,255,255,.35);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#prog .seg i{position:absolute;left:0;top:0;bottom:0;background:#0AA514;border-radius:7px}
+#prog .lab{position:absolute;top:26px;font-family:Montserrat;font-weight:800;font-size:17px;letter-spacing:0;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8);white-space:nowrap}
 #card{background:#015927}
 #glow{position:absolute;left:-160px;top:400px;width:1180px;height:1080px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,165,20,.6),rgba(10,165,20,.2) 55%,rgba(10,165,20,0));filter:blur(30px)}
-#ct{position:absolute;left:90px;right:60px;top:660px;font-size:128px;line-height:.92;color:#fff;text-shadow:0 0 40px rgba(10,165,20,.6)}
-#ct .box{background:#fff;color:#015927;text-shadow:none;box-shadow:0 0 50px rgba(10,165,20,.9)}
+#ct{position:absolute;left:90px;right:40px;top:680px;font-size:150px;line-height:.92;color:#fff;text-shadow:0 0 40px rgba(10,165,20,.6)}
+#ct .w{display:block;width:max-content}
+#ct .box{background:#fff;color:#015927;text-shadow:none;box-shadow:0 0 50px rgba(10,165,20,.9);margin-top:10px}
 #cap2{position:absolute;right:40px;top:90px;width:470px}
-#bar{position:absolute;left:90px;top:600px;height:22px;border-radius:11px;background:#0AA514}
+#bar{position:absolute;left:90px;top:620px;height:22px;border-radius:11px;background:#0AA514}
 #clogo{position:absolute;left:90px;bottom:120px;height:130px;filter:brightness(0) invert(1)}
 #flash{background:#fff}
-/* vinheta */
 #vin{background:linear-gradient(160deg,#fff 45%,#e3f4e4)}
-#vwipe{position:absolute;left:0;right:0;background:#0AA514}
-#vlogo{position:absolute;left:50%;top:700px;width:720px;margin-left:-360px}
-#varr{position:absolute;left:0;right:0;top:1180px;text-align:center;font-family:Montserrat;font-weight:800;font-size:76px;color:#015927}
+#vwipe{position:absolute;left:0;right:0;background:#0AA514;display:none}
+#vlogo{position:absolute;left:50%;top:740px;width:800px;margin-left:-400px}
 #vbar{position:absolute;left:0;bottom:0;height:24px;background:#0AA514}
 </style>
 <div id=lg class=L><img id=logo src="logo.png"></div>
-<div id=op class=L><div class="tit B"><span class="kick w" id=ok>ESCOLA MUNICIPAL</span><br>
- <span class="l"><span class="w stk" style="font-size:150px">ANDAMENTO</span></span>
- <span class="l"><span class="w box" style="font-size:150px">DA OBRA</span></span></div></div>
 <div id=capL class=L><div id=cap class=B></div></div>
-<div id=t1 class=L><div class="tit B"><span class="l"><span class="w box" style="font-size:230px">6 SALAS</span></span></div></div>
-<div id=t2 class=L><div class="tit B"><span class="kick w">ESCOLA DE</span><br><span class="l"><span class="w stk" style="font-size:150px">TEMPO</span></span><span class="l"><span class="w box" style="font-size:150px">INTEGRAL</span></span></div></div>
-<div id=t3 class=L><div class="tit B"><span class="l"><span class="w stk" style="font-size:100px">MAIS INVESTIMENTO</span></span><span class="l"><span class="w stk" style="font-size:100px">PARA A </span><span class="w box" style="font-size:100px">EDUCAÇÃO</span></span></div></div>
+<div id=stages></div>
+<div id=progL class=L><div id=prog></div></div>
 <div id=card class=L><div id=glow></div>
  <svg id=cap2 viewBox="0 0 240 190" fill="none" stroke="#0AA514" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
  <path d="M120 20 L230 65 L120 110 L10 65 Z" fill="#0AA514" fill-opacity=".18"/><path d="M55 85 V135 C55 160 185 160 185 135 V85"/>
  <path d="M120 65 L200 82 V140"/><circle cx="200" cy="152" r="12" fill="#0AA514"/></svg>
  <div id=bar></div>
- <div id=ct class=B></div>
+ <div id=ct class=B><span class=w>Educação</span><span class=w>transforma</span><span class="w box">vidas</span></div>
  <img id=clogo src="logo.png"></div>
 <div id=flash class=L></div>
-<div id=vin class=L><img id=vlogo src="logo.png"><div id=varr>@prefeitovitor</div><div id=vbar></div></div>
+<div id=vin class=L><img id=vlogo src="logo.png"><div id=vbar></div></div>
 <div id=vwipe></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -56,70 +54,76 @@ const cl=x=>Math.max(0,Math.min(1,x));
 const eo=x=>1-Math.pow(1-cl(x),3);
 const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const ei=x=>cl(x)*cl(x);
-// janela com entrada/saida
-function win(t,a,b,fi=.25,fo=.2){return Math.min(eo((t-a)/fi),1-ei((t-(b-fo))/fo))}
-// letterings empilhados: cada .w entra subindo com overshoot, com atraso
-function stack(id,t,a,b){
-  const L=$(id); const ws=L.querySelectorAll('.w'); const on=t>=a-0.01&&t<b;
-  L.style.opacity=on?1:0; if(!on) return;
-  ws.forEach((w,i)=>{const p=eb((t-a-i*0.09)/0.42); const out=ei((t-(b-0.22))/0.22);
-    w.style.opacity=cl((t-a-i*0.09)/0.12)*(1-out);
-    w.style.transform=`translateY(${(1-p)*120+out*-60}px) scale(${0.8+0.2*p})`;
-    w.style.transformOrigin='left bottom';
-    if(w.classList.contains('box')) w.style.clipPath=`inset(0 ${(1-eo((t-a-i*0.09-0.05)/0.35))*100}% 0 0 round 22px)`;});
+// ---- etapas da obra (lettering educativo)
+const STEPS=["Estrutura","Cobertura","Revestimento","Acabamento","Pintura"];
+const ST=[ // nome, kicker, sub, ini, fim, passo
+ ["Estrutura","ETAPA 1","Pilares e vigas de concreto",11.51,13.51,0],
+ ["Cobertura","ETAPA 2","Estrutura do telhado",13.51,17.51,1],
+ ["Revestimento","ETAPA 3","Azulejos nas paredes",17.51,19.53,2],
+ ["6 salas de aula","ESCOLA DE","Tempo integral",19.53,23.52,2],
+ ["Acabamento","ETAPA 4","Soleiras e massa nas paredes",23.52,27.51,3],
+ ["Pintura","ETAPA 5","Paredes recebendo tinta",27.51,29.53,4]];
+$('stages').innerHTML=ST.map((s,i)=>{const big=s[0].length>11?118:150;
+ const isK=s[1].startsWith('ETAPA');
+ return `<div id=st${i} class=L><div class="tit B"><div class="kick w">${isK?`<em>${s[1].split(' ')[1]}/5</em>ETAPA DA OBRA`:s[1]}</div>
+ <span class=l><span class="w box" style="font-size:${big}px">${s[0]}</span></span><div class="sub w">${s[2]}</div></div></div>`}).join('');
+$('prog').innerHTML=STEPS.map((s,i)=>`<div class=seg style="left:${i*20}%;width:calc(20% - 10px)"><i id=pf${i}></i></div><div class=lab style="left:${i*20}%">${s.toUpperCase()}</div>`).join('');
+function stack(L,t,a,b,first,last){
+  const ws=L.querySelectorAll('.w'); const on=t>=a-0.01&&t<b; L.style.opacity=on?1:0; if(!on) return;
+  ws.forEach((w,i)=>{const p=eb((t-a-i*0.07)/0.38); const out=ei((t-(b-0.18))/0.18);
+    w.style.opacity=cl((t-a-i*0.07)/0.1)*(1-out);
+    w.style.transform=`translateY(${(1-p)*110+out*-50}px)`;
+    if(w.classList.contains('box')) w.style.clipPath=`inset(0 ${(1-eo((t-a-i*0.07)/0.32))*100}% 0 0 round 22px)`;});
 }
-// legendas
-const S=3.0;
-const CH=[["Estamos aqui hoje",[0,.36,.66],1.20],["acompanhando mais",[1.20,1.68],1.90],["investimento importante",[1.90,2.46],2.82],
+function stages(t){
+  ST.forEach((s,i)=>stack($('st'+i),t,s[3],s[4]));
+  const on=t>=11.51&&t<29.53; $('progL').style.opacity=on?Math.min(eo((t-11.51)/0.3),1-ei((t-29.3)/0.23)):0;
+  if(!on) return; let cur=ST.find(s=>t>=s[3]&&t<s[4]); const k=cur?cur[5]:4; const st=cur?cur[3]:0;
+  for(let i=0;i<5;i++){ $('pf'+i).style.width=(i<k?100:i==k?eo((t-ST.find(s=>s[5]==k)[3])/0.6)*100:0)+'%'; }
+}
+// ---- legendas (fala) genéricas
+function caps(t,S,CH,end){
+  const r=t-S; const on=r>=0&&r<end; if(!on) return false;
+  let k=CH.findIndex(c=>r<c[2]); if(k<0)k=CH.length-1; const c=CH[k]; const ws=c[0].split(' ');
+  if($('cap').dataset.k!=S+'-'+k){ $('cap').innerHTML=ws.map(w=>`<span class="w stk">${w}</span>`).join(' '); $('cap').dataset.k=S+'-'+k;}
+  $('cap').classList.toggle('big',S>30); const p=eb((r-c[1][0])/0.18); $('cap').style.transform=`scale(${0.86+0.14*p})`;
+  [...$('cap').children].forEach((e,i)=>{const act=r>=c[1][i]&&(i+1>=c[1].length||r<c[1][i+1]);
+    e.style.opacity=r>=c[1][i]?1:.55; e.className='w '+(act?'box':'stk'); e.style.transform=act?'scale(1.06)':'none';});
+  return true;
+}
+const CH1=[["Estamos aqui hoje",[0,.36,.66],1.20],["acompanhando mais",[1.20,1.68],1.90],["investimento importante",[1.90,2.46],2.82],
 ["para a educação",[2.82,3.00,3.12],3.32],["do nosso município",[3.32,3.48,3.62],4.18],["A Escola de",[4.18,4.34,4.56],4.70],
-["Tempo Integral",[4.70,4.94],5.24],["de seis salas",[5.24,5.38,5.62],6.24],["modelo municipal",[6.24,6.52],7.14],["Maria Elizabeth",[7.14,7.64],8.40]];
-let curC=-1;
-function caps(t){
-  const r=t-S; const on=r>=0&&r<8.4; $('capL').style.opacity=on?1:0; if(!on) return;
-  let k=CH.findIndex(c=>r<c[2]); if(k<0)k=CH.length-1;
-  const c=CH[k]; const ws=c[0].split(' ');
-  if(k!==curC){ $('cap').innerHTML=ws.map(w=>`<span class="w stk">${w}</span>`).join(' '); curC=k;}
-  const st=c[1][0]; const p=eb((r-st)/0.18);
-  $('cap').style.transform=`scale(${0.86+0.14*p})`;
-  [...$('cap').children].forEach((e,i)=>{const act=r>=c[1][i]&&(i+1>=c[1].length?true:r<c[1][i+1]);
-    const seen=r>=c[1][i]; e.style.opacity=seen?1:.0+0.55;
-    e.className='w '+(act?'box':'stk'); e.style.transform=act?'scale(1.06)':'none';});
-}
-// card
-const CA=33.44, CB=38.22;
-const CW=[["Investir",0],["em",.5],["educação",.58],["é",.98],["construir",1.12,1],["um",1.40],["futuro",1.50],["melhor",1.76]];
-$('ct').innerHTML=CW.map(([w,s,h])=>`<span class="w ${h?'box':''}">${w}</span>`).join(' ').replace(/(em<\/span>) /,'$1<br>').replace(/(é<\/span>) /,'$1<br>').replace(/(construir<\/span>) /,'$1<br>').replace(/(um<\/span>) /,'$1 ').replace(/(futuro<\/span>) /,'$1<br>');
+["Tempo Integral",[4.70,4.94],5.24],["de seis salas",[5.24,5.38,5.62],6.24],["modelo municipal",[6.24,6.52],7.14],["Maria Elizabeth",[7.14,7.64],8.49]];
+const CH2=[["Investir em educação",[0,.5,.58],.98],["é construir",[.98,1.12],1.40],["um futuro melhor",[1.40,1.50,1.76],2.48]];
+// ---- card
+const CA=29.53, CB=33.53, BEAT=0.5;
 function card(t){
   const on=t>=CA&&t<CB; $('card').style.opacity=on?1:0; if(!on) return;
-  const r=t-CA; const out=ei((t-(CB-0.28))/0.28);
+  const r=t-CA; const out=ei((t-(CB-0.26))/0.26);
   $('card').style.transform=`translateY(${-out*1920}px)`;
   $('glow').style.opacity=0.65+0.35*Math.sin(r*2.4); $('glow').style.transform=`scale(${1+0.04*Math.sin(r*1.7)})`;
   const cp=eb((r-0.1)/0.7); $('cap2').style.transform=`translate(${(1-cp)*300}px,${-(1-cp)*200}px) rotate(${-12-(1-cp)*90+3*Math.sin(r*2)}deg)`; $('cap2').style.opacity=cl(r/0.2);
   $('bar').style.width=(eo((r-0.05)/0.4)*160)+'px';
-  [...$('ct').querySelectorAll('.w')].forEach((e,i)=>{const p=eb((r-CW[i][1]+0.04)/0.3);
-    e.style.opacity=cl((r-CW[i][1]+0.04)/0.08); e.style.transform=`translateY(${(1-p)*90}px) scale(${0.7+0.3*p})`; e.style.transformOrigin='left bottom';});
+  [...$('ct').children].forEach((e,i)=>{const s=0.08+i*BEAT*2; const p=eb((r-s)/0.32);
+    e.style.opacity=cl((r-s)/0.08); e.style.transform=`translateY(${(1-p)*100}px) scale(${0.7+0.3*p})`; e.style.transformOrigin='left bottom';
+    if(e.classList.contains('box')) e.style.clipPath=`inset(0 ${(1-eo((r-s-0.05)/0.3))*100}% 0 0 round 22px)`;});
   $('clogo').style.opacity=cl((r-0.6)/0.4);
 }
-// vinheta
-const VA=39.41;
+// ---- vinheta (sem @)
+const VA=36.01;
 function vin(t){
-  const r=t-VA;
-  // varredura verde sobe e revela a vinheta
-  const w1=eo(r/0.35), w2=eo((r-0.2)/0.35);
-  if(r>=0&&r<0.7){$('vwipe').style.display='block';$('vwipe').style.top=((1-w1)*1920)+'px';$('vwipe').style.bottom='0';$('vwipe').style.height=((w1-w2)*1920)+'px';$('vwipe').style.top=((1-w1)*1920)+'px';}
+  const r=t-VA; const w1=eo(r/0.35), w2=eo((r-0.2)/0.35);
+  if(r>=0&&r<0.7){$('vwipe').style.display='block';$('vwipe').style.top=((1-w1)*1920)+'px';$('vwipe').style.height=((w1-w2)*1920)+'px';}
   else $('vwipe').style.display='none';
   const on=r>=0.2; $('vin').style.opacity=on?1:0; if(!on) return;
   $('vin').style.clipPath=`inset(${(1-w2)*100}% 0 0 0)`;
   const lp=eb((r-0.45)/0.55); $('vlogo').style.transform=`scale(${0.6+0.4*lp})`; $('vlogo').style.opacity=cl((r-0.45)/0.15);
-  const ap=eo((r-0.8)/0.4); $('varr').style.transform=`translateY(${(1-ap)*60}px)`; $('varr').style.opacity=ap;
   $('vbar').style.width=(eo((r-0.9)/0.6)*100)+'%';
 }
 window.render=function(t){
-  $('lg').style.opacity=t<0.4?cl(t/0.4):(t<CA?1:0);
-  stack('op',t,0.35,2.85);
-  caps(t);
-  stack('t1',t,21.15,23.85); stack('t2',t,24.15,28.45); stack('t3',t,28.8,33.25);
-  card(t);
+  $('lg').style.opacity=(t>=3.02&&t<CA)?cl((t-3.02)/0.3):(t>=CB&&t<VA?1:0);
+  const c=caps(t,3.02,CH1,8.49)||caps(t,33.53,CH2,2.48); $('capL').style.opacity=c?1:0;
+  stages(t); card(t);
   $('flash').style.opacity=t>=CA&&t<CA+0.2?1-(t-CA)/0.2:0;
   vin(t);
 }

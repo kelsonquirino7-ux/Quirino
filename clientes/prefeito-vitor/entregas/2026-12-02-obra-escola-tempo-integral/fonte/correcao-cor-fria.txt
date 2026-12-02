@@ -1,1 +1,1 @@
-colorbalance=rs=-0.09:bs=0.10:rm=-0.08:gm=0.01:bm=0.08:rh=-0.05:bh=0.05,eq=saturation=0.94
+colortemperature=temperature=11000:mix=1,huesaturation=colors=r+y:saturation=-0.45,colorbalance=rs=-0.05:bs=0.08:rm=-0.04:bm=0.07,eq=saturation=0.9

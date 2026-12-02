@@ -9,3 +9,4 @@
 - Mascote: imagem enviada pelo dono (480x720), recorte próprio sem custo, ampliada 3x → `identidade/mascote-itamar-recorte.png`.
   Para a impressão ficar mais nítida, o ideal é o arquivo original do mascote em alta resolução.
 - Marca d'água: logo do Itamar em branco (`identidade/logo-itamar-marca-dagua-branca.png`, tile `marca-dagua-itamar-tile.png`), repetido no fundo com 14% de opacidade.
+- Bordas laterais iguais: círculo à esquerda e mão do mascote à direita a 274 mm da borda; sacolas das pontas a 114 mm de cada lado.

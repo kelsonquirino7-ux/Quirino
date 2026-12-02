@@ -1,5 +1,5 @@
 D=$1; SV=$2; cd $D
-W=(2.96 11.25 16.06 20.82 23.84 28.48 30.88 37.95 39.25)
+W=(2.80 11.25 16.06 20.70 23.84 28.48 30.88 37.95 39.25)
 inputs="-ss 0 -t 8.4 -i bruto/obra/IMG_6669.MOV -ss 0 -t 2.35 -i bruto/obra/IMG_6672.MOV -ss 98.67 -t 44 -i trilha/trilha.mp3 -i sfx/impact.wav"
 V="highpass=f=90,afftdn=nf=-25,acompressor=threshold=-24dB:ratio=3.5:attack=5:release=120:makeup=2,volume=$SV"
 fc="[0:a]$V,afade=t=out:st=8.15:d=0.25,adelay=3000|3000,apad[s1];[1:a]$V,afade=t=out:st=2.15:d=0.2,adelay=33440|33440,apad[s2];"

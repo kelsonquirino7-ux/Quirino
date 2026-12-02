@@ -9,7 +9,9 @@ for i,(c,si,a,b,tr,d,z0,z1) in enumerate(SEG):
     if start<0: pad=-start; start=0
     dur=(b-a)+hin+hout-pad
     N=int(round((b-a+hin+hout)*30))
-    zexpr=f"{z0}+({z1}-{z0})*on/{N}"
+    zexpr=f"({z0}+({z1}-{z0})*on/{N})"
+    if tr=="punch": zexpr+=f"*(1+0.28*pow(max(0,1-on/9),2))"
+    if nxt and nxt[4]=="punch": zexpr+=f"*(1+0.30*pow(max(0,(on-{N-7})/7),2))"
     vf=(f"fps=30,scale=2160:3840,tpad=start_duration={pad}:start_mode=clone,"
         f"zoompan=z='{zexpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,"
         "eq=contrast=1.07:saturation=1.2:brightness=0.005,curves=preset=medium_contrast:interp=pchip,"

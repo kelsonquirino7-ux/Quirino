@@ -13,14 +13,14 @@ for i,(c,si,a,b,tr,d,z0,z1) in enumerate(SEG):
 prev="v0"
 for i in range(1,len(SEG)):
     c,si,a,b,tr,d,*_=SEG[i]
-    if tr:
+    if tr and tr!="punch":
         fc.append(f"[{prev}][v{i}]xfade=transition={XF[tr]}:duration={d}:offset={a-d/2:.4f},settb=1/30[x{i}]")
         if tr.startswith("whip"):
             ang=90 if tr=="whipU" else 0
             blur.append(f"dblur=angle={ang}:radius=60:enable='between(t,{a-d/2:.3f},{a+d/2:.3f})'")
-        if tr=="zoomin":
-            blur.append(f"gblur=sigma=6:enable='between(t,{a-0.08:.3f},{a+0.08:.3f})'")
+
     else:
+        if tr=="punch": blur.append(f"gblur=sigma=9:enable='between(t,{a-0.1:.3f},{a+0.12:.3f})'")
         fc.append(f"[{prev}][v{i}]concat=n=2:v=1:a=0,settb=1/30,fps=30[x{i}]")
     prev=f"x{i}"
 fc.append(f"[{prev}]"+(",".join(blur) if blur else "null")+",format=yuv420p[out]")

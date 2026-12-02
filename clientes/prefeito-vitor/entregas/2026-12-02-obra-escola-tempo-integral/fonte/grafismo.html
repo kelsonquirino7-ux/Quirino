@@ -1,0 +1,126 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href="fontes.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+*{box-sizing:border-box}
+.L{position:absolute;inset:0;opacity:0}
+.B{font-family:"Baloo 2";font-weight:800;text-transform:uppercase;letter-spacing:-1px}
+.w{display:inline-block;will-change:transform}
+.box{display:inline-block;background:#015927;color:#fff;border-radius:22px;padding:4px 24px 0}
+.stk{color:#fff;paint-order:stroke fill;-webkit-text-stroke:14px rgba(0,0,0,.55);text-shadow:0 6px 24px rgba(0,0,0,.45)}
+#logo{position:absolute;right:48px;top:70px;height:118px;filter:brightness(0) invert(1) drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+/* titulo abertura e letterings */
+.tit{position:absolute;left:70px;right:70px;bottom:330px;line-height:.9}
+.tit .l{display:block;overflow:visible;white-space:nowrap}
+.kick{font-family:Montserrat;font-weight:800;font-size:40px;letter-spacing:4px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6);margin-bottom:14px;display:inline-block}
+.kick:before{content:"";display:inline-block;width:60px;height:12px;border-radius:6px;background:#0AA514;margin-right:16px;vertical-align:middle}
+/* legenda */
+#cap{position:absolute;left:40px;right:40px;top:1330px;text-align:center;font-size:92px;line-height:1.08}
+#cap .w{margin:0 8px}
+/* card */
+#card{background:#015927}
+#glow{position:absolute;left:-160px;top:400px;width:1180px;height:1080px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,165,20,.6),rgba(10,165,20,.2) 55%,rgba(10,165,20,0));filter:blur(30px)}
+#ct{position:absolute;left:90px;right:60px;top:660px;font-size:128px;line-height:.92;color:#fff;text-shadow:0 0 40px rgba(10,165,20,.6)}
+#ct .box{background:#fff;color:#015927;text-shadow:none;box-shadow:0 0 50px rgba(10,165,20,.9)}
+#cap2{position:absolute;right:40px;top:90px;width:470px}
+#bar{position:absolute;left:90px;top:600px;height:22px;border-radius:11px;background:#0AA514}
+#clogo{position:absolute;left:90px;bottom:120px;height:130px;filter:brightness(0) invert(1)}
+#flash{background:#fff}
+/* vinheta */
+#vin{background:linear-gradient(160deg,#fff 45%,#e3f4e4)}
+#vwipe{position:absolute;left:0;right:0;background:#0AA514}
+#vlogo{position:absolute;left:50%;top:700px;width:720px;margin-left:-360px}
+#varr{position:absolute;left:0;right:0;top:1180px;text-align:center;font-family:Montserrat;font-weight:800;font-size:76px;color:#015927}
+#vbar{position:absolute;left:0;bottom:0;height:24px;background:#0AA514}
+</style>
+<div id=lg class=L><img id=logo src="logo.png"></div>
+<div id=op class=L><div class="tit B"><span class="kick w" id=ok>ESCOLA MUNICIPAL</span><br>
+ <span class="l"><span class="w stk" style="font-size:150px">ANDAMENTO</span></span>
+ <span class="l"><span class="w box" style="font-size:150px">DA OBRA</span></span></div></div>
+<div id=capL class=L><div id=cap class=B></div></div>
+<div id=t1 class=L><div class="tit B"><span class="l"><span class="w box" style="font-size:230px">6 SALAS</span></span></div></div>
+<div id=t2 class=L><div class="tit B"><span class="kick w">ESCOLA DE</span><br><span class="l"><span class="w stk" style="font-size:150px">TEMPO</span></span><span class="l"><span class="w box" style="font-size:150px">INTEGRAL</span></span></div></div>
+<div id=t3 class=L><div class="tit B"><span class="l"><span class="w stk" style="font-size:100px">MAIS INVESTIMENTO</span></span><span class="l"><span class="w stk" style="font-size:100px">PARA A </span><span class="w box" style="font-size:100px">EDUCAÇÃO</span></span></div></div>
+<div id=card class=L><div id=glow></div>
+ <svg id=cap2 viewBox="0 0 240 190" fill="none" stroke="#0AA514" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M120 20 L230 65 L120 110 L10 65 Z" fill="#0AA514" fill-opacity=".18"/><path d="M55 85 V135 C55 160 185 160 185 135 V85"/>
+ <path d="M120 65 L200 82 V140"/><circle cx="200" cy="152" r="12" fill="#0AA514"/></svg>
+ <div id=bar></div>
+ <div id=ct class=B></div>
+ <img id=clogo src="logo.png"></div>
+<div id=flash class=L></div>
+<div id=vin class=L><img id=vlogo src="logo.png"><div id=varr>@prefeitovitor</div><div id=vbar></div></div>
+<div id=vwipe></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ei=x=>cl(x)*cl(x);
+// janela com entrada/saida
+function win(t,a,b,fi=.25,fo=.2){return Math.min(eo((t-a)/fi),1-ei((t-(b-fo))/fo))}
+// letterings empilhados: cada .w entra subindo com overshoot, com atraso
+function stack(id,t,a,b){
+  const L=$(id); const ws=L.querySelectorAll('.w'); const on=t>=a-0.01&&t<b;
+  L.style.opacity=on?1:0; if(!on) return;
+  ws.forEach((w,i)=>{const p=eb((t-a-i*0.09)/0.42); const out=ei((t-(b-0.22))/0.22);
+    w.style.opacity=cl((t-a-i*0.09)/0.12)*(1-out);
+    w.style.transform=`translateY(${(1-p)*120+out*-60}px) scale(${0.8+0.2*p})`;
+    w.style.transformOrigin='left bottom';
+    if(w.classList.contains('box')) w.style.clipPath=`inset(0 ${(1-eo((t-a-i*0.09-0.05)/0.35))*100}% 0 0 round 22px)`;});
+}
+// legendas
+const S=3.0;
+const CH=[["Estamos aqui hoje",[0,.36,.66],1.20],["acompanhando mais",[1.20,1.68],1.90],["investimento importante",[1.90,2.46],2.82],
+["para a educação",[2.82,3.00,3.12],3.32],["do nosso município",[3.32,3.48,3.62],4.18],["A Escola de",[4.18,4.34,4.56],4.70],
+["Tempo Integral",[4.70,4.94],5.24],["de seis salas",[5.24,5.38,5.62],6.24],["modelo municipal",[6.24,6.52],7.14],["Maria Elizabeth",[7.14,7.64],8.40]];
+let curC=-1;
+function caps(t){
+  const r=t-S; const on=r>=0&&r<8.4; $('capL').style.opacity=on?1:0; if(!on) return;
+  let k=CH.findIndex(c=>r<c[2]); if(k<0)k=CH.length-1;
+  const c=CH[k]; const ws=c[0].split(' ');
+  if(k!==curC){ $('cap').innerHTML=ws.map(w=>`<span class="w stk">${w}</span>`).join(' '); curC=k;}
+  const st=c[1][0]; const p=eb((r-st)/0.18);
+  $('cap').style.transform=`scale(${0.86+0.14*p})`;
+  [...$('cap').children].forEach((e,i)=>{const act=r>=c[1][i]&&(i+1>=c[1].length?true:r<c[1][i+1]);
+    const seen=r>=c[1][i]; e.style.opacity=seen?1:.0+0.55;
+    e.className='w '+(act?'box':'stk'); e.style.transform=act?'scale(1.06)':'none';});
+}
+// card
+const CA=33.44, CB=38.22;
+const CW=[["Investir",0],["em",.5],["educação",.58],["é",.98],["construir",1.12,1],["um",1.40],["futuro",1.50],["melhor",1.76]];
+$('ct').innerHTML=CW.map(([w,s,h])=>`<span class="w ${h?'box':''}">${w}</span>`).join(' ').replace(/(em<\/span>) /,'$1<br>').replace(/(é<\/span>) /,'$1<br>').replace(/(construir<\/span>) /,'$1<br>').replace(/(um<\/span>) /,'$1 ').replace(/(futuro<\/span>) /,'$1<br>');
+function card(t){
+  const on=t>=CA&&t<CB; $('card').style.opacity=on?1:0; if(!on) return;
+  const r=t-CA; const out=ei((t-(CB-0.28))/0.28);
+  $('card').style.transform=`translateY(${-out*1920}px)`;
+  $('glow').style.opacity=0.65+0.35*Math.sin(r*2.4); $('glow').style.transform=`scale(${1+0.04*Math.sin(r*1.7)})`;
+  const cp=eb((r-0.1)/0.7); $('cap2').style.transform=`translate(${(1-cp)*300}px,${-(1-cp)*200}px) rotate(${-12-(1-cp)*90+3*Math.sin(r*2)}deg)`; $('cap2').style.opacity=cl(r/0.2);
+  $('bar').style.width=(eo((r-0.05)/0.4)*160)+'px';
+  [...$('ct').querySelectorAll('.w')].forEach((e,i)=>{const p=eb((r-CW[i][1]+0.04)/0.3);
+    e.style.opacity=cl((r-CW[i][1]+0.04)/0.08); e.style.transform=`translateY(${(1-p)*90}px) scale(${0.7+0.3*p})`; e.style.transformOrigin='left bottom';});
+  $('clogo').style.opacity=cl((r-0.6)/0.4);
+}
+// vinheta
+const VA=39.41;
+function vin(t){
+  const r=t-VA;
+  // varredura verde sobe e revela a vinheta
+  const w1=eo(r/0.35), w2=eo((r-0.2)/0.35);
+  if(r>=0&&r<0.7){$('vwipe').style.display='block';$('vwipe').style.top=((1-w1)*1920)+'px';$('vwipe').style.bottom='0';$('vwipe').style.height=((w1-w2)*1920)+'px';$('vwipe').style.top=((1-w1)*1920)+'px';}
+  else $('vwipe').style.display='none';
+  const on=r>=0.2; $('vin').style.opacity=on?1:0; if(!on) return;
+  $('vin').style.clipPath=`inset(${(1-w2)*100}% 0 0 0)`;
+  const lp=eb((r-0.45)/0.55); $('vlogo').style.transform=`scale(${0.6+0.4*lp})`; $('vlogo').style.opacity=cl((r-0.45)/0.15);
+  const ap=eo((r-0.8)/0.4); $('varr').style.transform=`translateY(${(1-ap)*60}px)`; $('varr').style.opacity=ap;
+  $('vbar').style.width=(eo((r-0.9)/0.6)*100)+'%';
+}
+window.render=function(t){
+  $('lg').style.opacity=t<0.4?cl(t/0.4):(t<CA?1:0);
+  stack('op',t,0.35,2.85);
+  caps(t);
+  stack('t1',t,21.15,23.85); stack('t2',t,24.15,28.45); stack('t3',t,28.8,33.25);
+  card(t);
+  $('flash').style.opacity=t>=CA&&t<CA+0.2?1-(t-CA)/0.2:0;
+  vin(t);
+}
+</script>

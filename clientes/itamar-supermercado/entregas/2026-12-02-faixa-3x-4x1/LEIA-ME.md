@@ -8,3 +8,4 @@
 - Sem logo grande: a marca aparece só na camisa do mascote (pedido do dono).
 - Mascote: imagem enviada pelo dono (480x720), recorte próprio sem custo, ampliada 3x → `identidade/mascote-itamar-recorte.png`.
   Para a impressão ficar mais nítida, o ideal é o arquivo original do mascote em alta resolução.
+- Marca d'água: logo do Itamar em branco (`identidade/logo-itamar-marca-dagua-branca.png`, tile `marca-dagua-itamar-tile.png`), repetido no fundo com 14% de opacidade.

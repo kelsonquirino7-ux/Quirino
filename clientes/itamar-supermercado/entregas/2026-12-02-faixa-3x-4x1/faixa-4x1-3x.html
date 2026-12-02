@@ -16,6 +16,11 @@ html,body{width:4000px;height:1000px;overflow:hidden;background:#B3120A}
   background:radial-gradient(ellipse 1600px 900px at 3000px 420px,#FF3B2B 0%,#E01E12 45%,#A80D06 100%)}
 #f::before{content:"";position:absolute;inset:0;
   background:repeating-linear-gradient(120deg,rgba(255,255,255,.07) 0 55px,rgba(255,255,255,0) 55px 150px)}
+/* marca d'água: logo do Itamar repetido no fundo */
+#md{position:absolute;left:-300px;top:-500px;width:4600px;height:2000px;transform:rotate(-10deg);opacity:.14;
+  background-image:url(../../identidade/marca-dagua-itamar-tile.png);
+  background-size:520px 248px;background-repeat:repeat;
+  background-position:0 0}
 .c{position:absolute;border-radius:50%}
 /* círculo do texto */
 #c1w{left:230px;top:-260px;width:1520px;height:1520px;background:#fff;box-shadow:0 0 60px rgba(80,0,0,.35)}
@@ -56,6 +61,7 @@ html,body{width:4000px;height:1000px;overflow:hidden;background:#B3120A}
 #topo{top:0}#base{bottom:0}
 </style>
 <div id="f">
+  <div id="md"></div>
   <div class="c" id="c1w"></div><div class="c" id="c1y"></div><div class="c" id="c1r"></div>
   <div class="c" id="c2w"></div><div class="c" id="c2y"></div>
   <div id="txt">

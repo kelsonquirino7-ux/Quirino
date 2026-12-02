@@ -6,7 +6,7 @@
 - Layout inspirado na arte de referência enviada pelo dono, nas cores do Itamar (amarelo #FFD302, vermelho #FF291E).
 - Sacolas 3D: Magnific, 1 geração (135 créditos), aprovada pelo dono. Original em `sacolas-magnific.png`; recortes em `identidade/campanhas/sacola-*-3d.png`.
 - Sem logo grande: a marca aparece só na camisa do mascote (pedido do dono).
-- Mascote: imagem enviada pelo dono (480x720), recorte próprio sem custo, ampliada 3x → `identidade/mascote-itamar-recorte.png`.
+- Mascote: imagem enviada pelo dono (480x720), recorte próprio sem custo (borda limpa, sem halo), ampliada 4x por `identidade/recortar-mascote.py` → `identidade/mascote-itamar-recorte.png`.
   Para a impressão ficar mais nítida, o ideal é o arquivo original do mascote em alta resolução.
 - Marca d'água: logo do Itamar em branco (`identidade/logo-itamar-marca-dagua-branca.png`, tile `marca-dagua-itamar-tile.png`), repetido no fundo com 14% de opacidade.
 - Bordas laterais iguais: círculo à esquerda e mão do mascote à direita a 274 mm da borda; sacolas das pontas a 114 mm de cada lado.

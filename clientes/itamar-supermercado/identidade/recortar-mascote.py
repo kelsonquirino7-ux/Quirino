@@ -51,3 +51,11 @@ al=al.point(lambda v:0 if v<70 else 255 if v>185 else int((v-70)*255/115))
 out=rgb.convert('RGBA'); out.putalpha(al)
 out=out.crop(al.point(lambda v:255 if v>30 else 0).getbbox())
 out.save('identidade/mascote-itamar-recorte.png'); print(out.size)
+# remove as frestas brancas embaixo dos braços (coordenadas no recorte final)
+a=np.asarray(Image.open('identidade/mascote-itamar-recorte.png')).astype(int)
+mn=a[...,:3].min(2); sat=a[...,:3].max(2)-mn
+z=np.zeros(mn.shape,bool)
+for cx,cy in [(425,1060),(1010,1060)]: z[cy-90:cy+90,cx-90:cx+90]=True
+k=Image.fromarray(((z&(mn>150)&(sat<60))*255).astype('uint8')).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(2))
+a[...,3]=(a[...,3]*(1-np.asarray(k)/255)).astype(int)
+Image.fromarray(a.astype('uint8'),'RGBA').save('identidade/mascote-itamar-recorte.png')

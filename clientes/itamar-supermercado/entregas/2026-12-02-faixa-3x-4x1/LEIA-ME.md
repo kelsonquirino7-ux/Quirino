@@ -10,3 +10,4 @@
   Para a impressão ficar mais nítida, o ideal é o arquivo original do mascote em alta resolução.
 - Marca d'água: logo do Itamar em branco (`identidade/logo-itamar-marca-dagua-branca.png`, tile `marca-dagua-itamar-tile.png`), repetido no fundo com 14% de opacidade.
 - Bordas laterais iguais: círculo à esquerda e mão do mascote à direita a 274 mm da borda; sacolas das pontas a 114 mm de cada lado.
+- PDF gerado a partir do PNG 8000x2000 (imagem única), para não escurecer sombras/degradês em leitores de PDF.

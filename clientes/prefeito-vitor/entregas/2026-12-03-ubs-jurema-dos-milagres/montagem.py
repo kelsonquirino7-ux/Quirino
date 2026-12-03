@@ -165,6 +165,12 @@ LET = [
     (OVO + 12.0, OVO + 13.75, 900, [("JUREMA", "cheio"), ("DOS MILAGRES", "vazado")], "comunidade"),
     (O93 + 3.55, O93 + 4.75, 1360, [("NOSSO", "vazado"), ("POVO", "cheio")], None),
 ]
+# Variante IA: cena "MAIS UMA UBS" com letras 3D integradas pelo Magnific (Gemini Omni 1.2 Flash).
+# Uso: IA_UBS=cena-ubs-ia.mp4 python3 montagem.py ...  -> gera video-ia.mp4 (o video.mp4 fica intacto)
+IA_UBS = os.environ.get("IA_UBS")
+SUFIXO = "-ia" if IA_UBS else ""
+if IA_UBS:
+    LET = [l for l in LET if ("UBS", "cheio") not in l[3]]
 FLASH = [inicio["6674"], inicio["6691"], T_VO, inicio["6693"]]
 
 VERDE_ESC = "&H00275901"   # #015927 (branco sobre ele = 9,6:1)
@@ -215,7 +221,7 @@ for a, b, yc, linhas, apoio in LET:
 for f in FLASH:
     ass.append(f"Dialogue: 9,{ts(f)},{ts(f + 0.22)},Flash,,0,0,0,,"
                f"{{\\an7\\pos(0,0)\\alpha&H40&\\t(0,220,\\alpha&HFF&)\\p1}}m 0 0 l {W} 0 {W} {H} 0 {H}{{\\p0}}")
-ASS = os.path.join(AQUI, "efeitos.ass")
+ASS = os.path.join(AQUI, f"efeitos{SUFIXO}.ass")
 open(ASS, "w").write("\n".join(ass) + "\n")
 
 # ---------- 4) áudio: falas + voz em off + trilha (com ducking) + whooshes ----------
@@ -246,7 +252,16 @@ for _ in wh:
     cmd += ["-i", whoosh]
 cmd += ["-i", LOGO_BRANCO]
 il = 3 + len(wh)
-fc = (f"[0:v]ass='{ASS}':fontsdir='{fontes}'[va];"
+v0 = "[0:v]"
+if IA_UBS:
+    cmd += ["-i", IA_UBS]
+    dur_ubs = segs[11][2]
+    fc_ia = (f"[{il + 1}:v]fps={FPS},trim=0:{dur_ubs:.3f},setpts=PTS-STARTPTS+{T_VO:.3f}/TB,scale={W}:{H},setsar=1[ia];"
+             f"[0:v][ia]overlay=0:0:eof_action=pass:enable='between(t,{T_VO:.3f},{T_VO + dur_ubs - 0.02:.3f})'[v0ia];")
+    v0 = "[v0ia]"
+else:
+    fc_ia = ""
+fc = (fc_ia + f"{v0}ass='{ASS}':fontsdir='{fontes}'[va];"
       f"[{il}:v]scale=210:-1,format=rgba,colorchannelmixer=aa=0.72,split[lg][lgs];"
       "[lgs]colorchannelmixer=rr=0:gg=0:bb=0:aa=0.35,boxblur=6[lsh];"
       f"[va][lsh]overlay=W-w-44:78:enable='lt(t,{T_FIM:.2f})'[vb];"
@@ -260,6 +275,6 @@ fc += ("[ab][avo][am]" + "".join(f"[w{k}]" for k in range(len(wh))) +
        f"amix=inputs={3 + len(wh)}:normalize=0:duration=first,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=9[aout]")
 cmd += ["-filter_complex", fc, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium",
         "-crf", "21", "-profile:v", "high", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-        "-ar", "48000", "-movflags", "+faststart", os.path.join(AQUI, "video.mp4")]
+        "-ar", "48000", "-movflags", "+faststart", os.path.join(AQUI, f"video{SUFIXO}.mp4")]
 sh(cmd)
 print(f"Pronto: video.mp4 ({TOTAL:.1f}s)")

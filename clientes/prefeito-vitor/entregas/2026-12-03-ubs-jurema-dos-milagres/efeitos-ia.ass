@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Legenda,Inter SemiBold,42,&H00FFFFFF,&H00FFFFFF,&H00275901,&H64000000,0,0,0,0,100,100,0,0,1,3.6,2,2,90,90,110,1
+Style: Poster,Inter Black,200,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,74,100,-4,0,1,0,0,5,40,40,0,1
+Style: Apoio,Inter SemiBold,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,0,3,8,40,40,0,1
+Style: Flash,Montserrat Thin Black,10,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 5,0:00:00.15,0:00:01.10,Legenda,,0,0,0,,{\fad(60,60)}Uma cidade cresce
+Dialogue: 5,0:00:01.10,0:00:03.05,Legenda,,0,0,0,,{\fad(60,60)}quando o trabalho chega até as pessoas.
+Dialogue: 5,0:00:20.58,0:00:22.18,Legenda,,0,0,0,,{\fad(60,60)}Alô, Jurema dos Milagres,
+Dialogue: 5,0:00:22.18,0:00:23.98,Legenda,,0,0,0,,{\fad(60,60)}mais investimento na saúde.
+Dialogue: 5,0:00:23.98,0:00:25.48,Legenda,,0,0,0,,{\fad(60,60)}Alô, Serrote! Você indicou,
+Dialogue: 5,0:00:25.48,0:00:26.93,Legenda,,0,0,0,,{\fad(60,60)}a gente sonhou
+Dialogue: 5,0:00:26.93,0:00:28.33,Legenda,,0,0,0,,{\fad(60,60)}e Deus tá realizando.
+Dialogue: 5,0:00:28.42,0:00:30.77,Legenda,,0,0,0,,{\fad(60,60)}Mais uma UBS na zona rural do nosso município,
+Dialogue: 5,0:00:30.77,0:00:32.52,Legenda,,0,0,0,,{\fad(60,60)}na comunidade da Jurema dos Milagres.
+Dialogue: 5,0:00:32.68,0:00:34.68,Legenda,,0,0,0,,{\fad(60,60)}Em Santanópolis estamos avançando
+Dialogue: 5,0:00:34.68,0:00:35.98,Legenda,,0,0,0,,{\fad(60,60)}com ações que fazem a diferença
+Dialogue: 5,0:00:35.98,0:00:37.13,Legenda,,0,0,0,,{\fad(60,60)}na vida do nosso povo.
+Dialogue: 4,0:00:00.15,0:00:03.10,Poster,,0,0,0,,{\an5\fs230\move(540,1284,540,1238,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}CIDADE
+Dialogue: 3,0:00:00.15,0:00:03.10,Poster,,0,0,0,,{\an5\fs230\move(540,1284,540,1238,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}CIDADE
+Dialogue: 4,0:00:00.24,0:00:03.10,Poster,,0,0,0,,{\an5\fs230\move(540,1468,540,1422,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}CRESCE
+Dialogue: 3,0:00:00.24,0:00:03.10,Poster,,0,0,0,,{\an5\fs230\move(540,1468,540,1422,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}CRESCE
+Dialogue: 4,0:00:03.30,0:00:05.75,Poster,,0,0,0,,{\an5\fs230\move(540,511,540,465,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}JUREMA
+Dialogue: 3,0:00:03.30,0:00:05.75,Poster,,0,0,0,,{\an5\fs230\move(540,511,540,465,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}JUREMA
+Dialogue: 4,0:00:03.39,0:00:05.75,Poster,,0,0,0,,{\an5\fs158\move(540,666,540,620,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}DOS MILAGRES
+Dialogue: 3,0:00:03.39,0:00:05.75,Poster,,0,0,0,,{\an5\fs158\move(540,666,540,620,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}DOS MILAGRES
+Dialogue: 4,0:00:03.53,0:00:05.75,Apoio,,0,0,0,,{\an8\move(540,713,540,691,0,240)\fad(140,140)}Santanópolis
+Dialogue: 4,0:00:13.23,0:00:15.08,Poster,,0,0,0,,{\an5\fs212\move(540,344,540,298,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}TRABALHO
+Dialogue: 3,0:00:13.23,0:00:15.08,Poster,,0,0,0,,{\an5\fs212\move(540,344,540,298,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}TRABALHO
+Dialogue: 4,0:00:13.37,0:00:15.08,Apoio,,0,0,0,,{\an8\move(540,413,540,391,0,240)\fad(140,140)}chega até as pessoas
+Dialogue: 4,0:00:22.13,0:00:23.98,Poster,,0,0,0,,{\an5\fs230\move(540,1314,540,1268,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}MAIS
+Dialogue: 3,0:00:22.13,0:00:23.98,Poster,,0,0,0,,{\an5\fs230\move(540,1314,540,1268,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}MAIS
+Dialogue: 4,0:00:22.22,0:00:23.98,Poster,,0,0,0,,{\an5\fs230\move(540,1498,540,1452,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}SAÚDE
+Dialogue: 3,0:00:22.22,0:00:23.98,Poster,,0,0,0,,{\an5\fs230\move(540,1498,540,1452,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}SAÚDE
+Dialogue: 4,0:00:30.77,0:00:32.52,Poster,,0,0,0,,{\an5\fs230\move(540,851,540,805,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}JUREMA
+Dialogue: 3,0:00:30.77,0:00:32.52,Poster,,0,0,0,,{\an5\fs230\move(540,851,540,805,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}JUREMA
+Dialogue: 4,0:00:30.86,0:00:32.52,Poster,,0,0,0,,{\an5\fs158\move(540,1006,540,960,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}DOS MILAGRES
+Dialogue: 3,0:00:30.86,0:00:32.52,Poster,,0,0,0,,{\an5\fs158\move(540,1006,540,960,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}DOS MILAGRES
+Dialogue: 4,0:00:31.00,0:00:32.52,Apoio,,0,0,0,,{\an8\move(540,1053,540,1031,0,240)\fad(140,140)}comunidade
+Dialogue: 4,0:00:35.93,0:00:37.13,Poster,,0,0,0,,{\an5\fs230\move(540,1314,540,1268,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}NOSSO
+Dialogue: 3,0:00:35.93,0:00:37.13,Poster,,0,0,0,,{\an5\fs230\move(540,1314,540,1268,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}NOSSO
+Dialogue: 4,0:00:36.02,0:00:37.13,Poster,,0,0,0,,{\an5\fs230\move(540,1498,540,1452,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}POVO
+Dialogue: 3,0:00:36.02,0:00:37.13,Poster,,0,0,0,,{\an5\fs230\move(540,1498,540,1452,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}POVO
+Dialogue: 9,0:00:03.10,0:00:03.32,Flash,,0,0,0,,{\an7\pos(0,0)\alpha&H40&\t(0,220,\alpha&HFF&)\p1}m 0 0 l 1080 0 1080 1920 0 1920{\p0}
+Dialogue: 9,0:00:20.43,0:00:20.65,Flash,,0,0,0,,{\an7\pos(0,0)\alpha&H40&\t(0,220,\alpha&HFF&)\p1}m 0 0 l 1080 0 1080 1920 0 1920{\p0}
+Dialogue: 9,0:00:28.37,0:00:28.59,Flash,,0,0,0,,{\an7\pos(0,0)\alpha&H40&\t(0,220,\alpha&HFF&)\p1}m 0 0 l 1080 0 1080 1920 0 1920{\p0}
+Dialogue: 9,0:00:32.53,0:00:32.75,Flash,,0,0,0,,{\an7\pos(0,0)\alpha&H40&\t(0,220,\alpha&HFF&)\p1}m 0 0 l 1080 0 1080 1920 0 1920{\p0}

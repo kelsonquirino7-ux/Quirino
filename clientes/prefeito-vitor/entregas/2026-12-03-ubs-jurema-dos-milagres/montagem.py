@@ -229,8 +229,12 @@ fontes = os.path.join(RAIZ, "ferramentas/fontes/ttf")
 fala_vo = os.path.join(TMP, "vo.wav")
 sh(["ffmpeg", "-v", "error", "-y", "-ss", str(VO[1]), "-t", str(VO[2] - VO[1]), "-i", f"{BRUTOS}/IMG_{VO[0]}.MOV",
     "-vn", "-af", "aresample=48000,aformat=channel_layouts=stereo", fala_vo])
-musica = os.path.join(TMP, "musica.wav")   # trilha de 30 s: drop (~4,5 s) cai no 1º corte; segunda volta cruzada
-sh(["ffmpeg", "-v", "error", "-y", "-i", TRILHA, "-i", TRILHA, "-filter_complex",
+musica = os.path.join(TMP, "musica.wav")
+if dur(TRILHA) >= TOTAL + 1:   # trilha longa (pagode baiano, 99 s): usa do início, o groove entra no 1º corte
+    sh(["ffmpeg", "-v", "error", "-y", "-i", TRILHA, "-af",
+        f"atrim=0:{TOTAL:.2f},afade=t=out:st={TOTAL - 1.5:.2f}:d=1.5,aresample=48000,aformat=channel_layouts=stereo", musica])
+else:  # trilha de 30 s: drop (~4,5 s) cai no 1º corte; segunda volta cruzada
+  sh(["ffmpeg", "-v", "error", "-y", "-i", TRILHA, "-i", TRILHA, "-filter_complex",
     "[0:a]atrim=start=1.6,asetpts=PTS-STARTPTS[m1];[1:a]atrim=start=6,asetpts=PTS-STARTPTS[m2];"
     f"[m1][m2]acrossfade=d=2,atrim=0:{TOTAL:.2f},afade=t=out:st={TOTAL - 1.2:.2f}:d=1.2,aresample=48000[m]",
     "-map", "[m]", musica])

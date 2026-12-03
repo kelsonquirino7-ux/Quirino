@@ -109,6 +109,16 @@ lista = os.path.join(TMP, "lista.txt")
 open(lista, "w").write("".join(f"file '{s[0]}'\n" for s in segs))
 base = os.path.join(TMP, "base.mp4")
 sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c:v", "copy", "-c:a", "pcm_s16le", base])
+# Correção de cor: LUT "Cinematic Warm" 60% aplicado no Magnific (gratuito) em 2 partes de até 20 s
+COR = [os.path.join(TMP, f"cor{p}.mp4") for p in (1, 2)]
+if all(os.path.exists(c) for c in COR):
+    lc = os.path.join(TMP, "lista-cor.txt")
+    open(lc, "w").write("".join(f"file '{c}'\n" for c in COR) + f"file '{enc}'\n")
+    vcor = os.path.join(TMP, "base-cor.mp4")
+    sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lc, "-i", base, "-map", "0:v", "-map", "1:a",
+        "-vf", f"fps={FPS},scale={W}:{H},setsar=1,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "15",
+        "-c:a", "copy", "-t", f"{TOTAL:.3f}", vcor])
+    base = vcor
 
 # ---------- 3) letterings + legenda (ASS) ----------
 inicio = {}
@@ -142,27 +152,19 @@ LEG = [
     (O93, 3.60, 4.75, "na vida do nosso povo."),
 ]
 # Letterings: (t0, t1, rótulo pequeno, palavra-chave, y, tamanho)
-o74, o79, o86 = inicio["6674"], inicio["6679"], inicio["6686"]
+# Letterings só nas palavras-chave, no formato empilhado (cheio verde / vazado branco / linha de apoio),
+# em áreas livres da cena: céu nas imagens abertas, peito/mãos nas falas (nunca sobre o rosto).
+# (t0, t1, centro_y_do_bloco, [(texto, "cheio"|"vazado")...], linha_de_apoio)
+o74, o86, o88 = inicio["6674"], inicio["6686"], inicio["6688"]
 LET = [
-    (O92 + 1.40, O92 + 2.35, "UMA CIDADE", "CRESCE", 1180, 150),
-    (O92 + 2.35, O92 + 3.25, "QUANDO O", "TRABALHO", 1180, 140),
-    (O92 + 3.25, O92 + 4.35, "CHEGA ATÉ AS", "PESSOAS", 1180, 150),
-    (o74 + 0.15, o74 + 2.6, "ZONA RURAL", "SANTANÓPOLIS", 880, 112),
-    (o79 + 0.10, o79 + 1.90, "", "TRABALHO", 880, 150),
-    (o86 + 0.10, o86 + 1.90, "OBRA EM", "ANDAMENTO", 880, 130),
-    (O91 + 1.80, O91 + 3.40, "ALÔ,", "JUREMA DOS MILAGRES", 1240, 92),
-    (O91 + 3.40, O91 + 5.20, "MAIS INVESTIMENTO NA", "SAÚDE", 1240, 150),
-    (O91 + 5.20, O91 + 6.70, "ALÔ,", "SERROTE", 1240, 140),
-    (O91 + 6.70, O91 + 8.15, "VOCÊ INDICOU,", "A GENTE SONHOU", 1240, 104),
-    (O91 + 8.15, O91 + 9.60, "E DEUS TÁ", "REALIZANDO", 1240, 128),
-    (OVO + 9.65, OVO + 11.0, "MAIS UMA", "UBS", 900, 260),
-    (OVO + 11.0, OVO + 12.0, "NA", "ZONA RURAL", 900, 140),
-    (OVO + 12.0, OVO + 13.75, "COMUNIDADE", "JUREMA DOS MILAGRES", 900, 92),
-    (O93 + 0.30, O93 + 2.30, "SANTANÓPOLIS", "AVANÇANDO", 1240, 128),
-    (O93 + 2.30, O93 + 3.60, "AÇÕES QUE FAZEM A", "DIFERENÇA", 1240, 128),
-    (O93 + 3.60, O93 + 4.75, "NA VIDA DO", "NOSSO POVO", 1240, 128),
+    (O92 + 1.40, O92 + 4.35, 1330, [("CIDADE", "cheio"), ("CRESCE", "vazado")], None),
+    (o74 + 0.20, o74 + 2.65, 560, [("ZONA", "vazado"), ("RURAL", "cheio")], "Santanópolis"),
+    (o86 + 0.10, o86 + 1.95, 330, [("TRABALHO", "cheio")], "chega até as pessoas"),
+    (O91 + 3.35, O91 + 5.20, 1360, [("MAIS", "vazado"), ("SAÚDE", "cheio")], None),
+    (OVO + 9.65, OVO + 12.0, 560, [("MAIS", "cheio"), ("UMA", "vazado"), ("UBS", "cheio")], "na zona rural"),
+    (OVO + 12.0, OVO + 13.75, 900, [("JUREMA", "cheio"), ("DOS MILAGRES", "vazado")], "comunidade"),
+    (O93 + 3.55, O93 + 4.75, 1360, [("NOSSO", "vazado"), ("POVO", "cheio")], None),
 ]
-# Flash branco nos cortes de impacto
 FLASH = [inicio["6674"], inicio["6691"], T_VO, inicio["6693"]]
 
 VERDE_ESC = "&H00275901"   # #015927 (branco sobre ele = 9,6:1)
@@ -173,34 +175,43 @@ ass = [
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
     "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
     "Style: Legenda,Inter SemiBold,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,2.4,1.5,2,90,90,110,1",
-    f"Style: Rotulo,Inter ExtraBold,44,&H00FFFFFF,&H00FFFFFF,{VERDE_ESC},{VERDE_ESC},0,0,0,0,100,100,3,0,3,14,0,5,40,40,0,1",
-    "Style: Chave,Inter Black,140,&H00FFFFFF,&H00FFFFFF,&H00275901,&H00000000,0,0,0,0,100,100,-3,0,1,0,0,5,40,40,0,1",
+    "Style: Poster,Inter Black,200,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,74,100,-4,0,1,0,0,5,40,40,0,1",
+    "Style: Apoio,Inter SemiBold,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,0,3,8,40,40,0,1",
     "Style: Flash,Montserrat Thin Black,10,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1",
     "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
 ]
 for o, a, b, txt in LEG:
     ass.append(f"Dialogue: 5,{ts(o + a)},{ts(o + b)},Legenda,,0,0,0,,{{\\fad(60,60)}}{txt}")
-for a, b, rot, chave, y, fs in LET:
-    yr = y - fs // 2 - 46
-    # rótulo desliza da esquerda; palavra-chave entra com "pop"; barra verde viva cresce embaixo
-    if rot: ass.append(f"Dialogue: 3,{ts(a)},{ts(b)},Rotulo,,0,0,0,,"
-               f"{{\\move({W / 2 - 60:.0f},{yr},{W / 2:.0f},{yr},0,180)\\fad(90,110)}}{rot}")
-    # palavra-chave em 3D: extrusão em camadas verde-escuras que "crescem" para trás + sombra difusa
-    t0, pop = ts(a + 0.06), "\\fscx135\\fscy135\\t(0,170,\\fscx100\\fscy100)\\fad(40,110)"
-    prof, passo = 12, fs / 140 * 1.25
-    x0 = W / 2
-    ass.append(f"Dialogue: 4,{t0},{ts(b)},Chave,,0,0,0,,{{\\move({x0:.0f},{y},{x0 + (prof + 6) * passo:.1f},"
-               f"{y + (prof + 10) * passo:.1f},0,200)\\fs{fs}\\1c&H000000&\\alpha&H70&\\blur12{pop}}}{chave}")
-    for k in range(prof, 0, -1):
-        v = round(0.35 + 0.65 * (1 - k / prof), 3)   # mais fundo = mais escuro
-        cor = "&H00%02X%02X%02X&" % (round(0x27 * v), round(0x59 * v), round(0x01 * v))
-        ass.append(f"Dialogue: 4,{t0},{ts(b)},Chave,,0,0,0,,{{\\move({x0:.0f},{y},{x0 + k * passo:.1f},"
-                   f"{y + k * passo:.1f},0,200)\\fs{fs}\\1c{cor}{pop}}}{chave}")
-    ass.append(f"Dialogue: 4,{t0},{ts(b)},Chave,,0,0,0,,{{\\pos({x0:.0f},{y})\\fs{fs}\\bord1.5\\3c&H00D9F7DE&{pop}}}{chave}")
-    yb = y + fs // 2 + 34
-    ass.append(f"Dialogue: 2,{ts(a + 0.12)},{ts(b)},Flash,,0,0,0,,"
-               f"{{\\an7\\pos({W / 2 - 150:.0f},{yb})\\1c{VERDE_VIVO}\\fad(0,110)\\fscx0\\t(0,260,\\fscx100)}}"
-               f"{{\\p1}}m 0 0 l 300 0 300 10 0 10{{\\p0}}")
+from PIL import ImageFont
+_fonte_black = ImageFont.truetype(os.path.join(RAIZ, "ferramentas/fontes/ttf/inter-latin-900-normal.ttf"), 100)
+CONDENSA = 74            # Inter Black condensada (fscx) para o visual "poster"
+LARG_MAX, FS_MAX = 900, 230
+for a, b, yc, linhas, apoio in LET:
+    tams = []
+    for txt, _ in linhas:   # cada linha ocupa a mesma largura (até o teto), como na referência
+        w100 = _fonte_black.getlength(txt) * CONDENSA / 100
+        tams.append(min(FS_MAX, int(LARG_MAX * 100 / w100)))
+    alt = [round(f * 0.80) for f in tams]            # entrelinha apertada: linhas quase se tocam
+    total = sum(alt) + (64 if apoio else 0)
+    y = yc - total / 2
+    for k, ((txt, tipo), fs, h) in enumerate(zip(linhas, tams, alt)):
+        ini = a + 0.09 * k
+        yy = y + h / 2
+        anim = (f"\\move({W / 2:.0f},{yy + 46:.0f},{W / 2:.0f},{yy:.0f},0,260)\\fscx{CONDENSA * 1.08:.0f}\\fscy108"
+                f"\\t(0,260,\\fscx{CONDENSA}\\fscy100)\\fad(120,140)")
+        if tipo == "cheio":
+            look = f"\\1c{VERDE_VIVO}\\bord0\\shad5\\4c{VERDE_ESC}\\4a&H30&"
+        else:
+            look = "\\1a&HFF&\\3c&HFFFFFF&\\bord4.5\\shad0"
+        ass.append(f"Dialogue: 4,{ts(ini)},{ts(b)},Poster,,0,0,0,,{{\\an5\\fs{fs}{anim}{look}}}{txt}")
+        # halo escuro difuso por trás (legível sobre céu, parede ou camisa xadrez, sem tarja)
+        ass.append(f"Dialogue: 3,{ts(ini)},{ts(b)},Poster,,0,0,0,,{{\\an5\\fs{fs}{anim}\\1c&H000000&\\1a&H{'B0' if tipo == 'cheio' else '90'}&"
+                   f"\\3c&H000000&\\3a&H{'B0' if tipo == 'cheio' else '78'}&\\bord{12 if tipo == 'vazado' else 8}\\blur14\\shad0}}{txt}")
+        y += h
+    if apoio:
+        ini = a + 0.09 * len(linhas) + 0.05
+        ass.append(f"Dialogue: 4,{ts(ini)},{ts(b)},Apoio,,0,0,0,,{{\\an8\\move({W / 2:.0f},{y + 30:.0f},{W / 2:.0f},{y + 8:.0f},0,240)"
+                   f"\\fad(140,140)}}{apoio}")
 for f in FLASH:
     ass.append(f"Dialogue: 9,{ts(f)},{ts(f + 0.22)},Flash,,0,0,0,,"
                f"{{\\an7\\pos(0,0)\\alpha&H40&\\t(0,220,\\alpha&HFF&)\\p1}}m 0 0 l {W} 0 {W} {H} 0 {H}{{\\p0}}")

@@ -8,8 +8,8 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Legenda,Inter SemiBold,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,2.4,1.5,2,90,90,110,1
-Style: Rotulo,Inter ExtraBold,44,&H00FFFFFF,&H00FFFFFF,&H00275901,&H00275901,0,0,0,0,100,100,3,0,3,14,0,5,40,40,0,1
-Style: Chave,Inter Black,140,&H00FFFFFF,&H00FFFFFF,&H00275901,&H00000000,0,0,0,0,100,100,-3,0,1,0,0,5,40,40,0,1
+Style: Poster,Inter Black,200,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,74,100,-4,0,1,0,0,5,40,40,0,1
+Style: Apoio,Inter SemiBold,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,0,3,8,40,40,0,1
 Style: Flash,Montserrat Thin Black,10,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
@@ -26,277 +26,38 @@ Dialogue: 5,0:00:30.77,0:00:32.52,Legenda,,0,0,0,,{\fad(60,60)}na comunidade da 
 Dialogue: 5,0:00:32.68,0:00:34.68,Legenda,,0,0,0,,{\fad(60,60)}Em Santanópolis estamos avançando
 Dialogue: 5,0:00:34.68,0:00:35.98,Legenda,,0,0,0,,{\fad(60,60)}com ações que fazem a diferença
 Dialogue: 5,0:00:35.98,0:00:37.13,Legenda,,0,0,0,,{\fad(60,60)}na vida do nosso povo.
-Dialogue: 3,0:00:00.15,0:00:01.10,Rotulo,,0,0,0,,{\move(480,1059,540,1059,0,180)\fad(90,110)}UMA CIDADE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,564.1,1209.5,0,200)\fs150\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,556.1,1196.1,0,200)\fs150\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,554.7,1194.7,0,200)\fs150\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,553.4,1193.4,0,200)\fs150\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,552.1,1192.1,0,200)\fs150\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,550.7,1190.7,0,200)\fs150\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,549.4,1189.4,0,200)\fs150\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,548.0,1188.0,0,200)\fs150\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,546.7,1186.7,0,200)\fs150\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,545.4,1185.4,0,200)\fs150\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,544.0,1184.0,0,200)\fs150\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,542.7,1182.7,0,200)\fs150\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\move(540,1180,541.3,1181.3,0,200)\fs150\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 4,0:00:00.21,0:00:01.10,Chave,,0,0,0,,{\pos(540,1180)\fs150\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}CRESCE
-Dialogue: 2,0:00:00.27,0:00:01.10,Flash,,0,0,0,,{\an7\pos(390,1289)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:01.10,0:00:02.00,Rotulo,,0,0,0,,{\move(480,1064,540,1064,0,180)\fad(90,110)}QUANDO O
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,562.5,1207.5,0,200)\fs140\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,555.0,1195.0,0,200)\fs140\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,553.8,1193.8,0,200)\fs140\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,552.5,1192.5,0,200)\fs140\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,551.2,1191.2,0,200)\fs140\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,550.0,1190.0,0,200)\fs140\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,548.8,1188.8,0,200)\fs140\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,547.5,1187.5,0,200)\fs140\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,546.2,1186.2,0,200)\fs140\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,545.0,1185.0,0,200)\fs140\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,543.8,1183.8,0,200)\fs140\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,542.5,1182.5,0,200)\fs140\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\move(540,1180,541.2,1181.2,0,200)\fs140\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:01.16,0:00:02.00,Chave,,0,0,0,,{\pos(540,1180)\fs140\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 2,0:00:01.22,0:00:02.00,Flash,,0,0,0,,{\an7\pos(390,1284)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:02.00,0:00:03.10,Rotulo,,0,0,0,,{\move(480,1059,540,1059,0,180)\fad(90,110)}CHEGA ATÉ AS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,564.1,1209.5,0,200)\fs150\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,556.1,1196.1,0,200)\fs150\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,554.7,1194.7,0,200)\fs150\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,553.4,1193.4,0,200)\fs150\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,552.1,1192.1,0,200)\fs150\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,550.7,1190.7,0,200)\fs150\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,549.4,1189.4,0,200)\fs150\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,548.0,1188.0,0,200)\fs150\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,546.7,1186.7,0,200)\fs150\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,545.4,1185.4,0,200)\fs150\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,544.0,1184.0,0,200)\fs150\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,542.7,1182.7,0,200)\fs150\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\move(540,1180,541.3,1181.3,0,200)\fs150\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 4,0:00:02.06,0:00:03.10,Chave,,0,0,0,,{\pos(540,1180)\fs150\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}PESSOAS
-Dialogue: 2,0:00:02.12,0:00:03.10,Flash,,0,0,0,,{\an7\pos(390,1289)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:03.25,0:00:05.70,Rotulo,,0,0,0,,{\move(480,778,540,778,0,180)\fad(90,110)}ZONA RURAL
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,558.0,902.0,0,200)\fs112\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,552.0,892.0,0,200)\fs112\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,551.0,891.0,0,200)\fs112\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,550.0,890.0,0,200)\fs112\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,549.0,889.0,0,200)\fs112\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,548.0,888.0,0,200)\fs112\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,547.0,887.0,0,200)\fs112\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,546.0,886.0,0,200)\fs112\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,545.0,885.0,0,200)\fs112\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,544.0,884.0,0,200)\fs112\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,543.0,883.0,0,200)\fs112\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,542.0,882.0,0,200)\fs112\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\move(540,880,541.0,881.0,0,200)\fs112\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:03.31,0:00:05.70,Chave,,0,0,0,,{\pos(540,880)\fs112\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SANTANÓPOLIS
-Dialogue: 2,0:00:03.37,0:00:05.70,Flash,,0,0,0,,{\an7\pos(390,970)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,564.1,909.5,0,200)\fs150\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,556.1,896.1,0,200)\fs150\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,554.7,894.7,0,200)\fs150\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,553.4,893.4,0,200)\fs150\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,552.1,892.1,0,200)\fs150\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,550.7,890.7,0,200)\fs150\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,549.4,889.4,0,200)\fs150\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,548.0,888.0,0,200)\fs150\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,546.7,886.7,0,200)\fs150\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,545.4,885.4,0,200)\fs150\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,544.0,884.0,0,200)\fs150\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,542.7,882.7,0,200)\fs150\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\move(540,880,541.3,881.3,0,200)\fs150\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 4,0:00:07.99,0:00:09.73,Chave,,0,0,0,,{\pos(540,880)\fs150\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}TRABALHO
-Dialogue: 2,0:00:08.05,0:00:09.73,Flash,,0,0,0,,{\an7\pos(390,989)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:13.23,0:00:15.03,Rotulo,,0,0,0,,{\move(480,769,540,769,0,180)\fad(90,110)}OBRA EM
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,560.9,905.5,0,200)\fs130\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,553.9,893.9,0,200)\fs130\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,552.8,892.8,0,200)\fs130\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,551.6,891.6,0,200)\fs130\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,550.4,890.4,0,200)\fs130\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,549.3,889.3,0,200)\fs130\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,548.1,888.1,0,200)\fs130\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,547.0,887.0,0,200)\fs130\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,545.8,885.8,0,200)\fs130\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,544.6,884.6,0,200)\fs130\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,543.5,883.5,0,200)\fs130\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,542.3,882.3,0,200)\fs130\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\move(540,880,541.2,881.2,0,200)\fs130\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 4,0:00:13.29,0:00:15.03,Chave,,0,0,0,,{\pos(540,880)\fs130\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ANDAMENTO
-Dialogue: 2,0:00:13.35,0:00:15.03,Flash,,0,0,0,,{\an7\pos(390,979)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:20.58,0:00:22.18,Rotulo,,0,0,0,,{\move(480,1148,540,1148,0,180)\fad(90,110)}ALÔ,
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,554.8,1258.1,0,200)\fs92\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,549.9,1249.9,0,200)\fs92\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,549.0,1249.0,0,200)\fs92\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,548.2,1248.2,0,200)\fs92\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,547.4,1247.4,0,200)\fs92\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,546.6,1246.6,0,200)\fs92\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,545.8,1245.8,0,200)\fs92\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,544.9,1244.9,0,200)\fs92\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,544.1,1244.1,0,200)\fs92\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,543.3,1243.3,0,200)\fs92\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,542.5,1242.5,0,200)\fs92\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,541.6,1241.6,0,200)\fs92\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\move(540,1240,540.8,1240.8,0,200)\fs92\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:20.64,0:00:22.18,Chave,,0,0,0,,{\pos(540,1240)\fs92\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 2,0:00:20.70,0:00:22.18,Flash,,0,0,0,,{\an7\pos(390,1320)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:22.18,0:00:23.98,Rotulo,,0,0,0,,{\move(480,1119,540,1119,0,180)\fad(90,110)}MAIS INVESTIMENTO NA
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,564.1,1269.5,0,200)\fs150\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,556.1,1256.1,0,200)\fs150\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,554.7,1254.7,0,200)\fs150\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,553.4,1253.4,0,200)\fs150\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,552.1,1252.1,0,200)\fs150\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,550.7,1250.7,0,200)\fs150\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,549.4,1249.4,0,200)\fs150\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,548.0,1248.0,0,200)\fs150\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,546.7,1246.7,0,200)\fs150\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,545.4,1245.4,0,200)\fs150\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,544.0,1244.0,0,200)\fs150\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,542.7,1242.7,0,200)\fs150\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\move(540,1240,541.3,1241.3,0,200)\fs150\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 4,0:00:22.24,0:00:23.98,Chave,,0,0,0,,{\pos(540,1240)\fs150\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SAÚDE
-Dialogue: 2,0:00:22.30,0:00:23.98,Flash,,0,0,0,,{\an7\pos(390,1349)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:23.98,0:00:25.48,Rotulo,,0,0,0,,{\move(480,1124,540,1124,0,180)\fad(90,110)}ALÔ,
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,562.5,1267.5,0,200)\fs140\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,555.0,1255.0,0,200)\fs140\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,553.8,1253.8,0,200)\fs140\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,552.5,1252.5,0,200)\fs140\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,551.2,1251.2,0,200)\fs140\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,550.0,1250.0,0,200)\fs140\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,548.8,1248.8,0,200)\fs140\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,547.5,1247.5,0,200)\fs140\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,546.2,1246.2,0,200)\fs140\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,545.0,1245.0,0,200)\fs140\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,543.8,1243.8,0,200)\fs140\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,542.5,1242.5,0,200)\fs140\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\move(540,1240,541.2,1241.2,0,200)\fs140\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 4,0:00:24.04,0:00:25.48,Chave,,0,0,0,,{\pos(540,1240)\fs140\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}SERROTE
-Dialogue: 2,0:00:24.10,0:00:25.48,Flash,,0,0,0,,{\an7\pos(390,1344)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:25.48,0:00:26.93,Rotulo,,0,0,0,,{\move(480,1142,540,1142,0,180)\fad(90,110)}VOCÊ INDICOU,
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,556.7,1260.4,0,200)\fs104\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,551.1,1251.1,0,200)\fs104\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,550.2,1250.2,0,200)\fs104\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,549.3,1249.3,0,200)\fs104\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,548.4,1248.4,0,200)\fs104\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,547.4,1247.4,0,200)\fs104\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,546.5,1246.5,0,200)\fs104\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,545.6,1245.6,0,200)\fs104\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,544.6,1244.6,0,200)\fs104\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,543.7,1243.7,0,200)\fs104\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,542.8,1242.8,0,200)\fs104\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,541.9,1241.9,0,200)\fs104\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\move(540,1240,540.9,1240.9,0,200)\fs104\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 4,0:00:25.54,0:00:26.93,Chave,,0,0,0,,{\pos(540,1240)\fs104\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}A GENTE SONHOU
-Dialogue: 2,0:00:25.60,0:00:26.93,Flash,,0,0,0,,{\an7\pos(390,1326)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:26.93,0:00:28.38,Rotulo,,0,0,0,,{\move(480,1130,540,1130,0,180)\fad(90,110)}E DEUS TÁ
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,560.6,1265.1,0,200)\fs128\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,553.7,1253.7,0,200)\fs128\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,552.6,1252.6,0,200)\fs128\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,551.4,1251.4,0,200)\fs128\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,550.3,1250.3,0,200)\fs128\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,549.1,1249.1,0,200)\fs128\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,548.0,1248.0,0,200)\fs128\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,546.9,1246.9,0,200)\fs128\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,545.7,1245.7,0,200)\fs128\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,544.6,1244.6,0,200)\fs128\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,543.4,1243.4,0,200)\fs128\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,542.3,1242.3,0,200)\fs128\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\move(540,1240,541.1,1241.1,0,200)\fs128\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 4,0:00:26.99,0:00:28.38,Chave,,0,0,0,,{\pos(540,1240)\fs128\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}REALIZANDO
-Dialogue: 2,0:00:27.05,0:00:28.38,Flash,,0,0,0,,{\an7\pos(390,1338)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:28.42,0:00:29.77,Rotulo,,0,0,0,,{\move(480,724,540,724,0,180)\fad(90,110)}MAIS UMA
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,581.8,951.1,0,200)\fs260\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,567.9,927.9,0,200)\fs260\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,565.5,925.5,0,200)\fs260\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,563.2,923.2,0,200)\fs260\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,560.9,920.9,0,200)\fs260\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,558.6,918.6,0,200)\fs260\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,556.2,916.2,0,200)\fs260\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,553.9,913.9,0,200)\fs260\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,551.6,911.6,0,200)\fs260\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,549.3,909.3,0,200)\fs260\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,547.0,907.0,0,200)\fs260\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,544.6,904.6,0,200)\fs260\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\move(540,900,542.3,902.3,0,200)\fs260\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 4,0:00:28.48,0:00:29.77,Chave,,0,0,0,,{\pos(540,900)\fs260\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}UBS
-Dialogue: 2,0:00:28.54,0:00:29.77,Flash,,0,0,0,,{\an7\pos(390,1064)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:29.77,0:00:30.77,Rotulo,,0,0,0,,{\move(480,784,540,784,0,180)\fad(90,110)}NA
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,562.5,927.5,0,200)\fs140\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,555.0,915.0,0,200)\fs140\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,553.8,913.8,0,200)\fs140\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,552.5,912.5,0,200)\fs140\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,551.2,911.2,0,200)\fs140\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,550.0,910.0,0,200)\fs140\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,548.8,908.8,0,200)\fs140\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,547.5,907.5,0,200)\fs140\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,546.2,906.2,0,200)\fs140\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,545.0,905.0,0,200)\fs140\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,543.8,903.8,0,200)\fs140\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,542.5,902.5,0,200)\fs140\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\move(540,900,541.2,901.2,0,200)\fs140\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 4,0:00:29.83,0:00:30.77,Chave,,0,0,0,,{\pos(540,900)\fs140\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}ZONA RURAL
-Dialogue: 2,0:00:29.89,0:00:30.77,Flash,,0,0,0,,{\an7\pos(390,1004)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:30.77,0:00:32.52,Rotulo,,0,0,0,,{\move(480,808,540,808,0,180)\fad(90,110)}COMUNIDADE
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,554.8,918.1,0,200)\fs92\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,549.9,909.9,0,200)\fs92\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,549.0,909.0,0,200)\fs92\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,548.2,908.2,0,200)\fs92\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,547.4,907.4,0,200)\fs92\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,546.6,906.6,0,200)\fs92\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,545.8,905.8,0,200)\fs92\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,544.9,904.9,0,200)\fs92\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,544.1,904.1,0,200)\fs92\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,543.3,903.3,0,200)\fs92\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,542.5,902.5,0,200)\fs92\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,541.6,901.6,0,200)\fs92\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\move(540,900,540.8,900.8,0,200)\fs92\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 4,0:00:30.83,0:00:32.52,Chave,,0,0,0,,{\pos(540,900)\fs92\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}JUREMA DOS MILAGRES
-Dialogue: 2,0:00:30.89,0:00:32.52,Flash,,0,0,0,,{\an7\pos(390,980)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:32.68,0:00:34.68,Rotulo,,0,0,0,,{\move(480,1130,540,1130,0,180)\fad(90,110)}SANTANÓPOLIS
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,560.6,1265.1,0,200)\fs128\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,553.7,1253.7,0,200)\fs128\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,552.6,1252.6,0,200)\fs128\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,551.4,1251.4,0,200)\fs128\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,550.3,1250.3,0,200)\fs128\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,549.1,1249.1,0,200)\fs128\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,548.0,1248.0,0,200)\fs128\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,546.9,1246.9,0,200)\fs128\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,545.7,1245.7,0,200)\fs128\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,544.6,1244.6,0,200)\fs128\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,543.4,1243.4,0,200)\fs128\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,542.3,1242.3,0,200)\fs128\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\move(540,1240,541.1,1241.1,0,200)\fs128\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 4,0:00:32.74,0:00:34.68,Chave,,0,0,0,,{\pos(540,1240)\fs128\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}AVANÇANDO
-Dialogue: 2,0:00:32.80,0:00:34.68,Flash,,0,0,0,,{\an7\pos(390,1338)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:34.68,0:00:35.98,Rotulo,,0,0,0,,{\move(480,1130,540,1130,0,180)\fad(90,110)}AÇÕES QUE FAZEM A
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,560.6,1265.1,0,200)\fs128\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,553.7,1253.7,0,200)\fs128\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,552.6,1252.6,0,200)\fs128\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,551.4,1251.4,0,200)\fs128\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,550.3,1250.3,0,200)\fs128\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,549.1,1249.1,0,200)\fs128\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,548.0,1248.0,0,200)\fs128\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,546.9,1246.9,0,200)\fs128\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,545.7,1245.7,0,200)\fs128\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,544.6,1244.6,0,200)\fs128\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,543.4,1243.4,0,200)\fs128\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,542.3,1242.3,0,200)\fs128\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\move(540,1240,541.1,1241.1,0,200)\fs128\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 4,0:00:34.74,0:00:35.98,Chave,,0,0,0,,{\pos(540,1240)\fs128\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}DIFERENÇA
-Dialogue: 2,0:00:34.80,0:00:35.98,Flash,,0,0,0,,{\an7\pos(390,1338)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
-Dialogue: 3,0:00:35.98,0:00:37.13,Rotulo,,0,0,0,,{\move(480,1130,540,1130,0,180)\fad(90,110)}NA VIDA DO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,560.6,1265.1,0,200)\fs128\1c&H000000&\alpha&H70&\blur12\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,553.7,1253.7,0,200)\fs128\1c&H000E1F00&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,552.6,1252.6,0,200)\fs128\1c&H00102400&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,551.4,1251.4,0,200)\fs128\1c&H00122900&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,550.3,1250.3,0,200)\fs128\1c&H00142E01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,549.1,1249.1,0,200)\fs128\1c&H00163201&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,548.0,1248.0,0,200)\fs128\1c&H00183701&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,546.9,1246.9,0,200)\fs128\1c&H001A3C01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,545.7,1245.7,0,200)\fs128\1c&H001C4101&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,544.6,1244.6,0,200)\fs128\1c&H001F4601&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,543.4,1243.4,0,200)\fs128\1c&H00214B01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,542.3,1242.3,0,200)\fs128\1c&H00234F01&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\move(540,1240,541.1,1241.1,0,200)\fs128\1c&H00255401&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 4,0:00:36.04,0:00:37.13,Chave,,0,0,0,,{\pos(540,1240)\fs128\bord1.5\3c&H00D9F7DE&\fscx135\fscy135\t(0,170,\fscx100\fscy100)\fad(40,110)}NOSSO POVO
-Dialogue: 2,0:00:36.10,0:00:37.13,Flash,,0,0,0,,{\an7\pos(390,1338)\1c&H0014A50A\fad(0,110)\fscx0\t(0,260,\fscx100)}{\p1}m 0 0 l 300 0 300 10 0 10{\p0}
+Dialogue: 4,0:00:00.15,0:00:03.10,Poster,,0,0,0,,{\an5\fs230\move(540,1284,540,1238,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}CIDADE
+Dialogue: 3,0:00:00.15,0:00:03.10,Poster,,0,0,0,,{\an5\fs230\move(540,1284,540,1238,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}CIDADE
+Dialogue: 4,0:00:00.24,0:00:03.10,Poster,,0,0,0,,{\an5\fs230\move(540,1468,540,1422,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}CRESCE
+Dialogue: 3,0:00:00.24,0:00:03.10,Poster,,0,0,0,,{\an5\fs230\move(540,1468,540,1422,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}CRESCE
+Dialogue: 4,0:00:03.30,0:00:05.75,Poster,,0,0,0,,{\an5\fs230\move(540,482,540,436,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}ZONA
+Dialogue: 3,0:00:03.30,0:00:05.75,Poster,,0,0,0,,{\an5\fs230\move(540,482,540,436,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}ZONA
+Dialogue: 4,0:00:03.39,0:00:05.75,Poster,,0,0,0,,{\an5\fs230\move(540,666,540,620,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}RURAL
+Dialogue: 3,0:00:03.39,0:00:05.75,Poster,,0,0,0,,{\an5\fs230\move(540,666,540,620,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}RURAL
+Dialogue: 4,0:00:03.53,0:00:05.75,Apoio,,0,0,0,,{\an8\move(540,742,540,720,0,240)\fad(140,140)}Santanópolis
+Dialogue: 4,0:00:13.23,0:00:15.08,Poster,,0,0,0,,{\an5\fs212\move(540,344,540,298,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}TRABALHO
+Dialogue: 3,0:00:13.23,0:00:15.08,Poster,,0,0,0,,{\an5\fs212\move(540,344,540,298,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}TRABALHO
+Dialogue: 4,0:00:13.37,0:00:15.08,Apoio,,0,0,0,,{\an8\move(540,413,540,391,0,240)\fad(140,140)}chega até as pessoas
+Dialogue: 4,0:00:22.13,0:00:23.98,Poster,,0,0,0,,{\an5\fs230\move(540,1314,540,1268,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}MAIS
+Dialogue: 3,0:00:22.13,0:00:23.98,Poster,,0,0,0,,{\an5\fs230\move(540,1314,540,1268,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}MAIS
+Dialogue: 4,0:00:22.22,0:00:23.98,Poster,,0,0,0,,{\an5\fs230\move(540,1498,540,1452,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}SAÚDE
+Dialogue: 3,0:00:22.22,0:00:23.98,Poster,,0,0,0,,{\an5\fs230\move(540,1498,540,1452,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}SAÚDE
+Dialogue: 4,0:00:28.42,0:00:30.77,Poster,,0,0,0,,{\an5\fs230\move(540,390,540,344,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}MAIS
+Dialogue: 3,0:00:28.42,0:00:30.77,Poster,,0,0,0,,{\an5\fs230\move(540,390,540,344,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}MAIS
+Dialogue: 4,0:00:28.51,0:00:30.77,Poster,,0,0,0,,{\an5\fs230\move(540,574,540,528,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}UMA
+Dialogue: 3,0:00:28.51,0:00:30.77,Poster,,0,0,0,,{\an5\fs230\move(540,574,540,528,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}UMA
+Dialogue: 4,0:00:28.60,0:00:30.77,Poster,,0,0,0,,{\an5\fs230\move(540,758,540,712,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}UBS
+Dialogue: 3,0:00:28.60,0:00:30.77,Poster,,0,0,0,,{\an5\fs230\move(540,758,540,712,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}UBS
+Dialogue: 4,0:00:28.74,0:00:30.77,Apoio,,0,0,0,,{\an8\move(540,834,540,812,0,240)\fad(140,140)}na zona rural
+Dialogue: 4,0:00:30.77,0:00:32.52,Poster,,0,0,0,,{\an5\fs230\move(540,851,540,805,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}JUREMA
+Dialogue: 3,0:00:30.77,0:00:32.52,Poster,,0,0,0,,{\an5\fs230\move(540,851,540,805,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}JUREMA
+Dialogue: 4,0:00:30.86,0:00:32.52,Poster,,0,0,0,,{\an5\fs158\move(540,1006,540,960,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}DOS MILAGRES
+Dialogue: 3,0:00:30.86,0:00:32.52,Poster,,0,0,0,,{\an5\fs158\move(540,1006,540,960,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}DOS MILAGRES
+Dialogue: 4,0:00:31.00,0:00:32.52,Apoio,,0,0,0,,{\an8\move(540,1053,540,1031,0,240)\fad(140,140)}comunidade
+Dialogue: 4,0:00:35.93,0:00:37.13,Poster,,0,0,0,,{\an5\fs230\move(540,1314,540,1268,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1a&HFF&\3c&HFFFFFF&\bord4.5\shad0}NOSSO
+Dialogue: 3,0:00:35.93,0:00:37.13,Poster,,0,0,0,,{\an5\fs230\move(540,1314,540,1268,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&H90&\3c&H000000&\3a&H78&\bord12\blur14\shad0}NOSSO
+Dialogue: 4,0:00:36.02,0:00:37.13,Poster,,0,0,0,,{\an5\fs230\move(540,1498,540,1452,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H0014A50A\bord0\shad5\4c&H00275901\4a&H30&}POVO
+Dialogue: 3,0:00:36.02,0:00:37.13,Poster,,0,0,0,,{\an5\fs230\move(540,1498,540,1452,0,260)\fscx80\fscy108\t(0,260,\fscx74\fscy100)\fad(120,140)\1c&H000000&\1a&HB0&\3c&H000000&\3a&HB0&\bord8\blur14\shad0}POVO
 Dialogue: 9,0:00:03.10,0:00:03.32,Flash,,0,0,0,,{\an7\pos(0,0)\alpha&H40&\t(0,220,\alpha&HFF&)\p1}m 0 0 l 1080 0 1080 1920 0 1920{\p0}
 Dialogue: 9,0:00:20.43,0:00:20.65,Flash,,0,0,0,,{\an7\pos(0,0)\alpha&H40&\t(0,220,\alpha&HFF&)\p1}m 0 0 l 1080 0 1080 1920 0 1920{\p0}
 Dialogue: 9,0:00:28.37,0:00:28.59,Flash,,0,0,0,,{\an7\pos(0,0)\alpha&H40&\t(0,220,\alpha&HFF&)\p1}m 0 0 l 1080 0 1080 1920 0 1920{\p0}

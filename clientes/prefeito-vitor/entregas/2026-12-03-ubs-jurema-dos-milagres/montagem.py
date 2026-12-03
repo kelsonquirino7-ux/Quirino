@@ -158,7 +158,7 @@ LEG = [
 o74, o86, o88 = inicio["6674"], inicio["6686"], inicio["6688"]
 LET = [
     (O92 + 1.40, O92 + 4.35, 1330, [("CIDADE", "cheio"), ("CRESCE", "vazado")], None),
-    (o74 + 0.20, o74 + 2.65, 560, [("ZONA", "vazado"), ("RURAL", "cheio")], "Santanópolis"),
+    (o74 + 0.20, o74 + 2.65, 560, [("JUREMA", "cheio"), ("DOS MILAGRES", "vazado")], "Santanópolis"),
     (o86 + 0.10, o86 + 1.95, 330, [("TRABALHO", "cheio")], "chega até as pessoas"),
     (O91 + 3.35, O91 + 5.20, 1360, [("MAIS", "vazado"), ("SAÚDE", "cheio")], None),
     (OVO + 9.65, OVO + 12.0, 560, [("MAIS", "cheio"), ("UMA", "vazado"), ("UBS", "cheio")], "na zona rural"),

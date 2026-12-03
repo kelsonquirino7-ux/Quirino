@@ -174,7 +174,7 @@ ass = [
     "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
     "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-    "Style: Legenda,Inter SemiBold,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,2.4,1.5,2,90,90,110,1",
+    "Style: Legenda,Inter SemiBold,42,&H00FFFFFF,&H00FFFFFF,&H00275901,&H64000000,0,0,0,0,100,100,0,0,1,3.6,2,2,90,90,110,1",
     "Style: Poster,Inter Black,200,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,74,100,-4,0,1,0,0,5,40,40,0,1",
     "Style: Apoio,Inter SemiBold,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,0,3,8,40,40,0,1",
     "Style: Flash,Montserrat Thin Black,10,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1",

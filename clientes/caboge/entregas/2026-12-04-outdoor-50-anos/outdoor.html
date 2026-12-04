@@ -13,13 +13,14 @@ html,body{width:3600px;height:1200px;overflow:hidden}
 .brilho{position:absolute;left:-60px;top:40px;width:1400px;height:1300px;border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,.4) 55%,rgba(255,255,255,0))}
 .foto{position:absolute;left:40px;top:28px;height:1750px;filter:brightness(.96) contrast(1.06) saturate(1.08) drop-shadow(0 20px 40px rgba(20,40,90,.25))}
-.texto{position:absolute;left:1290px;top:200px;width:1700px;color:#1B2A5E}
+.texto{position:absolute;left:1290px;top:175px;width:1500px;text-align:center;color:#1B2A5E}
 .topo{font:900 100px/1.08 "Montserrat";letter-spacing:1px;color:#3A4A72}
 .topo b{color:#1B2A5E}
-.script{font:400 118px/1.25 "Pacifico";margin-top:95px;color:#1B2A5E}
+.script{font:400 118px/1.25 "Pacifico";margin-top:60px;color:#1B2A5E}
 .nome{font:900 320px/0.95 "Montserrat";letter-spacing:-6px;color:#1B2A5E;margin-top:-10px;
   text-shadow:0 6px 0 #0F1A40,0 14px 24px rgba(15,26,64,.35)}
-.data{font:800 88px/1 "Montserrat";color:#1B2A5E;margin-top:62px;margin-left:6px}
+.data{font:800 88px/1 "Montserrat";color:#1B2A5E;margin-top:34px}
+.fit{display:inline-block;white-space:nowrap}
 .data span{font-weight:600}
 </style>
 <div class="outdoor">
@@ -29,9 +30,11 @@ html,body{width:3600px;height:1200px;overflow:hidden}
   <div class="brilho"></div>
   <img class="foto" src="../../fotos/retratos/sem-fundo/caboge-chapeu-sem-fundo-2x.png" alt="Caboge">
   <div class="texto">
-    <div class="topo">SANTANÓPOLIS CELEBRA<br>COM VOCÊ <b>SEUS 50 ANOS</b></div>
+    <div class="topo"><div class="fit">SANTANÓPOLIS CELEBRA</div><div class="fit">COM VOCÊ <b>SEUS 50 ANOS</b></div></div>
     <div class="script">Feliz Aniversário,</div>
-    <div class="nome">Caboge!</div>
+    <div class="nome"><span class="fit">Caboge!</span></div>
     <div class="data"><span>8 de</span> DEZEMBRO</div>
   </div>
 </div>
+<script>/* cada linha .fit ocupa a largura exata entre os balões */
+document.fonts.ready.then(()=>{const W=document.querySelector(".texto").clientWidth;document.querySelectorAll(".fit").forEach(e=>{e.style.display="inline-block";const fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(fs*W/e.getBoundingClientRect().width)+"px"})})</script>

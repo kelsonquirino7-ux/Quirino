@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Legenda,Exo 2 ExtraBold,82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,4,5,60,60,0,1
+Style: Caixa,Exo 2 ExtraBold,82,&H008F4F1D,&H008F4F1D,&H008F4F1D,&H008F4F1D,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: Destaque,Exo 2 ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H008F4F1D,&H60000000,0,0,0,0,100,100,0,0,3,29,0,5,90,90,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 3,0:00:00.30,0:00:04.80,Destaque,,0,0,0,,{\an5\pos(540,384)\fscx55\fscy55\t(0,160,\fscx108\fscy108)\t(160,240,\fscx100\fscy100)\fad(0,180)}FORMATURA PROERD 2026
+Dialogue: 3,0:00:09.20,0:00:12.80,Destaque,,0,0,0,,{\an5\pos(540,384)\fscx55\fscy55\t(0,160,\fscx108\fscy108)\t(160,240,\fscx100\fscy100)\fad(0,180)}O LEÃO CHEGOU!
+Dialogue: 3,0:00:20.20,0:00:24.30,Destaque,,0,0,0,,{\an5\pos(540,384)\fscx55\fscy55\t(0,160,\fscx108\fscy108)\t(160,240,\fscx100\fscy100)\fad(0,180)}CERTIFICADO NA MÃO!
+Dialogue: 3,0:00:36.80,0:00:40.50,Destaque,,0,0,0,,{\an5\pos(540,384)\fscx55\fscy55\t(0,160,\fscx108\fscy108)\t(160,240,\fscx100\fscy100)\fad(0,180)}TURMA CAMPEÃ!
+Dialogue: 3,0:00:45.00,0:00:49.50,Destaque,,0,0,0,,{\an5\pos(540,384)\fscx55\fscy55\t(0,160,\fscx108\fscy108)\t(160,240,\fscx100\fscy100)\fad(0,180)}CRIANÇAS LONGE DAS DROGAS
+Dialogue: 3,0:00:56.00,0:01:00.50,Destaque,,0,0,0,,{\an5\pos(540,384)\fscx55\fscy55\t(0,160,\fscx108\fscy108)\t(160,240,\fscx100\fscy100)\fad(0,180)}DIZER NÃO, NÃO, NÃO!

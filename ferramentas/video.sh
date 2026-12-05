@@ -52,8 +52,9 @@ if [ $ANIM = 1 ] || [ -n "$DEST" ]; then
   [ $ANIM = 1 ] && LEG=""   # já está no .ass
 fi
 if [ -n "$LEG" ]; then
-  ESTILO="FontName=Inter,Bold=1,FontSize=$([ $FMT = 9x16 ] && echo 13 || echo 18),PrimaryColour=&H00FFFFFF,OutlineColour=&H00${CONT:4:2}${CONT:2:2}${CONT:0:2},BorderStyle=1,Outline=$([ "$CONT" = 000000 ] && echo 2 || echo 3),Shadow=0,MarginV=$([ $FMT = 9x16 ] && echo 70 || echo 40)"
-  F+="[$ATUAL]subtitles='$(realpath "$LEG")':force_style='$ESTILO'[v1];"; ATUAL=v1
+  FONTE=$(python3 -c "import json;print(json.load(open('$D/video.json')).get('fonte','Inter'))" 2>/dev/null || echo Inter)
+  ESTILO="FontName=$FONTE,Bold=1,FontSize=$([ $FMT = 9x16 ] && echo 14 || echo 18),PrimaryColour=&H00FFFFFF,OutlineColour=&H00${CONT:4:2}${CONT:2:2}${CONT:0:2},BorderStyle=1,Outline=$([ "$CONT" = 000000 ] && echo 2 || echo 3),Shadow=0,MarginV=$([ $FMT = 9x16 ] && echo 48 || echo 40)"
+  F+="[$ATUAL]subtitles='$(realpath "$LEG")':fontsdir='$RAIZ/ferramentas/fontes/ttf':force_style='$ESTILO'[v1];"; ATUAL=v1
 fi
 if [ $MARCA = 1 ] && [ -n "$LOGO" ]; then
   ENTR+=(-i "$LOGO"); LW=$((W/4))

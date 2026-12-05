@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Monta o vídeo final: cortes dos brutos (Drive) + lettering atrás da praça + vinheta.
+# Monta o vídeo final: cortes dos brutos (Drive) + lettering por cima + vinheta sem @.
 # Uso: bash montagem.sh <pasta_dos_brutos> [so-cena saida.mp4]  (só a cena, sem texto, para testes)
 set -euo pipefail
 D=$1; E="$(cd "$(dirname "$0")" && pwd)"; R="$(cd "$E/../../../.." && pwd)"; T=$(mktemp -d)
@@ -13,8 +13,7 @@ for c in "${CL[@]}"; do set -- $c; IN+=(-ss $2 -t $3 -i "$D/$1"); N=$(python3 -c
   L+="[v$i]"; i=$((i+1)); done
 ffmpeg -hide_banner -loglevel error -y "${IN[@]}" -filter_complex "${F}${L}concat=n=$i:v=1:a=0[c]" -map "[c]" -c:v libx264 -crf 12 -preset fast "$T/cena.mp4"
 if [ "${2:-}" = so-cena ]; then mv "$T/cena.mp4" "$3"; rm -r "$T"; exit 0; fi
-# máscara do céu feita no Magnific (video_segment "the sky", trechos acima colados); sem ela, máscara por cor
-M=(); [ -f "$E/mascara-ceu-magnific.mp4" ] && M=(-m "$E/mascara-ceu-magnific.mp4")
-python3 "$R/ferramentas/atras.py" -v "$T/cena.mp4" "${M[@]}" -t "$E/lettering.ass" -o "$T/letter.mp4"
+# lettering por cima da imagem (pedido do dono); para texto atrás da cena use ferramentas/atras.py
+ffmpeg -hide_banner -loglevel error -y -i "$T/cena.mp4" -vf "ass='$E/lettering.ass':fontsdir='$R/ferramentas/fontes/ttf'" -c:v libx264 -crf 14 -preset medium "$T/letter.mp4"
 bash "$R/ferramentas/video.sh" -c prefeitura-santanopolis -i "$T/letter.mp4" -o "$E/praca-pintura-lettering-9x16.mp4" -f 9x16 -V "$E/vinheta-sem-arroba.png"
 rm -r "$T"

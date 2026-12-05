@@ -1,6 +1,6 @@
 # Lettering — pintura da praça (tempos no vídeo final, sem a vinheta)
 # Só frases positivas e no presente (vivência atual da obra); sem "antes x depois", nada do passado.
-# Texto fica no céu, ATRÁS da praça (ferramentas/atras.py recorta o céu quadro a quadro)
+# Lettering por cima da imagem, posicionado na área do céu
 # ~script  °fantasma  *caixa azul   @s = atraso da linha   [y= centro, w= largura, x= centro horizontal]
 0.15-2.25   CADA / PINCELADA / @0.70 ~com cuidado [y=0.16 w=0.80]
 2.35-4.40   COR / QUE / @0.65 ~acolhe [y=0.15 w=0.62]

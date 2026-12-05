@@ -5,12 +5,12 @@
 Como funciona, quadro a quadro:
   1. máscara do céu por cor (nuvem clara/pouco saturada ou azul-céu claro), só as regiões
      ligadas à borda de cima da imagem; postes azuis saturados e escuros ficam de fora;
-  2. o céu é escurecido um pouco (padrão 42%) para o texto branco ter leitura;
+  2. opcional: escurecer o céu (--escurecer, padrão 0 = cor original);
   3. o texto (renderizado sobre preto e sobre branco para extrair o alfa) é aplicado
      multiplicado pela máscara do céu.
 
 Uso:
-  python3 ferramentas/atras.py -v cena.mp4 -t texto.ass -o saida.mp4 [--escurecer 0.42] [--mascara teste.png]
+  python3 ferramentas/atras.py -v cena.mp4 -t texto.ass -o saida.mp4 [-m mascara_ceu.mp4] [--escurecer 0]
   --quadro SEG  salva só um quadro de teste (máscara + resultado) em saida.png
 """
 import argparse, subprocess, sys
@@ -73,7 +73,8 @@ def main():
     ap.add_argument("-v", required=True)
     ap.add_argument("-t", required=True)
     ap.add_argument("-o", required=True)
-    ap.add_argument("--escurecer", type=float, default=0.42)
+    ap.add_argument("--escurecer", type=float, default=0.0)
+    ap.add_argument("-m", help="vídeo de máscara do céu (branco = céu), ex.: Magnific video_segment; sem ele, máscara por cor")
     ap.add_argument("--quadro", type=float)
     a = ap.parse_args()
     pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -100,12 +101,20 @@ def main():
                                 "-s", f"{w}x{h}", "-r", fr, "-i", "-", "-c:v", "libx264", "-preset", "medium",
                                 "-crf", "15", "-pix_fmt", "yuv420p", a.o], stdin=subprocess.PIPE)
     k = 0
-    for f, tk, tw in zip(ler(cena, w, h), ler(texto("black"), w, h), ler(texto("white"), w, h)):
+    if a.m:
+        masc = ler(["ffmpeg", "-v", "error", *ss, "-i", a.m, *nq, "-vf", f"scale={w}:{h},format=gray",
+                    "-f", "rawvideo", "-pix_fmt", "gray", "-"], w, h, 1)
+    else:
+        masc = iter(lambda: None, 0)
+    for f, tk, tw, mk in zip(ler(cena, w, h), ler(texto("black"), w, h), ler(texto("white"), w, h), masc):
         f = f.astype(np.float32)
         tk, tw = tk.astype(np.float32), tw.astype(np.float32)
         alfa = np.clip(1 - (tw - tk).mean(axis=2, keepdims=True) / 255.0, 0, 1)
         cor = np.where(alfa > 0.004, tk / np.maximum(alfa, 0.004), 0)
-        m = mascara_ceu(f.astype(np.uint8))[..., None]
+        if mk is not None:
+            m = cv2.GaussianBlur(mk, (3, 3), 0).astype(np.float32)[..., None] / 255.0
+        else:
+            m = mascara_ceu(f.astype(np.uint8))[..., None]
         f = f * (1 - a.escurecer * m)
         al = alfa * m
         r = np.clip(f * (1 - al) + cor * al, 0, 255).astype(np.uint8)

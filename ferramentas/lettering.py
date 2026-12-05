@@ -168,7 +168,7 @@ def main():
                 continue
             alfa = "&H6A&" if ln["tipo"] == "fantasma" else "&H00&"
             # sombra suave (camada 0) para leitura sobre céu claro + texto (camada 2)
-            ev.append((0, a_, z_, rf"{{{comum}\1c&H000000&\1a&H70&\blur14{fade}{pop}}}{ln['txt']}"))
+            ev.append((0, a_, z_, rf"{{{comum}\bord{fs * 0.06:.0f}\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur{fs * 0.12:.0f}{fade}{pop}}}{ln['txt']}"))
             ev.append((2, a_, z_, rf"{{{comum}\1c&HFFFFFF&\1a{alfa}{fade}{pop}}}{ln['txt']}"))
 
     cab = f"""[Script Info]

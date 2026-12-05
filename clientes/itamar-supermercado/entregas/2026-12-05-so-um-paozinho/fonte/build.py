@@ -12,7 +12,7 @@ CONT=t; TOTAL=t+VIN
 # legendas: (segmento, offset no fonte do segmento, [(ini,fim,texto) em tempo do arquivo original])
 fala={1:(3.15,[(3.28,3.92,"Minha gente,"),(4.30,5.22,"hoje eu vim aqui no Itamar"),(5.22,6.44,"só comprar um pãozinho..."),(6.66,7.26,"mas eu acho que"),(7.26,8.15,"essa missão vai dar errado!")]),
  4:(1.0,[(1.18,2.38,"Olha isso, minha gente!"),(2.64,4.08,"Como é que alguém entra aqui"),(4.08,5.95,"e sai levando só um pão?")]),
- 7:(0.0,[(0.45,2.58,"Tem opção para o café da manhã,"),(2.70,3.92,"para o lanche da tarde"),(3.92,5.66,"e até para aquela vontade"),(5.66,7.35,"de comer uma coisinha gostosa!")]),
+ 7:(0.75,[(0.80,2.58,"Tem opção para o café da manhã,"),(2.70,3.92,"para o lanche da tarde"),(3.92,5.66,"e até para aquela vontade"),(5.66,7.35,"de comer uma coisinha gostosa!")]),
  9:(1.3,[(1.46,3.36,"Agora eu vou precisar provar,"),(3.36,4.95,"porque só olhar não tá dando!")]),
  13:(0.6,[(0.78,2.42,"E não é só a padaria, não!"),(2.60,4.62,"Aqui você encontra variedade"),(4.62,6.06,"para fazer suas compras"),(6.06,6.85,"em um só lugar.")]),
  19:(0.0,[(0.25,1.76,"Agora me diga:"),(1.96,3.38,"você também conseguiria"),(3.38,4.24,"entrar aqui no Itamar"),(4.24,6.0,"e comprar só um pãozinho?"),(6.0,7.8,"Passa aqui e vem conferir!")])}

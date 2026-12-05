@@ -79,7 +79,11 @@ def caixa_arredondada(w, h, r):
 
 
 def legenda_animada(cues, cfg, W, H, vertical, medir, S):
-    caixa, tcaixa = cor_ass(cfg["caixa"]), cor_ass(cfg["texto_caixa"])
+    caixa, tcaixa = cor_ass(cfg.get("legenda_caixa", cfg["caixa"])), cor_ass(cfg["texto_caixa"])
+    # cores opcionais da legenda (video.json): texto, contorno e palavra da vez
+    ltxt = cor_ass(cfg.get("legenda_texto", "#FFFFFF"))
+    lcont = cor_ass(cfg.get("legenda_contorno", "#000000"))
+    lcaixa_txt = cor_ass(cfg["legenda_texto_caixa"]) if "legenda_texto_caixa" in cfg else None
     maxw = W * (0.80 if vertical else 0.70)
     maxp = 3 if vertical else 5
     cy = H * (0.68 if vertical else 0.84)
@@ -119,9 +123,11 @@ def legenda_animada(cues, cfg, W, H, vertical, medir, S):
                 ev.append((1, a, z, "Caixa",
                            rf"{{\an5\pos({centros[i]:.0f},{cy:.0f})\bord0\shad0\1c{caixa}"
                            rf"\fscx80\fscy80\t(0,80,\fscx100\fscy100)\p1}}{caixa_arredondada(bw, bh, S * 0.2)}"))
-                partes = [(rf"{{\1c{tcaixa}\3a&HFF&\4a&HFF&}}{w}{{\1c&HFFFFFF&\3a&H00&\4a&H80&}}" if j == i else w)
-                          for j, w in enumerate(bloco)]
-                ev.append((2, a, z, "Legenda", rf"{{\an5\pos({W / 2:.0f},{cy:.0f}){entrada}}}" + r"\h ".join(partes)))
+                volta = rf"{{\1c{ltxt}\3c{lcont}\3a&H00&\4a&H80&}}"
+                destaque = (rf"{{\1c{lcaixa_txt}\3c{lcont}\4a&HFF&}}" if lcaixa_txt
+                            else rf"{{\1c{tcaixa}\3a&HFF&\4a&HFF&}}")
+                partes = [(destaque + w + volta if j == i else w) for j, w in enumerate(bloco)]
+                ev.append((2, a, z, "Legenda", rf"{{\an5\pos({W / 2:.0f},{cy:.0f}){entrada}}}" + volta + r"\h ".join(partes)))
     return ev
 
 
@@ -171,7 +177,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Legenda,{fonte},{S},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,{S * 0.09:.0f},{S * 0.05:.0f},5,60,60,0,1
+Style: Legenda,{fonte},{S},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,{S * cfg.get('legenda_espessura', 0.09):.0f},{S * 0.05:.0f},5,60,60,0,1
 Style: Caixa,{fonte},{S},{caixa},{caixa},{caixa},{caixa},0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
 Style: Destaque,{fonte},{SD},{tcaixa},{tcaixa},{caixa},&H60000000,0,0,0,0,100,100,0,0,3,{SD * 0.28:.0f},0,5,90,90,0,1
 

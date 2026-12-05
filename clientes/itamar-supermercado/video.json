@@ -1,5 +1,7 @@
 {
   "fonte": "Baloo 2 ExtraBold", "arquivo_fonte": "baloo-2-latin-800-normal.ttf",
   "caixa": "#FFD302", "texto_caixa": "#280E01",
-  "obs": "Cores do brief. Marrom sobre amarelo = contraste 12.6:1."
+  "legenda_texto": "#FFFFFF", "legenda_contorno": "#FFD302", "legenda_caixa": "#FF291E", "legenda_texto_caixa": "#FFFFFF",
+  "legenda_espessura": 0.07,
+  "obs": "Cores do brief. Marrom sobre amarelo = contraste 12.6:1. Legenda (pedido do dono, 05/12/2026): branca com contorno amarelo fino; palavra da vez em caixa vermelha, também branca com contorno amarelo."
 }

@@ -1,0 +1,10 @@
+# n inicio fim posicao(cima|baixo)  — letterings vazados gerados no Magnific (folha-magnific.png)
+1 6.8 9.6 cima
+2 10.0 12.6 cima
+3 13.1 15.7 cima
+4 16.0 18.1 cima
+5 18.4 21.4 cima
+6 21.8 24.5 cima
+7 24.9 26.5 baixo
+8 26.7 28.3 baixo
+9 28.5 30.2 baixo

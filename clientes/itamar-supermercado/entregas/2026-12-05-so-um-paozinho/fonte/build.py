@@ -2,21 +2,22 @@ import subprocess,json,os,sys
 S="/tmp/claude-0/s/523978551744/scratchpad"; R="/home/user/Quirino"
 OUT=sys.argv[1]; TR=1.3; VIN=3.0
 TRCUT={}
+NOTR={2}  # cena 2->3: movimento de câmera + fusão já embutidos em s2/23.mov (sem o blogueiro gerado por IA)
 TRFILE={2:'t2v2'}  # t2 refeita: termina no quadro em que ele começa a falar (IMG_3699 0,75 s)
 dur=lambda f: float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
-scenes=[[1,2,3],[4,21,22,6],[7,8],[9,10,12],[13,14,15,16,17,18],[19,20]]
+scenes=[[1,2,3],[4,21,22,6],[23,8],[9,10,12],[13,14,15,16,17,18],[19,20]]
 segs=[];t=0;start={}
 for k,sc in enumerate(scenes):
     for n in sc:
         f=f"{S}/s2/{n:02d}.mov"; d=dur(f); start[n]=t; segs.append(("seg",f,d,0)); t+=d
-    if k<5:
+    if k<5 and k+1 not in NOTR:
         src,dd=TRCUT.get(k+1,(5.083,TR))
         segs.append(("tr",f"{S}/tr/{TRFILE.get(k+1,f't{k+1}')}.mov",dd,src)); t+=dd
 CONT=t; TOTAL=t+VIN
 # legendas: (segmento, offset no fonte do segmento, [(ini,fim,texto) em tempo do arquivo original])
 fala={1:(3.15,[(3.28,3.92,"Minha gente,"),(4.30,5.22,"hoje eu vim aqui no Itamar"),(5.22,6.44,"só comprar um pãozinho..."),(6.66,7.26,"mas eu acho que"),(7.26,8.15,"essa missão vai dar errado!")]),
  4:(1.0,[(1.18,2.38,"Olha isso, minha gente!"),(2.64,4.08,"Como é que alguém entra aqui"),(4.08,5.95,"e sai levando só um pão?")]),
- 7:(0.75,[(0.80,2.58,"Tem opção para o café da manhã,"),(2.70,3.92,"para o lanche da tarde"),(3.92,5.66,"e até para aquela vontade"),(5.66,7.35,"de comer uma coisinha gostosa!")]),
+ 23:(0.10,[(0.80,2.58,"Tem opção para o café da manhã,"),(2.70,3.92,"para o lanche da tarde"),(3.92,5.66,"e até para aquela vontade"),(5.66,7.35,"de comer uma coisinha gostosa!")]),
  9:(1.3,[(1.46,3.36,"Agora eu vou precisar provar,"),(3.36,4.95,"porque só olhar não tá dando!")]),
  13:(0.6,[(0.78,2.42,"E não é só a padaria, não!"),(2.60,4.62,"Aqui você encontra variedade"),(4.62,6.06,"para fazer suas compras"),(6.06,6.85,"em um só lugar.")]),
  19:(0.0,[(0.25,1.76,"Agora me diga:"),(1.96,3.38,"você também conseguiria"),(3.38,4.24,"entrar aqui no Itamar"),(4.24,6.0,"e comprar só um pãozinho?"),(6.0,7.8,"Passa aqui e vem conferir!")])}

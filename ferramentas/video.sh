@@ -9,13 +9,15 @@
 #     -m  coloca o logo do cliente pequeno no canto superior
 #     -q  coloca o crédito "PRODUÇÃO quirino" nos 4 primeiros segundos
 #     -v  duração da vinheta final em segundos (padrão 3; 0 = sem vinheta)
+#     -V  imagem de vinheta alternativa (ex.: versão sem @), no lugar de modelos/vinheta-<formato>.png
 #     -a  legenda animada estilo Reels (usa o .srt do -l; palavra da vez em caixa na cor do cliente)
 #     -d  arquivo de textos de destaque, uma linha por texto:  0:03-0:06 OBRA ENTREGUE
 #     -z  zoom de impacto nos segundos indicados, separados por vírgula (ex.: -z 2.5,8,14)
 set -euo pipefail
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
-FMT=9x16; LEG=""; MARCA=0; CRED=0; VDUR=3; ANIM=0; DEST=""; ZOOM=""
-while getopts "c:i:o:f:l:mqv:ad:z:" o; do case $o in
+FMT=9x16; VINALT=""; LEG=""; MARCA=0; CRED=0; VDUR=3; ANIM=0; DEST=""; ZOOM=""
+while getopts "c:i:o:f:l:mqv:V:ad:z:" o; do case $o in
+  V) VINALT=$OPTARG;;
   a) ANIM=1;; d) DEST=$OPTARG;; z) ZOOM=$OPTARG;;
   c) CLI=$OPTARG;; i) IN=$OPTARG;; o) OUT=$OPTARG;; f) FMT=$OPTARG;; l) LEG=$OPTARG;;
   m) MARCA=1;; q) CRED=1;; v) VDUR=$OPTARG;; *) sed -n '2,15p' "$0"; exit 1;; esac; done
@@ -23,6 +25,7 @@ while getopts "c:i:o:f:l:mqv:ad:z:" o; do case $o in
 D="$RAIZ/clientes/$CLI"; [ -d "$D" ] || { echo "Cliente não encontrado: $D"; exit 1; }
 if [ "$FMT" = 9x16 ]; then W=1080; H=1920; else W=1920; H=1080; fi
 VIN="$D/modelos/vinheta-$FMT.png"
+[ -n "$VINALT" ] && VIN=$VINALT
 [ -f "$VIN" ] || node "$RAIZ/ferramentas/render.js" "$D/modelos/vinheta-$FMT.html" >/dev/null
 
 LOGO=$(ls "$D"/identidade/*branco*.png 2>/dev/null | head -1 || true)

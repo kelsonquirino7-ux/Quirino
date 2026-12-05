@@ -1,0 +1,101 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Letter,Exo 2 ExtraBold,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:02.25,Letter,,0,0,0,,{\an7\pos(108,20)\org(365,178)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CADA
+Dialogue: 2,0:00:00.15,0:00:02.25,Letter,,0,0,0,,{\an7\pos(108,20)\org(365,178)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CADA
+Dialogue: 0,0:00:00.47,0:00:02.25,Letter,,0,0,0,,{\an7\pos(108,190)\org(540,319)\fnExo 2 ExtraBold\fs233.8\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PINCELADA
+Dialogue: 2,0:00:00.47,0:00:02.25,Letter,,0,0,0,,{\an7\pos(108,190)\org(540,319)\fnExo 2 ExtraBold\fs233.8\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PINCELADA
+Dialogue: 0,0:00:00.85,0:00:02.25,Letter,,0,0,0,,{\an7\pos(160,316)\org(557,427)\fnKaushan Script\fs241.2\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}com cuidado
+Dialogue: 2,0:00:00.85,0:00:02.25,Letter,,0,0,0,,{\an7\pos(160,316)\org(557,427)\fnKaushan Script\fs241.2\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}com cuidado
+Dialogue: 0,0:00:02.35,0:00:04.40,Letter,,0,0,0,,{\an7\pos(205,-33)\org(396,125)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}COR
+Dialogue: 2,0:00:02.35,0:00:04.40,Letter,,0,0,0,,{\an7\pos(205,-33)\org(396,125)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}COR
+Dialogue: 0,0:00:02.67,0:00:04.40,Letter,,0,0,0,,{\an7\pos(205,124)\org(399,282)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}QUE
+Dialogue: 2,0:00:02.67,0:00:04.40,Letter,,0,0,0,,{\an7\pos(205,124)\org(399,282)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}QUE
+Dialogue: 0,0:00:03.00,0:00:04.40,Letter,,0,0,0,,{\an7\pos(341,277)\org(601,418)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}acolhe
+Dialogue: 2,0:00:03.00,0:00:04.40,Letter,,0,0,0,,{\an7\pos(341,277)\org(601,418)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}acolhe
+Dialogue: 0,0:00:04.55,0:00:06.60,Letter,,0,0,0,,{\an7\pos(86,-85)\org(343,74)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CADA
+Dialogue: 2,0:00:04.55,0:00:06.60,Letter,,0,0,0,,{\an7\pos(86,-85)\org(343,74)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CADA
+Dialogue: 0,0:00:04.87,0:00:06.60,Letter,,0,0,0,,{\an7\pos(86,119)\org(432,255)\fnExo 2 ExtraBold\fs283.9\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DEMÃO
+Dialogue: 2,0:00:04.87,0:00:06.60,Letter,,0,0,0,,{\an7\pos(86,119)\org(432,255)\fnExo 2 ExtraBold\fs283.9\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DEMÃO
+Dialogue: 0,0:00:05.25,0:00:06.60,Letter,,0,0,0,,{\an7\pos(128,277)\org(446,385)\fnKaushan Script\fs217.8\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}é um passo
+Dialogue: 2,0:00:05.25,0:00:06.60,Letter,,0,0,0,,{\an7\pos(128,277)\org(446,385)\fnKaushan Script\fs217.8\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}é um passo
+Dialogue: 0,0:00:06.70,0:00:08.60,Letter,,0,0,0,,{\an7\pos(239,-34)\org(484,125)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AZUL
+Dialogue: 2,0:00:06.70,0:00:08.60,Letter,,0,0,0,,{\an7\pos(239,-34)\org(484,125)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AZUL
+Dialogue: 0,0:00:07.00,0:00:08.60,Letter,,0,0,0,,{\an7\pos(745,52)\org(788,230)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}e
+Dialogue: 2,0:00:07.00,0:00:08.60,Letter,,0,0,0,,{\an7\pos(745,52)\org(788,230)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}e
+Dialogue: 0,0:00:07.25,0:00:08.60,Letter,,0,0,0,,{\an7\pos(238,228)\org(540,350)\fnExo 2 ExtraBold\fs222.1\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}BRANCO
+Dialogue: 2,0:00:07.25,0:00:08.60,Letter,,0,0,0,,{\an7\pos(238,228)\org(540,350)\fnExo 2 ExtraBold\fs222.1\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}BRANCO
+Dialogue: 0,0:00:08.70,0:00:10.60,Letter,,0,0,0,,{\an7\pos(195,-30)\org(541,91)\fnExo 2 ExtraBold\fs219.9\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AS CORES
+Dialogue: 2,0:00:08.70,0:00:10.60,Letter,,0,0,0,,{\an7\pos(195,-30)\org(541,91)\fnExo 2 ExtraBold\fs219.9\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AS CORES
+Dialogue: 0,0:00:09.02,0:00:10.60,Letter,,0,0,0,,{\an7\pos(194,93)\org(540,208)\fnExo 2 ExtraBold\fs209.7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DA NOSSA
+Dialogue: 2,0:00:09.02,0:00:10.60,Letter,,0,0,0,,{\an7\pos(194,93)\org(540,208)\fnExo 2 ExtraBold\fs209.7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DA NOSSA
+Dialogue: 0,0:00:09.40,0:00:10.60,Letter,,0,0,0,,{\an7\pos(369,184)\org(621,324)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}cidade
+Dialogue: 2,0:00:09.40,0:00:10.60,Letter,,0,0,0,,{\an7\pos(369,184)\org(621,324)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}cidade
+Dialogue: 0,0:00:10.70,0:00:12.90,Letter,,0,0,0,,{\an7\pos(216,-33)\org(540,70)\fnExo 2 ExtraBold\fs187.8\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}UM LUGAR
+Dialogue: 2,0:00:10.70,0:00:12.90,Letter,,0,0,0,,{\an7\pos(216,-33)\org(540,70)\fnExo 2 ExtraBold\fs187.8\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}UM LUGAR
+Dialogue: 0,0:00:11.05,0:00:12.90,Letter,,0,0,0,,{\an7\pos(464,-11)\org(658,159)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}para
+Dialogue: 2,0:00:11.05,0:00:12.90,Letter,,0,0,0,,{\an7\pos(464,-11)\org(658,159)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}para
+Dialogue: 0,0:00:11.30,0:00:12.90,Letter,,0,0,0,,{\an7\pos(216,232)\org(540,320)\fnExo 2 ExtraBold\fs160.1\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}ENCONTRAR
+Dialogue: 2,0:00:11.30,0:00:12.90,Letter,,0,0,0,,{\an7\pos(216,232)\org(540,320)\fnExo 2 ExtraBold\fs160.1\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}ENCONTRAR
+Dialogue: 0,0:00:13.00,0:00:15.30,Letter,,0,0,0,,{\an7\pos(439,-122)\org(624,25)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}feito
+Dialogue: 2,0:00:13.00,0:00:15.30,Letter,,0,0,0,,{\an7\pos(439,-122)\org(624,25)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}feito
+Dialogue: 0,0:00:13.30,0:00:15.30,Letter,,0,0,0,,{\an7\pos(259,76)\org(514,234)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PARA
+Dialogue: 2,0:00:13.30,0:00:15.30,Letter,,0,0,0,,{\an7\pos(259,76)\org(514,234)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PARA
+Dialogue: 0,0:00:13.60,0:00:15.30,Letter,,0,0,0,,{\an7\pos(259,242)\org(540,379)\fnExo 2 ExtraBold\fs250.5\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}TODOS
+Dialogue: 2,0:00:13.60,0:00:15.30,Letter,,0,0,0,,{\an7\pos(259,242)\org(540,379)\fnExo 2 ExtraBold\fs250.5\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}TODOS
+Dialogue: 0,0:00:15.55,0:00:17.40,Letter,,0,0,0,,{\an7\pos(108,-16)\org(390,143)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}TINTA
+Dialogue: 2,0:00:15.55,0:00:17.40,Letter,,0,0,0,,{\an7\pos(108,-16)\org(390,143)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}TINTA
+Dialogue: 0,0:00:15.85,0:00:17.40,Letter,,0,0,0,,{\an7\pos(870,71)\org(912,249)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}e
+Dialogue: 2,0:00:15.85,0:00:17.40,Letter,,0,0,0,,{\an7\pos(870,71)\org(912,249)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}e
+Dialogue: 0,0:00:16.10,0:00:17.40,Letter,,0,0,0,,{\an7\pos(108,280)\org(540,390)\fnExo 2 ExtraBold\fs230.9\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DEDICAÇÃO
+Dialogue: 2,0:00:16.10,0:00:17.40,Letter,,0,0,0,,{\an7\pos(108,280)\org(540,390)\fnExo 2 ExtraBold\fs230.9\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DEDICAÇÃO
+Dialogue: 0,0:00:17.50,0:00:19.40,Letter,,0,0,0,,{\an7\pos(108,53)\org(166,186)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}É
+Dialogue: 2,0:00:17.50,0:00:19.40,Letter,,0,0,0,,{\an7\pos(108,53)\org(166,186)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}É
+Dialogue: 0,0:00:17.75,0:00:19.40,Letter,,0,0,0,,{\an7\pos(342,206)\org(648,346)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}cuidado
+Dialogue: 2,0:00:17.75,0:00:19.40,Letter,,0,0,0,,{\an7\pos(342,206)\org(648,346)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}cuidado
+Dialogue: 0,0:00:19.50,0:00:22.50,Letter,,0,0,0,,{\an7\pos(162,37)\org(540,151)\fnExo 2 ExtraBold\fs207.5\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}COM QUEM
+Dialogue: 2,0:00:19.50,0:00:22.50,Letter,,0,0,0,,{\an7\pos(162,37)\org(540,151)\fnExo 2 ExtraBold\fs207.5\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}COM QUEM
+Dialogue: 0,0:00:19.82,0:00:22.50,Letter,,0,0,0,,{\an7\pos(162,129)\org(378,288)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}VIVE
+Dialogue: 2,0:00:19.82,0:00:22.50,Letter,,0,0,0,,{\an7\pos(162,129)\org(378,288)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}VIVE
+Dialogue: 0,0:00:20.14,0:00:22.50,Letter,,0,0,0,,{\an7\pos(163,286)\org(395,444)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AQUI
+Dialogue: 2,0:00:20.14,0:00:22.50,Letter,,0,0,0,,{\an7\pos(163,286)\org(395,444)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AQUI
+Dialogue: 0,0:00:22.75,0:00:25.40,Letter,,0,0,0,,{\an7\pos(475,-7)\org(756,105)\fnExo 2 ExtraBold\fs203.5\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}SENTAR,
+Dialogue: 2,0:00:22.75,0:00:25.40,Letter,,0,0,0,,{\an7\pos(475,-7)\org(756,105)\fnExo 2 ExtraBold\fs203.5\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}SENTAR,
+Dialogue: 0,0:00:23.07,0:00:25.40,Letter,,0,0,0,,{\an7\pos(475,121)\org(756,195)\fnExo 2 ExtraBold\fs135.2\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CONVERSAR,
+Dialogue: 2,0:00:23.07,0:00:25.40,Letter,,0,0,0,,{\an7\pos(475,121)\org(756,195)\fnExo 2 ExtraBold\fs135.2\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CONVERSAR,
+Dialogue: 0,0:00:23.50,0:00:25.40,Letter,,0,0,0,,{\an7\pos(509,153)\org(767,267)\fnKaushan Script\fs224.5\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}conviver
+Dialogue: 2,0:00:23.50,0:00:25.40,Letter,,0,0,0,,{\an7\pos(509,153)\org(767,267)\fnKaushan Script\fs224.5\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}conviver
+Dialogue: 0,0:00:25.50,0:00:28.20,Letter,,0,0,0,,{\an7\pos(497,-44)\org(767,72)\fnExo 2 ExtraBold\fs212.3\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}ESPAÇO
+Dialogue: 2,0:00:25.50,0:00:28.20,Letter,,0,0,0,,{\an7\pos(497,-44)\org(767,72)\fnExo 2 ExtraBold\fs212.3\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}ESPAÇO
+Dialogue: 0,0:00:25.82,0:00:28.20,Letter,,0,0,0,,{\an7\pos(497,53)\org(622,211)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DE
+Dialogue: 2,0:00:25.82,0:00:28.20,Letter,,0,0,0,,{\an7\pos(497,53)\org(622,211)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DE
+Dialogue: 0,0:00:26.10,0:00:28.20,Letter,,0,0,0,,{\an7\pos(529,203)\org(778,312)\fnKaushan Script\fs203.6\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}encontro
+Dialogue: 2,0:00:26.10,0:00:28.20,Letter,,0,0,0,,{\an7\pos(529,203)\org(778,312)\fnKaushan Script\fs203.6\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}encontro
+Dialogue: 0,0:00:28.30,0:00:31.00,Letter,,0,0,0,,{\an7\pos(508,-106)\org(767,26)\fnExo 2 ExtraBold\fs240.5\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PASSO
+Dialogue: 2,0:00:28.30,0:00:31.00,Letter,,0,0,0,,{\an7\pos(508,-106)\org(767,26)\fnExo 2 ExtraBold\fs240.5\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PASSO
+Dialogue: 0,0:00:28.62,0:00:31.00,Letter,,0,0,0,,{\an7\pos(509,11)\org(574,170)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}A
+Dialogue: 2,0:00:28.62,0:00:31.00,Letter,,0,0,0,,{\an7\pos(509,11)\org(574,170)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}A
+Dialogue: 0,0:00:28.90,0:00:31.00,Letter,,0,0,0,,{\an7\pos(574,111)\org(795,281)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}passo
+Dialogue: 2,0:00:28.90,0:00:31.00,Letter,,0,0,0,,{\an7\pos(574,111)\org(795,281)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}passo
+Dialogue: 0,0:00:31.25,0:00:34.40,Letter,,0,0,0,,{\an7\pos(259,77)\org(648,148)\fnExo 2 ExtraBold\fs153.6\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}SANTANÓPOLIS
+Dialogue: 2,0:00:31.25,0:00:34.40,Letter,,0,0,0,,{\an7\pos(259,77)\org(648,148)\fnExo 2 ExtraBold\fs153.6\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}SANTANÓPOLIS
+Dialogue: 0,0:00:31.65,0:00:34.40,Letter,,0,0,0,,{\an7\pos(845,124)\org(933,264)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}de
+Dialogue: 2,0:00:31.65,0:00:34.40,Letter,,0,0,0,,{\an7\pos(845,124)\org(933,264)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}de
+Dialogue: 0,0:00:31.90,0:00:34.40,Letter,,0,0,0,,{\an7\pos(260,320)\org(649,404)\fnExo 2 ExtraBold\fs152.3\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AZUL E BRANCO
+Dialogue: 2,0:00:31.90,0:00:34.40,Letter,,0,0,0,,{\an7\pos(260,320)\org(649,404)\fnExo 2 ExtraBold\fs152.3\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AZUL E BRANCO
+Dialogue: 1,0:00:34.50,0:00:39.50,Letter,,0,0,0,,{\an7\pos(0,0)\org(480,103)\bord0\shad0\1c&H008F4F1D\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)\p1}m 93 64 l 860 64 l 860 142 l 93 142
+Dialogue: 2,0:00:34.50,0:00:39.50,Letter,,0,0,0,,{\an7\pos(108,48)\org(480,103)\fnExo 2 ExtraBold\fs100.2\bord0\shad0\1c&H00FFFFFF\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}OBRA EM ANDAMENTO
+Dialogue: 0,0:00:34.95,0:00:39.50,Letter,,0,0,0,,{\an7\pos(108,95)\org(424,254)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PRAÇA
+Dialogue: 2,0:00:34.95,0:00:39.50,Letter,,0,0,0,,{\an7\pos(108,95)\org(424,254)\fnExo 2 ExtraBold\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PRAÇA
+Dialogue: 0,0:00:35.25,0:00:39.50,Letter,,0,0,0,,{\an7\pos(160,235)\org(557,369)\fnKaushan Script\fs262.1\frz7\bord0\shad0\1c&H000000&\1a&H70&\blur14\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}em pintura
+Dialogue: 2,0:00:35.25,0:00:39.50,Letter,,0,0,0,,{\an7\pos(160,235)\org(557,369)\fnKaushan Script\fs262.1\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}em pintura

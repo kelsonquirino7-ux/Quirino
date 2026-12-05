@@ -1,4 +1,4 @@
-# Itamar · "Só um pãozinho" (Reels 9:16, 1:28)
+# Itamar · "Só um pãozinho" (Reels 9:16, 1:27)
 
 - `video.mp4`: final (1080×1920, 8 Mbps). O master em qualidade máxima (CRF 16, 180 MB) foi enviado no chat; não cabe no GitHub.
 - Brutos: Drive do cliente (IMG_3658–3703, 15 vídeos 4K). Corte em `fonte/cuts2.txt` + cenas 3658/3659 na padaria; montagem `fonte/build.py`.

@@ -1,7 +1,8 @@
 import subprocess,json,os,sys
 S="/tmp/claude-0/s/523978551744/scratchpad"; R="/home/user/Quirino"
 OUT=sys.argv[1]; TR=1.3; VIN=3.0
-TRCUT={2:(3.2,1.1)}  # t2: só o movimento de câmera, antes do blogueiro aparecer (evita salto de pose)
+TRCUT={}
+TRFILE={2:'t2v2'}  # t2 refeita: termina no quadro em que ele começa a falar (IMG_3699 0,75 s)
 dur=lambda f: float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
 scenes=[[1,2,3],[4,21,22,6],[7,8],[9,10,12],[13,14,15,16,17,18],[19,20]]
 segs=[];t=0;start={}
@@ -10,7 +11,7 @@ for k,sc in enumerate(scenes):
         f=f"{S}/s2/{n:02d}.mov"; d=dur(f); start[n]=t; segs.append(("seg",f,d,0)); t+=d
     if k<5:
         src,dd=TRCUT.get(k+1,(5.083,TR))
-        segs.append(("tr",f"{S}/tr/t{k+1}.mov",dd,src)); t+=dd
+        segs.append(("tr",f"{S}/tr/{TRFILE.get(k+1,f't{k+1}')}.mov",dd,src)); t+=dd
 CONT=t; TOTAL=t+VIN
 # legendas: (segmento, offset no fonte do segmento, [(ini,fim,texto) em tempo do arquivo original])
 fala={1:(3.15,[(3.28,3.92,"Minha gente,"),(4.30,5.22,"hoje eu vim aqui no Itamar"),(5.22,6.44,"só comprar um pãozinho..."),(6.66,7.26,"mas eu acho que"),(7.26,8.15,"essa missão vai dar errado!")]),

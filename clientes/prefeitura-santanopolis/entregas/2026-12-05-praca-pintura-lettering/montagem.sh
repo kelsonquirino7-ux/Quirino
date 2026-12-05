@@ -4,8 +4,10 @@
 set -euo pipefail
 D=$1; E="$(cd "$(dirname "$0")" && pwd)"; R="$(cd "$E/../../../.." && pwd)"; T=$(mktemp -d)
 # arquivo  início  duração  saturação (1 = cor normal)
-CL=("IMG_6915.MOV 0 4.40 1"
-    "IMG_6921.MOV 0.3 11.0 1"
+CL=("IMG_6912.MOV 0.3 2.30 1"   # pessoal trabalhando: rolo de tinta branca
+    "IMG_6915.MOV 2.2 2.10 1"
+    "IMG_6914.MOV 0.5 2.25 1"   # pessoal trabalhando: meio-fio azul e branco
+    "IMG_6921.MOV 2.55 8.75 1"
     "IMG_6922.MOV 0.2 7.2 1" "IMG_6928.mov 0.5 3.0 1" "IMG_6932.MOV 0.3 8.5 1")
 IN=(); F=""; i=0; L=""
 for c in "${CL[@]}"; do set -- $c; IN+=(-ss $2 -t $3 -i "$D/$1"); N=$(python3 -c "print(round($3*30))")

@@ -61,6 +61,7 @@ Fontes locais (licença OFL) em `ferramentas/fontes/`, declaradas em `ferramenta
 - `-a` legenda animada estilo Reels (blocos curtos em maiúsculas, palavra da vez em caixa na cor do cliente).
   Padrão para Reels quando houver legenda.
 - `-d` textos de destaque grandes e animados; arquivo com uma linha por texto: `0:03-0:06 OBRA ENTREGUE`.
+- `-e vazado` deixa os destaques em lettering vazado (letra só no contorno branco, sombra na cor do cliente).
 - `-z` zoom de impacto nos segundos indicados (ex.: `-z 2.5,8`), para frases fortes ou viradas.
 - Cores e fonte dos efeitos: `clientes/<cliente>/video.json` (tiradas do brief, contraste AA conferido).
   O `.ass` gerado fica ao lado do vídeo como fonte editável.

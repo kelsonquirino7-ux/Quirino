@@ -5,6 +5,7 @@
     maiúsculas, com a palavra "da vez" dentro de uma caixa na cor do cliente.
     O tempo de cada palavra é dividido pelo tamanho dela (não há leitura de áudio).
   - Textos de destaque: frases grandes em caixa colorida, com animação de entrada.
+    Com -e vazado: lettering vazado (letra só no contorno, sombra na cor do cliente).
     Arquivo de texto, uma por linha:  0:03-0:06 OBRA ENTREGUE
     (aceita segundos, M:SS ou M:SS.d; linhas com # são ignoradas)
 
@@ -125,7 +126,7 @@ def legenda_animada(cues, cfg, W, H, vertical, medir, S):
     return ev
 
 
-def destaques(arquivo, W, H, vertical):
+def destaques(arquivo, W, H, vertical, estilo="Destaque"):
     ev = []
     for n, linha in enumerate(Path(arquivo).read_text(encoding="utf-8").splitlines(), 1):
         linha = linha.strip()
@@ -137,7 +138,7 @@ def destaques(arquivo, W, H, vertical):
         a, z, txt = seg(m[1]), seg(m[2]), m[3].strip().upper()
         y = H * (0.20 if vertical else 0.18)
         anim = r"\fscx55\fscy55\t(0,160,\fscx108\fscy108)\t(160,240,\fscx100\fscy100)\fad(0,180)"
-        ev.append((3, a, z, "Destaque", rf"{{\an5\pos({W / 2:.0f},{y:.0f}){anim}}}{txt}"))
+        ev.append((3, a, z, estilo, rf"{{\an5\pos({W / 2:.0f},{y:.0f}){anim}}}{txt}"))
     return ev
 
 
@@ -147,6 +148,8 @@ def main():
     ap.add_argument("-f", default="9x16")
     ap.add_argument("-l")
     ap.add_argument("-d")
+    ap.add_argument("-e", default="caixa", choices=["caixa", "vazado"],
+                    help="estilo dos destaques: caixa colorida (padrão) ou lettering vazado (só contorno)")
     ap.add_argument("-o", required=True)
     a = ap.parse_args()
     cfg = json.loads((RAIZ / "clientes" / a.c / "video.json").read_text(encoding="utf-8"))
@@ -161,7 +164,7 @@ def main():
     if a.l:
         ev += legenda_animada(ler_srt(a.l), cfg, W, H, vertical, medir, S)
     if a.d:
-        ev += destaques(a.d, W, H, vertical)
+        ev += destaques(a.d, W, H, vertical, "Vazado" if a.e == "vazado" else "Destaque")
     cab = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -174,6 +177,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Legenda,{fonte},{S},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,{S * 0.09:.0f},{S * 0.05:.0f},5,60,60,0,1
 Style: Caixa,{fonte},{S},{caixa},{caixa},{caixa},{caixa},0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
 Style: Destaque,{fonte},{SD},{tcaixa},{tcaixa},{caixa},&H60000000,0,0,0,0,100,100,0,0,3,{SD * 0.28:.0f},0,5,90,90,0,1
+Style: Vazado,{fonte},{SD * 1.2:.0f},&HFF000000,&HFF000000,{tcaixa},{cor_ass(cfg["caixa"], "10")},0,0,0,0,100,100,2,0,1,{SD * 0.075:.1f},{SD * 0.06:.1f},5,70,70,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

@@ -16,4 +16,9 @@ if [ "${2:-}" = so-cena ]; then mv "$T/cena.mp4" "$3"; rm -r "$T"; exit 0; fi
 # lettering por cima da imagem (pedido do dono); para texto atrás da cena use ferramentas/atras.py
 ffmpeg -hide_banner -loglevel error -y -i "$T/cena.mp4" -vf "ass='$E/lettering.ass':fontsdir='$R/ferramentas/fontes/ttf'" -c:v libx264 -crf 14 -preset medium "$T/letter.mp4"
 bash "$R/ferramentas/video.sh" -c prefeitura-santanopolis -i "$T/letter.mp4" -o "$E/praca-pintura-lettering-9x16.mp4" -f 9x16 -V "$E/vinheta-sem-arroba.png"
+# música (Magnific, Lyria 3 Pro, 35 s) esticada para os 37,1 s, fade no fim e volume -14 LUFS
+OUT="$E/praca-pintura-lettering-9x16.mp4"; mv "$OUT" "$T/sem-musica.mp4"
+ffmpeg -hide_banner -loglevel error -y -i "$T/sem-musica.mp4" -i "$E/musica.mp3" -filter_complex \
+  "[1:a]atempo=0.9421,afade=t=out:st=35.4:d=1.7,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,apad[a]" \
+  -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t 37.1 -movflags +faststart "$OUT"
 rm -r "$T"

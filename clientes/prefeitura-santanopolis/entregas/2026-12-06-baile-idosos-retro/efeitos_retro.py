@@ -128,11 +128,7 @@ def encerramento(frac):
     logo = Image.open(os.path.join(RAIZ, 'clientes', 'prefeitura-santanopolis', 'identidade', 'logo-prefeitura-branco.png')).convert('RGBA')
     lw = 880; logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
     s = 0.85 + 0.15 * ease_back(frac / 0.35); a = min(1, frac / 0.25)
-    colar(im, escala(logo, s), W / 2, H / 2 - 40, a)
-    f = EXO(46); txt = 'BAILE DOS IDOSOS · FESTA RETRÔ'; l, t, r, b = f.getbbox(txt)
-    d = ImageDraw.Draw(im); a2 = int(255 * min(1, max(0, (frac - 0.25) / 0.2)))
-    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).text(((W - (r - l)) / 2 - l, H / 2 + 170), txt, font=f, fill=(231, 238, 248, a2))
-    im.alpha_composite(lay)
+    colar(im, escala(logo, s), W / 2, H / 2, a)
     return im
 
 # ---------- roteiro ----------
@@ -157,7 +153,7 @@ CORTES_LUZ = [5.5, 15.5, 33.5, 45.5, 54.5]
 rnd = random.Random(60)
 # notas musicais subindo: (nascimento, x, tamanho, glifo, cor, deriva)
 PART = []
-for faixa_t in ((1.6, 5.2), (33.5, 44.0), (48.5, 60.0), (61.6, 65.2)):
+for faixa_t in ((1.6, 3.0), (33.5, 44.0), (48.5, 60.0), (61.6, 65.2)):
     t = faixa_t[0]
     while t < faixa_t[1]:
         lado = rnd.choice((0, 1)); x = rnd.uniform(60, 280) if lado == 0 else rnd.uniform(800, 1020)
@@ -194,9 +190,9 @@ def quadro(i):
             colar(tela, escala(foto, s), W / 2, H / 2 - 40)
             if p < 0.2:
                 tela.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, int(255 * (1 - p / 0.2)))))
-    # título de abertura
-    if 1.5 <= t < 5.5:
-        p = t - 1.5; sai = max(0.0, (t - 5.15) / 0.35); al = 1 - sai
+    # título de abertura (lettering)
+    if 1.5 <= t < 3.5:  # só na cena do Fusca
+        p = t - 1.5; sai = max(0.0, (t - 3.2) / 0.3); al = 1 - sai
         ang = p * 140; dd = DISCO.rotate(-ang, resample=Image.BICUBIC)
         colar(tela, escala(dd, ease_back(p / 0.4) if p < 0.4 else 1), 930, 260, al)
         colar(tela, escala(TIT_FAIXA, ease_back((p - 0.05) / 0.35)), W / 2, 470, al)

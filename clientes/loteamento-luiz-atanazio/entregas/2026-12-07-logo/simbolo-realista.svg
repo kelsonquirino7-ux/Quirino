@@ -42,16 +42,11 @@
 
     <!-- A: telhado com telhas -->
     <path d="M28 114 L110 36 L192 114" fill="none" stroke="url(#tel)" stroke-width="18" stroke-linejoin="miter" stroke-linecap="square"/>
-    <rect x="0" y="0" width="220" height="220" fill="url(#telhas)" mask="url(#telhado)"/>
-    <path d="M24 107 L110 26 L196 107" fill="none" stroke="#F08A5C" stroke-opacity=".55" stroke-width="2"/>
     <!-- travessa do A (solta, como na versão aprovada) -->
     <path d="M84 86 H136" stroke="url(#tel)" stroke-width="12"/>
-    <path d="M84 81 H136" stroke="#F08A5C" stroke-opacity=".5" stroke-width="1.5"/>
 
     <!-- L: parede + piso -->
     <path d="M56 122 V180 H172" fill="none" stroke="url(#ver)" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
-    <path d="M48 114 V188" stroke="#4FA06E" stroke-opacity=".45" stroke-width="2"/>
-    <path d="M64 172 H180" stroke="#4FA06E" stroke-opacity=".4" stroke-width="2"/>
 
     <!-- janela acesa -->
     <rect x="126" y="122" width="40" height="40" rx="1.5" fill="#1F5E3A"/>
@@ -59,11 +54,5 @@
       <rect x="129" y="125" width="15.5" height="15.5"/><rect x="147.5" y="125" width="15.5" height="15.5"/>
       <rect x="129" y="143.5" width="15.5" height="15.5"/><rect x="147.5" y="143.5" width="15.5" height="15.5"/>
     </g>
-    <path d="M131 127 l6 0 l-6 6z M149.5 127 l6 0 l-6 6z" fill="#fff" opacity=".6"/>
-  </g>
-
-  <!-- gramado: lote verde nascendo do piso -->
-  <g fill="#3E8E5A">
-    <path d="M176 180 q2 -10 5 -14 q-1 8 1 14z"/><path d="M182 180 q3 -13 8 -17 q-3 10 -2 17z"/><path d="M189 180 q2 -7 6 -9 q-2 5 -1 9z"/>
   </g>
 </svg>

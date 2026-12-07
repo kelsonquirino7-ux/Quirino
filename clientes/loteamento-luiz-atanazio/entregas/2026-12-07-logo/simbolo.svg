@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
   <!-- A: telhado (pernas do A) + travessa (forro/sótão) -->
   <path d="M18 104 L100 26 L182 104" fill="none" stroke="#B4471F" stroke-width="18" stroke-linejoin="miter" stroke-linecap="square"/>
-  <path d="M48 74 H152" stroke="#B4471F" stroke-width="16"/>
+  <path d="M74 76 H126" stroke="#B4471F" stroke-width="12"/>
   <!-- L: parede + piso -->
   <path d="M46 112 V170 H162" fill="none" stroke="#1F5E3A" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
   <!-- janela -->

@@ -6,8 +6,9 @@
 - Contato: (75) 98157-5021
 - Slogan: "O espaço ideal para o seu sonho acontecer."
 - Tema da campanha: REALIZAÇÃO DE SONHO
-- Cores (do logo): verde #1F5E3B, terracota #B5461F, branco
-- Logo: `identidade/logo-luiz-atanazio.png` (1080×675, fundo branco)
+- Cores (do logo oficial): verde #1F5E3B (fundo #194F30→#2C764D), terracota #B5461F, branco/creme, bege #E8D3B0 ("LOTEAMENTO")
+- Logo OFICIAL: `identidade/logo-oficial-luiz-atanazio.png` (2000×2000, fundo verde, nome com acento: LUIZ ATANÁZIO)
+- `identidade/logo-antigo-nao-usar.png` é versão anterior: NÃO usar.
 
 ## Regras
 - Não inventar preços, descontos, condições ou estruturas que não aparecem nas imagens.

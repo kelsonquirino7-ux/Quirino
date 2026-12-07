@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Estilo "Cinematic fonts" (ref. referencias/lettering-cinematic-ref.jpg):
+     .b = Inter Black, informação principal · .i = Instrument Serif Italic, texto de apoio -->
+<style>
+@font-face{font-family:"Inter";font-weight:900;src:url("../../../../../ferramentas/fontes/inter-latin-900-normal.woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url("../../../../../ferramentas/fontes/instrument-serif-latin-400-italic.woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;src:url("../../../../../ferramentas/fontes/montserrat-latin-600-normal.woff2")}
+@font-face{font-family:"Montserrat";font-weight:800;src:url("../../../../../ferramentas/fontes/montserrat-latin-800-normal.woff2")}
+html,body{margin:0;background:transparent}
+.card{width:1080px;height:1920px;position:relative;display:none}
+.card:not([id^=l11])::before{content:"";position:absolute;left:0;right:0;top:1020px;height:700px;background:radial-gradient(ellipse 85% 45% at 50% 50%,rgba(0,0,0,.22) 0%,rgba(0,0,0,.10) 55%,rgba(0,0,0,0) 100%)}
+/* área segura: lettering compacto no terço inferior (y 1130–1600), largura máx. 760px, longe dos ícones (direita) e da legenda (baixo) */
+.txt{position:absolute;left:140px;right:140px;top:1130px;height:470px;display:flex;flex-direction:column;justify-content:center;text-align:center;color:#fff}
+.b,.i{display:table;align-self:center;white-space:nowrap;margin:0 auto;padding:0 .12em .06em}
+.b{font-family:Inter;font-weight:900;letter-spacing:-0.045em;line-height:.98;
+   background:linear-gradient(180deg,#FFFFFF 45%,#EEEEEE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+   filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)) drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.i{font-family:"Instrument Serif";font-style:italic;font-weight:400;line-height:1.0;letter-spacing:-0.01em;
+   text-shadow:0 3px 16px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5)}
+.i+.b{margin-top:-4px}.b+.i{margin-top:-14px}
+</style></head><body>
+<div class="card" id="l01"><div class="txt"><span class="i">Seu sonho merece um</span><span class="b">lugar</span><span class="b">especial.</span></div></div>
+<div class="card" id="l02"><div class="txt"><span class="i">Conheça o</span><span class="b">Loteamento</span><span class="b">Luiz Atanázio.</span></div></div>
+<div class="card" id="l03"><div class="txt"><span class="b">Terrenos</span><span class="i">do tamanho dos seus</span><span class="b">sonhos.</span></div></div>
+<div class="card" id="l04"><div class="txt"><span class="i">Na</span><span class="b">Fazenda</span><span class="b">Mucambo,</span><span class="i">a tranquilidade que você procura.</span></div></div>
+<div class="card" id="l05"><div class="txt"><span class="i">A apenas</span><span class="b">10 minutos</span><span class="i">do centro de Santanópolis.</span></div></div>
+<div class="card" id="l06"><div class="txt"><span class="i">A</span><span class="b">5 minutos</span><span class="i">do supermercado.</span></div></div>
+<div class="card" id="l07"><div class="txt"><span class="i">Com acesso à</span><span class="b">água e energia</span><span class="b">elétrica.</span></div></div>
+<div class="card" id="l08"><div class="txt"><span class="i">Um lugar de</span><span class="b">paz</span><span class="i">para construir sua história.</span></div></div>
+<div class="card" id="l09"><div class="txt"><span class="i">Mais que um terreno, o primeiro</span><span class="i">passo para realizar um</span><span class="b">grande</span><span class="b">sonho!</span></div></div>
+<div class="card" id="l10a"><div class="txt"><span class="i">Seu futuro começa com uma</span><span class="b">escolha.</span></div></div>
+<div class="card" id="l10b"><div class="txt"><span class="i">Consulte as condições e</span><span class="b">garanta seu</span><span class="b">terreno!</span></div></div>
+<!-- Rodapé fixo (todas as cenas menos o encerramento): logo pequena + contato -->
+<div class="card" id="rodape"><div style="position:absolute;left:0;right:0;top:1700px;display:flex;align-items:center;justify-content:center;gap:26px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))">
+ <img src="logo-oficial-sem-fundo.png" style="height:120px">
+ <div style="width:3px;height:70px;background:rgba(255,255,255,.75);border-radius:2px"></div>
+ <div style="font-family:Inter;font-weight:900;font-size:40px;letter-spacing:-0.02em;color:#fff">(75) 98157-5021</div></div></div>
+<!-- Encerramento: fundo verde sólido #1F5E3B + luz crescente animada no vídeo (ver montar.sh); camadas separadas -->
+<div class="card" id="l11a"><img src="logo-oficial-sem-fundo.png" style="position:absolute;left:170px;top:420px;width:740px"></div>
+<div class="card" id="l11b"><div style="position:absolute;left:80px;right:80px;top:1250px;text-align:center;font-family:Montserrat;color:#fff">
+  <div style="font-family:'Instrument Serif';font-style:italic;font-size:64px;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.35)">O espaço ideal para o seu</div><div style="font-family:Inter;font-weight:900;font-size:84px;letter-spacing:-0.045em;line-height:1.05">sonho acontecer.</div>
+  <div style="width:90px;height:5px;border-radius:3px;background:#E07B45;margin:46px auto 0"></div></div></div>
+<div class="card" id="l11c"><div style="position:absolute;left:80px;right:80px;top:1497px;text-align:center;font-family:Inter;color:#fff;font-weight:900;font-size:72px;letter-spacing:-0.02em">(75) 98157-5021</div></div>
+<script>
+// ajusta cada linha à largura: .b até 170px, .i até 96px, máx. 930px de largura
+window.fitAll=()=>{document.querySelectorAll('.txt').forEach(t=>{t.querySelectorAll('.b,.i').forEach(el=>{
+ let max=el.classList.contains('b')?112:64, s=max; el.style.fontSize=s+'px';
+ const w=()=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width};
+ while(w()>740&&s>24){s-=1;el.style.fontSize=s+'px'}})})};
+</script>
+</body></html>

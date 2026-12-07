@@ -14,3 +14,8 @@
 - Não inventar preços, descontos, condições ou estruturas que não aparecem nas imagens.
 - Usar apenas os letterings aprovados pelo dono (ver entrega 2026-12-07-video-sonho).
 - Priorizar imagens reais; sem aparência artificial de IA.
+
+## Vídeo / encerramento
+- Encerramento: logo sem fundo (`identidade/logo-oficial-sem-fundo.png`) sobre degradê granulado nas cores da logo,
+  com luz crescente só atrás da logo (pedido do dono, ref. `referencias/degrade-granulado-ref.jpg`).
+- Tratamento de cor: realçar piquetes brancos no terreno (ver `entregas/2026-12-07-video-sonho/fonte/correcao-cor-ffmpeg.txt`).

@@ -7,9 +7,7 @@ Mesma arte da `2026-12-02-faixa-3x-4x1`, adaptada para 5,09 x 0,92 m sem esticar
 - `faixa-509x092.pdf`: 5,09:0,92, feito a partir do PNG (fica igual em qualquer leitor).
 - Exportar de novo: `node exportar.js faixa-509x092 3`
 
-## Versão final (vãos preenchidos)
-- Blocos mais próximos e maiores: círculo do texto e mascote em escala 1,0, selo em 0,95. Textos maiores (3X 430px, SEM JUROS 152px).
-- Vãos: "chuva" de cartões 3D com moedas (11 cópias, tamanho parecido com as sacolas, giros variados). Carrinho retirado a pedido do dono.
-- Cartão 3D com moedas gerado no Magnific (1 geração, 135 créditos, autorizado pelo dono): `identidade/campanhas/cartao-moedas-3d.png`
-  (original em `cartao-magnific.png`, sem texto nem bandeira de cartão).
-- Confetes dourados nos vãos (CSS, posições fixas).
+## Versão final
+- Composição igual à faixa 4x1 (círculos encaixados, mascote ao lado), toda na mesma escala 1,05, sem distorcer, centralizada.
+- A escala é limitada pela altura de 0,92 m: maior que isso corta a cabeça ou as mãos do mascote.
+- Carrinho e cartões retirados a pedido do dono. O cartão 3D (Magnific, 135 créditos) ficou salvo em `identidade/campanhas/cartao-moedas-3d.png`.

@@ -1,0 +1,10 @@
+FAIXA ITAMAR SUPERMERCADO - 5,09 m x 0,92 m (lona)
+
+Arquivos:
+- ITAMAR-faixa-509x92cm-TAMANHO-REAL.tif  -> 509 x 92 cm, 15270 x 2760 px (76 dpi), RGB sRGB, LZW. ARQUIVO PRINCIPAL.
+- ITAMAR-faixa-509x92cm-TAMANHO-REAL.jpg  -> 509 x 92 cm, 76 dpi, RGB sRGB, qualidade máxima.
+- ITAMAR-faixa-509x92cm-PDF-escala-1-10.pdf -> PDF em ESCALA 1:10 (50,9 x 9,2 cm, 762 dpi).
+  Ampliar 10x (1000%) na impressão. O PDF não sai em tamanho real porque passa do limite de 200 polegadas (5,08 m) do formato.
+
+Cores em RGB (sRGB): converter para CMYK no RIP da gráfica.
+Sem sangria. Margem de segurança de 6 cm sem textos importantes, para bainha e ilhós.

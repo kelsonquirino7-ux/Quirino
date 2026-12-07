@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <linearGradient id="tel" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#D9683A"/><stop offset=".55" stop-color="#B4471F"/><stop offset="1" stop-color="#8E3516"/>
+    </linearGradient>
+    <linearGradient id="ver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F4EEE6"/><stop offset="1" stop-color="#DCD3C7"/>
+    </linearGradient>
+    <radialGradient id="luz" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFD98A" stop-opacity=".75"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE7A8"/><stop offset="1" stop-color="#F2B84B"/>
+    </linearGradient>
+    <pattern id="telhas" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+      <path d="M0 8.5 H9" stroke="#7A2C10" stroke-opacity=".35" stroke-width="1"/>
+    </pattern>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="#0B2A18" flood-opacity=".28"/>
+    </filter>
+    <mask id="telhado" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="220"><path d="M28 114 L110 36 L192 114" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="miter" stroke-linecap="square"/></mask>
+  </defs>
+
+  <!-- sombra no chão -->
+  <ellipse cx="112" cy="190" rx="78" ry="7" fill="#0B2A18" opacity=".14"/>
+
+  <!-- brilho da janela acesa -->
+  <circle cx="146" cy="142" r="34" fill="url(#luz)"/>
+
+  <g filter="url(#sombra)">
+    <!-- extrusão (profundidade) -->
+    <g transform="translate(4 4)">
+      <path d="M28 114 L110 36 L192 114" fill="none" stroke="#6E2810" stroke-width="18" stroke-linejoin="miter" stroke-linecap="square"/>
+      <path d="M84 86 H136" stroke="#6E2810" stroke-width="12"/>
+      <path d="M56 122 V180 H172" fill="none" stroke="#9C9284" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
+    </g>
+    <g transform="translate(2 2)">
+      <path d="M28 114 L110 36 L192 114" fill="none" stroke="#7E2F12" stroke-width="18" stroke-linejoin="miter" stroke-linecap="square"/>
+      <path d="M84 86 H136" stroke="#7E2F12" stroke-width="12"/>
+      <path d="M56 122 V180 H172" fill="none" stroke="#B8AE9F" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
+    </g>
+
+    <!-- A: telhado com telhas -->
+    <path d="M28 114 L110 36 L192 114" fill="none" stroke="url(#tel)" stroke-width="18" stroke-linejoin="miter" stroke-linecap="square"/>
+    <rect x="0" y="0" width="220" height="220" fill="url(#telhas)" mask="url(#telhado)"/>
+    <path d="M24 107 L110 26 L196 107" fill="none" stroke="#F08A5C" stroke-opacity=".55" stroke-width="2"/>
+    <!-- travessa do A (solta, como na versão aprovada) -->
+    <path d="M84 86 H136" stroke="url(#tel)" stroke-width="12"/>
+    <path d="M84 81 H136" stroke="#F08A5C" stroke-opacity=".5" stroke-width="1.5"/>
+
+    <!-- L: parede + piso -->
+    <path d="M56 122 V180 H172" fill="none" stroke="url(#ver)" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M48 114 V188" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M64 172 H180" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="2"/>
+
+    <!-- janela acesa -->
+    <rect x="126" y="122" width="40" height="40" rx="1.5" fill="#F4EEE6"/>
+    <g fill="url(#vidro)">
+      <rect x="129" y="125" width="15.5" height="15.5"/><rect x="147.5" y="125" width="15.5" height="15.5"/>
+      <rect x="129" y="143.5" width="15.5" height="15.5"/><rect x="147.5" y="143.5" width="15.5" height="15.5"/>
+    </g>
+    <path d="M131 127 l6 0 l-6 6z M149.5 127 l6 0 l-6 6z" fill="#fff" opacity=".6"/>
+  </g>
+
+  <!-- gramado: lote verde nascendo do piso -->
+  <g fill="#9ED7A9">
+    <path d="M176 180 q2 -10 5 -14 q-1 8 1 14z"/><path d="M182 180 q3 -13 8 -17 q-3 10 -2 17z"/><path d="M189 180 q2 -7 6 -9 q-2 5 -1 9z"/>
+  </g>
+</svg>

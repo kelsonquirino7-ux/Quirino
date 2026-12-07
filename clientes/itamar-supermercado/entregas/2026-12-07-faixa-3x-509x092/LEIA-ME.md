@@ -9,7 +9,7 @@ Mesma arte da `2026-12-02-faixa-3x-4x1`, adaptada para 5,09 x 0,92 m sem esticar
 
 ## Versão final (vãos preenchidos)
 - Blocos mais próximos e maiores: círculo do texto e mascote em escala 1,0, selo em 0,95. Textos maiores (3X 430px, SEM JUROS 152px).
-- Vão 1: carrinho cheio (foto do dono, `fotos/elementos/carrinho-cheio-recorte.png`) com sombra, sacola e brilho.
-- Vão 2: cartão 3D com moedas, gerado no Magnific (1 geração, 135 créditos, autorizado pelo dono): `identidade/campanhas/cartao-moedas-3d.png`
+- Vãos: "chuva" de cartões 3D com moedas (11 cópias, tamanho parecido com as sacolas, giros variados). Carrinho retirado a pedido do dono.
+- Cartão 3D com moedas gerado no Magnific (1 geração, 135 créditos, autorizado pelo dono): `identidade/campanhas/cartao-moedas-3d.png`
   (original em `cartao-magnific.png`, sem texto nem bandeira de cartão).
 - Confetes dourados nos vãos (CSS, posições fixas).

@@ -24,9 +24,6 @@
   <!-- sombra no chão -->
   <ellipse cx="112" cy="190" rx="78" ry="7" fill="#0B2A18" opacity=".14"/>
 
-  <!-- brilho da janela acesa -->
-  <circle cx="146" cy="142" r="34" fill="url(#luz)"/>
-
   <g filter="url(#sombra)">
     <!-- extrusão (profundidade) -->
     <g transform="translate(4 4)">
@@ -48,9 +45,8 @@
     <!-- L: parede + piso -->
     <path d="M56 122 V180 H172" fill="none" stroke="url(#ver)" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
 
-    <!-- janela acesa -->
-    <rect x="126" y="122" width="40" height="40" rx="1.5" fill="#F4EEE6"/>
-    <g fill="url(#vidro)">
+    <!-- janela -->
+    <g fill="url(#ver)">
       <rect x="129" y="125" width="15.5" height="15.5"/><rect x="147.5" y="125" width="15.5" height="15.5"/>
       <rect x="129" y="143.5" width="15.5" height="15.5"/><rect x="147.5" y="143.5" width="15.5" height="15.5"/>
     </g>

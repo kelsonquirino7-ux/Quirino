@@ -35,15 +35,15 @@ html,body{width:5090px;height:920px;overflow:hidden;background:#B3120A}
   background:radial-gradient(circle at 45% 40%,#FFF07A 0%,#FFD302 55%,#EBAA00 100%)}
 #selo{position:absolute;left:1674px;top:130px;height:760px;filter:drop-shadow(0 16px 18px rgba(90,30,0,.45))}
 /* textos */
-#txt{position:absolute;left:444px;top:0;width:1180px;height:1000px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Montserrat}
-.ap{font-weight:800;font-size:46px;line-height:1.18;color:#fff;letter-spacing:.5px}
+#txt{position:absolute;left:444px;top:20px;width:1180px;height:1000px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Montserrat}
+.ap{font-weight:800;font-size:43px;line-height:1.18;color:#fff;letter-spacing:.5px}
 .ap b{color:#FFD302;font-weight:900}
-#x{font-weight:900;font-size:370px;line-height:.86;color:#FFD302;margin-top:18px;letter-spacing:-6px;
+#x{font-weight:900;font-size:430px;line-height:.86;color:#FFD302;margin-top:18px;letter-spacing:-6px;
   -webkit-text-stroke:10px #5E0400;paint-order:stroke fill;
   text-shadow:0 10px 0 #6E0500,0 18px 26px rgba(40,0,0,.55)}
-#sj{font-weight:900;font-size:128px;line-height:1;color:#fff;margin-top:4px;
+#sj{font-weight:900;font-size:152px;line-height:1;color:#fff;margin-top:4px;
   -webkit-text-stroke:8px #5E0400;paint-order:stroke fill;text-shadow:0 7px 0 #6E0500,0 12px 20px rgba(40,0,0,.5)}
-#nc{margin-top:18px;font-weight:900;font-size:60px;letter-spacing:3px;color:#FFD302;
+#nc{margin-top:18px;font-weight:900;font-size:74px;letter-spacing:3px;color:#FFD302;
   -webkit-text-stroke:6px #5E0400;paint-order:stroke fill;text-shadow:0 5px 0 #6E0500}
 /* logo e @ */
 #logo{position:absolute;left:2540px;top:190px;width:700px;filter:drop-shadow(0 14px 18px rgba(60,0,0,.45))}
@@ -59,14 +59,30 @@ html,body{width:5090px;height:920px;overflow:hidden;background:#B3120A}
 #s3{left:3546px;top:110px;width:300px;transform:rotate(14deg)}
 #s4{left:2644px;top:690px;width:190px;transform:rotate(-10deg)}
 #s5{left:1380px;top:20px;width:170px;transform:rotate(-8deg)}
-#gA{position:absolute;left:0;top:0;width:4000px;height:1000px;transform-origin:0 0;transform:translate(5.1px,0) scale(0.92)}
-#gB{position:absolute;left:0;top:0;width:4000px;height:1000px;transform-origin:0 0;transform:translate(884px,0) scale(0.92)}
-#gC{position:absolute;left:0;top:0;width:4000px;height:1000px;transform-origin:0 0;transform:translate(1404.9px,0) scale(0.92)}
+/* preenchimento dos vãos */
+.ex{position:absolute}
+#brilho1,#brilho2{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.55) 0%,rgba(255,210,90,.18) 40%,rgba(255,210,90,0) 68%)}
+#brilho1{left:1700px;top:180px;width:780px;height:780px}
+#brilho2{left:3250px;top:60px;width:740px;height:740px}
+#sombraC{left:1830px;top:840px;width:520px;height:60px;border-radius:50%;background:radial-gradient(ellipse,rgba(60,0,0,.55) 0%,rgba(60,0,0,.25) 45%,rgba(60,0,0,0) 72%);filter:blur(4px)}
+#carro{left:1795px;top:368px;width:570px;filter:drop-shadow(0 8px 10px rgba(50,0,0,.4))}
+#s6{left:1905px;top:55px;width:215px;transform:rotate(12deg);filter:drop-shadow(0 14px 16px rgba(60,0,0,.4))}
+#cartao{left:3345px;top:150px;width:540px;transform:rotate(-6deg);filter:drop-shadow(0 18px 22px rgba(50,0,0,.45))}
+.cf{position:absolute;border-radius:3px}
+#gA{position:absolute;left:0;top:0;width:4000px;height:1000px;transform-origin:0 0;transform:translate(-4px,-40px) scale(1)}
+#gB{position:absolute;left:0;top:0;width:4000px;height:1000px;transform-origin:0 0;transform:translate(845px,-34px) scale(.95)}
+#gC{position:absolute;left:0;top:0;width:4000px;height:1000px;transform-origin:0 0;transform:translate(1094px,0) scale(1)}
 #topo,#base{position:absolute;left:0;width:5090px;height:15px;background:linear-gradient(90deg,#E8A400,#FFE45C 40%,#FFD302 70%,#E8A400)}
 #topo{top:0}#base{bottom:0}
 </style>
 <div id="f">
   <div id="md"></div>
+  <div id="brilho1"></div><div id="brilho2"></div>
+  <div class="ex" id="sombraC"></div>
+  <img class="ex" id="carro" src="../../fotos/elementos/carrinho-cheio-recorte.png">
+  <img class="ex" id="s6" src="../../identidade/campanhas/sacola-amarela-3d.png">
+  <img class="ex" id="cartao" src="../../identidade/campanhas/cartao-moedas-3d.png">
+  <div id="cf"></div>
   <div id="gB">
   <div class="c" id="c2w"></div><div class="c" id="c2y"></div>
   <img id="selo" src="../../identidade/campanhas/selo-leve-mais-pague-menos.png">
@@ -85,7 +101,12 @@ html,body{width:5090px;height:920px;overflow:hidden;background:#B3120A}
   <div id="gC">
   <img id="masc" src="../../identidade/mascote-itamar-recorte.png">
   <img class="sac" id="s3" src="../../identidade/campanhas/sacola-amarela-3d.png">
-  <img class="sac" id="s4" src="../../identidade/campanhas/sacola-amarela-3d.png">
-  </div>
+    </div>
     <div id="topo"></div><div id="base"></div>
 </div>
+<script>
+(function(){let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647;const box=document.getElementById('cf');
+const zonas=[[1780,2380],[3320,3900]];const cores=['#FFD302','#FFE45C','#FFFFFF','#F0B400'];
+for(const [a,b] of zonas)for(let i=0;i<16;i++){const d=document.createElement('div');d.className='cf';
+const w=10+r()*16,h=w*(.4+r()*.5);d.style.cssText=`left:${a+r()*(b-a)}px;top:${30+r()*850}px;width:${w}px;height:${h}px;background:${cores[i%4]};transform:rotate(${r()*180}deg);opacity:${.55+r()*.4};box-shadow:0 2px 4px rgba(60,0,0,.3)`;box.appendChild(d)}})();
+</script>

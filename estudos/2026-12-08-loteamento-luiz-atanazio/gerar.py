@@ -164,13 +164,13 @@ svg text{{font-family:Inter}}
 .viz{{font:600 17px 'Space Grotesk';letter-spacing:2px;text-anchor:middle;fill:#4A4F6A}}
 .rem{{font:600 11px Inter;text-anchor:middle;fill:#4A4F6A}}
 .n{{font:800 22px Montserrat;fill:#0B1033}} .esc{{font:600 13px Inter;text-anchor:middle}}
-.lado{{width:980px;padding:28px 36px 0 0;box-sizing:border-box}}
-table{{border-collapse:collapse;width:100%;font-size:14px}}
-th{{background:#0B1033;color:#fff;font-weight:600;padding:5px 6px;text-align:right}}
-td{{padding:3.5px 6px;border-bottom:1px solid #DDE2F0;text-align:right}}
+.lado{{width:980px;padding:24px 36px 0 0;box-sizing:border-box}}
+table{{border-collapse:collapse;width:100%;font-size:20px}}
+th{{background:#0B1033;color:#fff;font-weight:600;padding:9px 8px;font-size:17px;text-align:right}}
+td{{padding:5.5px 8px;border-bottom:1px solid #DDE2F0;text-align:right}}
 th:nth-child(-n+2),td:nth-child(-n+2){{text-align:left}}
 tr.tot td{{font-weight:600;border-top:2px solid #0B1033}}
-.notas{{font-size:13px;line-height:1.45;margin-top:12px}}
+.notas{{font-size:15px;line-height:1.4;margin-top:10px}}
 .fotos{{display:flex;gap:12px;margin-top:12px}} .fotos img{{height:190px;border:1px solid #ccc}}
 .fotos div{{font-size:12px}}
 </style></head><body><div class="wrap">

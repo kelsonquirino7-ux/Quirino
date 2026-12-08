@@ -175,7 +175,7 @@ tr.tot td{{font-weight:600;border-top:2px solid #0B1033}}
 .fotos div{{font-size:12px}}
 </style></head><body><div class="wrap">
 <div class="planta"><h1>LOTEAMENTO LUIZ ATANÁZIO</h1>
-<div class="sub">Planta dos lotes · Estrada do Rodeador · 28 lotes · 3 quadras · rua projetada de 6 m · desenho na mesma posição da foto do drone</div>
+<div class="sub">Planta dos lotes · Estrada do Rodeador · 28 lotes · 3 quadras · rua projetada de 6 m</div>
 <svg width="1420" height="1180" viewBox="0 -40 1420 1180">
 <defs><pattern id="hach" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="8" height="8" fill="#F4F1EA"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9AA0B8" stroke-width="2"/></pattern></defs>
@@ -190,8 +190,6 @@ tr.tot td{{font-weight:600;border-top:2px solid #0B1033}}
 • Áreas hachuradas (ao lado de L19 e L28): sobra do terreno sem medida no croqui.<br>
 • Norte conforme a rosa do croqui. Lateral esq./dir. = como se vê nesta planta.<br>
 • Não substitui levantamento topográfico com ART para registro em cartório/prefeitura.</div>
-<div class="fotos"><div><img src="foto-drone-mini.jpg"><br>Foto do drone (referência)</div>
-<div><img src="croqui-campo-girado.jpg"><br>Croqui de campo (girado 180° em relação à planta)</div></div>
 </div></div></body></html>"""
 open("planta.html", "w").write(doc)
 print("total", round(total, 1))

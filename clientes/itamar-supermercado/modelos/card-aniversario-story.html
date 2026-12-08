@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><meta name="tamanho" content="1080x1920"><link rel="stylesheet" href="../../../ferramentas/fontes.css">
+<!-- Modelo: aniversário em story (1080x1920), baseado em referencias/modelo-aniversario-story.png.
+     Troque: foto (.foto background-image), nome (.nome). Balões e confetes são CSS (sem imagem). -->
+<style>
+:root{--amarelo:#FFD302;--vermelho:#D4110B;--marrom:#280E01}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:"Montserrat",sans-serif;color:#fff;
+ background:radial-gradient(ellipse at 50% 40%,#E5170F 0,#C80E08 70%,#A90B06 100%)}
+.ondas{position:absolute;inset:-200px;background:repeating-radial-gradient(ellipse at 30% 55%,rgba(0,0,0,.07) 0 14px,transparent 14px 46px);transform:rotate(-12deg)}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:80px;z-index:5}
+.logo{height:250px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.tit{position:relative;margin-top:24px;height:200px;width:100%;text-align:center}
+.tit .a{font:900 148px/1 "Montserrat";letter-spacing:-5px;color:#fff;text-shadow:0 3px 0 #E2E2E2,0 6px 0 #BDBDBD,0 9px 0 #9A9A9A,0 18px 24px rgba(0,0,0,.35);position:absolute;left:0;right:0;top:30px}
+.tit .f{font:400 250px/1 "Great Vibes";color:#F5C518;position:absolute;left:0;right:0;top:-34px;transform:rotate(-8deg);
+ text-shadow:0 2px 0 #B8860B,0 6px 10px rgba(0,0,0,.35);z-index:2}
+.post{position:relative;margin-top:28px;width:720px;background:#fff;border-radius:16px;padding:58px 44px 30px;transform:rotate(2.2deg);box-shadow:0 26px 40px rgba(0,0,0,.35);z-index:1}
+.dots{position:absolute;right:46px;top:16px;font:900 40px/1 "Montserrat";color:#333;letter-spacing:4px}
+.foto{width:100%;height:570px;background:#ddd url("") center 22%/cover}
+.icons{display:flex;align-items:center;gap:28px;margin-top:26px;height:54px}
+.icons svg{height:46px}.icons .bm{margin-left:auto}
+.nome{margin-top:56px;font:900 150px/1 "Montserrat";letter-spacing:-3px;background:linear-gradient(180deg,#FFF27A 0%,#FFD302 45%,#F2A900 100%);-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 0 #8A1A05) drop-shadow(0 14px 16px rgba(0,0,0,.35))}
+.msg{margin-top:30px;max-width:790px;text-align:center;font:600 42px/1.22 "Montserrat";text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.msg b{font-weight:800}
+/* balões */
+.b{position:absolute;width:var(--s);height:calc(var(--s)*1.18);border-radius:50% 50% 48% 48% / 55% 55% 45% 45%;z-index:3}
+.b::after{content:"";position:absolute;left:50%;bottom:-14px;width:28px;height:20px;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);background:inherit}
+.b.r{background:radial-gradient(circle at 32% 28%,#fff 0 3%,#FF8A80 8%,#F0281E 30%,#B80D07 70%,#7A0603 100%)}
+.b.w{background:radial-gradient(circle at 32% 28%,#fff 0 18%,#F1F1F1 40%,#CFCFCF 75%,#9E9E9E 100%)}
+.b.s{background:radial-gradient(circle at 32% 28%,#fff 0 4%,#E6E6E6 14%,#A8A8A8 45%,#6E6E6E 80%,#4A4A4A 100%)}
+.b.s::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px) 0 0/7px 7px;mix-blend-mode:screen}
+.fio{position:absolute;width:2px;background:rgba(255,255,255,.7);z-index:2}
+/* confetes dourados */
+.c{position:absolute;width:var(--w,46px);height:var(--h,18px);background:linear-gradient(90deg,#B8860B,#FFE27A 40%,#E0A800 70%,#9C6F00);border-radius:4px;z-index:6}
+.c.blur{filter:blur(5px);opacity:.9}
+</style>
+<div class="ondas"></div>
+<div class="wrap">
+  <img class="logo" src="../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
+  <div class="tit"><div class="a">aniversário</div><div class="f">feliz</div></div>
+  <div class="post">
+    <div class="dots">•••</div>
+    <div class="foto"></div>
+    <div class="icons">
+      <svg viewBox="0 0 24 24"><path fill="#E8120A" d="M12 21s-7.5-4.6-10-9.3C.3 8.5 2.2 4.5 6 4.5c2.3 0 3.6 1.4 6 3.6 2.4-2.2 3.7-3.6 6-3.6 3.8 0 5.7 4 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
+      <svg viewBox="0 0 24 24"><path fill="none" stroke="#222" stroke-width="2" d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2A8.5 8.5 0 0 1 20.5 11.5zM20.5 20.5l-2.6-2.6"/></svg>
+      <svg viewBox="0 0 24 24"><path fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" d="M22 3 2 10l8 3 3 8 9-18zM10 13l5-5"/></svg>
+      <svg class="bm" viewBox="0 0 24 24"><path fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" d="M5 2.5h14v19l-7-6-7 6z"/></svg>
+    </div>
+  </div>
+  <div class="nome">[Nome]</div>
+  <p class="msg">Hoje queremos lhe desejar um dia <b>excepcional</b> e muito especial, repleto de surpresas e alegrias <b>vividas</b> ao lado daqueles que mais significam em seu <b>coração!</b></p>
+</div>
+<div id="deco"></div>
+<script>
+// balões: [classe, x, y, tamanho]
+const B=[['s',-60,-70,190],['w',-110,80,170],['r',-40,170,200],['r',30,-40,150],
+ ['s',820,-90,200],['r',930,0,170],['w',870,170,210],['w',990,-60,160],
+ ['s',-70,1220,180],['r',-30,1390,200],['w',-120,1320,150],
+ ['s',900,1720,180],['r',880,1850,190],['w',990,1640,150],['r',1010,1380,140]];
+const d=document.getElementById('deco');
+for(const [c,x,y,s] of B){const e=document.createElement('div');e.className='b '+c;e.style.cssText=`--s:${s}px;left:${x}px;top:${y}px`;d.append(e);
+ const f=document.createElement('div');f.className='fio';f.style.cssText=`left:${x+s/2}px;top:${y+s*1.18+14}px;height:${160+s/2}px;transform:rotate(${x<500?6:-6}deg)`;d.append(f);}
+// confetes: [x, y, rot, w, h, blur]
+const C=[[150,170,-30],[260,330,20,40,16],[740,60,35,70,26,1],[1010,560,-25],[40,470,60,60,22,1],[950,960,-40,80,30,1],
+ [300,1880,-20],[560,1860,30,40,16],[880,1380,-15,60,24,1],[60,1020,15,50,20],[1000,780,70,44,18],[60,1180,-50,64,24,1]];
+for(const [x,y,r,w,h,bl] of C){const e=document.createElement('div');e.className='c'+(bl?' blur':'');e.style.cssText=`left:${x}px;top:${y}px;transform:rotate(${r}deg);${w?`--w:${w}px;--h:${h}px`:''}`;d.append(e);}
+</script>

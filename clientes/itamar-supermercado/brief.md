@@ -7,6 +7,6 @@
 - Fontes usadas nos modelos: Baloo 2 800/600 (arredondada, combina com o logo)
 - Arquivos de marca em `identidade/`: `logo-itamar-3d.jpg` (original 3D), `logo-itamar-3d-transparente.png`. Falta versão vetorial/plana para usos pequenos.
 - Formatos: card de ofertas 1080×1350, vídeo de ofertas 9:16
-- Modelos prontos em `modelos/`: `card-ofertas.html`
+- Modelos prontos em `modelos/`: `card-ofertas.html`, `card-aniversario-story.html` (1080×1920, padrão do cliente para aniversários; ref. em `referencias/`)
 - Assinatura Quirino permitida? (sim/não, onde):
 - Observações:

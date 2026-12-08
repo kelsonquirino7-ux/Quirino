@@ -167,7 +167,7 @@ svg text{{font-family:Inter}}
 .lado{{width:980px;padding:24px 36px 0 0;box-sizing:border-box}}
 table{{border-collapse:collapse;width:100%;font-size:20px}}
 th{{background:#0B1033;color:#fff;font-weight:600;padding:9px 8px;font-size:17px;text-align:right}}
-td{{padding:5.5px 8px;border-bottom:1px solid #DDE2F0;text-align:right}}
+td{{padding:8px 8px;border-bottom:1px solid #DDE2F0;text-align:right}}
 th:nth-child(-n+2),td:nth-child(-n+2){{text-align:left}}
 tr.tot td{{font-weight:600;border-top:2px solid #0B1033}}
 .notas{{font-size:15px;line-height:1.4;margin-top:10px}}
@@ -184,12 +184,7 @@ tr.tot td{{font-weight:600;border-top:2px solid #0B1033}}
 <table><tr><th>Lote</th><th>Frente p/</th><th>Frente (m)</th><th>Fundo (m)</th><th>Lat. esq. (m)</th><th>Lat. dir. (m)</th><th>Área aprox. (m²)</th></tr>
 {''.join(linhas)}
 <tr class="tot"><td>Total</td><td>28 lotes</td><td></td><td></td><td></td><td></td><td>{fmt(total)}</td></tr></table>
-<div class="notas"><b>Notas</b><br>
-• Medidas copiadas do croqui de campo (à mão). Áreas calculadas pelo desenho — são aproximadas.<br>
-• <span style="color:#B3261E;font-weight:600">Em vermelho / *</span>: números pouco legíveis no croqui — <b>conferir no terreno</b>.<br>
-• Áreas hachuradas (ao lado de L19 e L28): sobra do terreno sem medida no croqui.<br>
-• Norte conforme a rosa do croqui. Lateral esq./dir. = como se vê nesta planta.<br>
-• Não substitui levantamento topográfico com ART para registro em cartório/prefeitura.</div>
+
 </div></div></body></html>"""
 open("planta.html", "w").write(doc)
 print("total", round(total, 1))

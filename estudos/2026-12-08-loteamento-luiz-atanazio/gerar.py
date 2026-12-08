@@ -1,4 +1,4 @@
-# Gera planta.html (planta do loteamento) a partir das medidas do croqui de campo.
+# Gera planta.html (Loteamento Luiz Atanázio) a partir das medidas do croqui de campo.
 # Orientação igual à foto do drone: Estrada do Rodeador embaixo, estrada lateral à esquerda,
 # cerca em cima, vizinho (casa) à direita. Medidas em metros. "c" = leitura a conferir.
 import math, html
@@ -147,7 +147,7 @@ for nome, poly, fr, fu, le, ld, duv in sorted(lots, key=lambda l: int(l[0][1:]))
                   f"<td>{fmt(le)}</td><td>{fmt(ld)}</td><td>{fmt(a)}{flag}</td></tr>")
 
 doc = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="tamanho" content="2400x1300"><title>Planta do loteamento — Estrada do Rodeador</title>
+<meta name="tamanho" content="2400x1300"><title>Loteamento Luiz Atanázio — planta</title>
 <link rel="stylesheet" href="../../ferramentas/fontes.css">
 <style>
 body{{margin:0;width:2400px;height:1300px;background:#fff;font-family:Inter;color:#0B1033}}
@@ -174,8 +174,8 @@ tr.tot td{{font-weight:600;border-top:2px solid #0B1033}}
 .fotos{{display:flex;gap:12px;margin-top:12px}} .fotos img{{height:190px;border:1px solid #ccc}}
 .fotos div{{font-size:12px}}
 </style></head><body><div class="wrap">
-<div class="planta"><h1>PLANTA DO LOTEAMENTO · ESTRADA DO RODEADOR</h1>
-<div class="sub">28 lotes · 3 quadras · rua projetada de 6 m · desenho na mesma posição da foto do drone</div>
+<div class="planta"><h1>LOTEAMENTO LUIZ ATANÁZIO</h1>
+<div class="sub">Planta dos lotes · Estrada do Rodeador · 28 lotes · 3 quadras · rua projetada de 6 m · desenho na mesma posição da foto do drone</div>
 <svg width="1420" height="1180" viewBox="0 -40 1420 1180">
 <defs><pattern id="hach" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="8" height="8" fill="#F4F1EA"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9AA0B8" stroke-width="2"/></pattern></defs>

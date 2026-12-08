@@ -188,3 +188,20 @@ tr.tot td{{font-weight:600;border-top:2px solid #0B1033}}
 </div></div></body></html>"""
 open("planta.html", "w").write(doc)
 print("total", round(total, 1))
+
+# ---- versões separadas: só o desenho e só a tabela ----
+css = doc[doc.index("<style>"):doc.index("</style>") + 8]
+cab = '<link rel="stylesheet" href="../../ferramentas/fontes.css">'
+pl = doc[doc.index('<div class="planta">'):doc.index('<div class="lado">')]
+open("planta-desenho.html", "w").write(
+    f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1420x1300">'
+    f'<title>Loteamento Luiz Atanázio — planta</title>{cab}{css.replace("width:2400px","width:1420px")}</head><body>{pl}</body></html>')
+tb = doc[doc.index('<table>'):doc.index('</table>') + 8]
+open("planta-tabela.html", "w").write(
+    f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1240x1754">'
+    f'<title>Loteamento Luiz Atanázio — tabela de lotes</title>{cab}{css}'
+    '<style>body{width:1240px!important;height:1754px!important}.pg{padding:70px 80px}'
+    'h1{margin:0}.sub{margin:6px 0 34px 0;font-size:20px}table{font-size:23px}'
+    'th{font-size:20px;padding:14px 12px}td{padding:9px 12px}</style></head><body><div class="pg">'
+    '<h1>LOTEAMENTO LUIZ ATANÁZIO</h1><div class="sub">Tabela de lotes · Estrada do Rodeador · 28 lotes</div>'
+    f'{tb}</div></body></html>')

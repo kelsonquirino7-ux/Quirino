@@ -1,0 +1,17 @@
+# Lettering — pintura da praça (tempos no vídeo final, sem a vinheta)
+# Só frases positivas e no presente (vivência atual da obra); sem "antes x depois", nada do passado.
+# Lettering por cima da imagem, posicionado na área do céu
+# ~script  °fantasma  *caixa azul   @s = atraso da linha   [y= centro, w= largura, x= centro horizontal]
+0.15-2.25   CADA / PINCELADA / @0.70 ~com cuidado [y=0.16 w=0.80]
+2.35-4.40   COR / QUE / @0.65 ~acolhe [y=0.15 w=0.62]
+4.55-6.60   CADA / DEMÃO / @0.70 ~é um passo [y=0.13 w=0.64 x=0.40]
+6.70-8.60   AZUL / @0.30 ~e / @0.55 BRANCO [y=0.12 w=0.56]
+8.70-10.60  AS CORES / DA NOSSA / @0.70 ~cidade [y=0.12 w=0.64]
+10.70-12.90 UM LUGAR / @0.35 ~para / @0.60 ENCONTRAR [y=0.10 w=0.60]
+13.00-15.30 @0 ~feito / @0.30 PARA / @0.60 TODOS [y=0.10 w=0.52]
+15.55-17.40 TINTA / @0.30 ~e / @0.55 DEDICAÇÃO [y=0.14 w=0.80]
+17.50-19.40 É / @0.25 ~cuidado [y=0.14 w=0.80]
+19.50-22.50 COM QUEM / VIVE / AQUI [y=0.16 w=0.70]
+22.75-25.50 SENTAR, / CONVERSAR, / @0.75 ~conviver [y=0.12 w=0.46 x=0.73]
+25.75-28.90 SANTANÓPOLIS / @0.40 ~de / @0.65 AZUL E BRANCO [y=0.14 w=0.72 x=0.60]
+29.00-34.00 *OBRA EM ANDAMENTO / @0.40 PRAÇA DA / @0.65 BOA ESPERA / @0.95 ~em pintura [y=0.17 w=0.80]

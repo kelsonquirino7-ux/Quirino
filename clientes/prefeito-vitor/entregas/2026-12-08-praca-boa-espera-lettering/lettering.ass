@@ -1,0 +1,91 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Letter,Montserrat Thin Black,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:02.25,Letter,,0,0,0,,{\an7\pos(108,30)\org(438,186)\fnMontserrat Thin Black\fs288.0\bord0\shad0\bord17\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur35\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CADA
+Dialogue: 2,0:00:00.15,0:00:02.25,Letter,,0,0,0,,{\an7\pos(108,30)\org(438,186)\fnMontserrat Thin Black\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CADA
+Dialogue: 0,0:00:00.47,0:00:02.25,Letter,,0,0,0,,{\an7\pos(108,221)\org(540,324)\fnMontserrat Thin Black\fs187.4\bord0\shad0\bord11\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur22\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PINCELADA
+Dialogue: 2,0:00:00.47,0:00:02.25,Letter,,0,0,0,,{\an7\pos(108,221)\org(540,324)\fnMontserrat Thin Black\fs187.4\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PINCELADA
+Dialogue: 0,0:00:00.85,0:00:02.25,Letter,,0,0,0,,{\an7\pos(160,314)\org(557,425)\fnKaushan Script\fs241.2\frz7\bord0\shad0\bord14\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur29\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}com cuidado
+Dialogue: 2,0:00:00.85,0:00:02.25,Letter,,0,0,0,,{\an7\pos(160,314)\org(557,425)\fnKaushan Script\fs241.2\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}com cuidado
+Dialogue: 0,0:00:02.35,0:00:04.40,Letter,,0,0,0,,{\an7\pos(205,-38)\org(448,118)\fnMontserrat Thin Black\fs288.0\bord0\shad0\bord17\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur35\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}COR
+Dialogue: 2,0:00:02.35,0:00:04.40,Letter,,0,0,0,,{\an7\pos(205,-38)\org(448,118)\fnMontserrat Thin Black\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}COR
+Dialogue: 0,0:00:02.67,0:00:04.40,Letter,,0,0,0,,{\an7\pos(205,132)\org(446,289)\fnMontserrat Thin Black\fs288.0\bord0\shad0\bord17\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur35\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}QUE
+Dialogue: 2,0:00:02.67,0:00:04.40,Letter,,0,0,0,,{\an7\pos(205,132)\org(446,289)\fnMontserrat Thin Black\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}QUE
+Dialogue: 0,0:00:03.00,0:00:04.40,Letter,,0,0,0,,{\an7\pos(341,289)\org(601,430)\fnKaushan Script\fs304.7\frz7\bord0\shad0\bord18\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur37\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}acolhe
+Dialogue: 2,0:00:03.00,0:00:04.40,Letter,,0,0,0,,{\an7\pos(341,289)\org(601,430)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}acolhe
+Dialogue: 0,0:00:04.55,0:00:06.60,Letter,,0,0,0,,{\an7\pos(86,-72)\org(417,85)\fnMontserrat Thin Black\fs288.0\bord0\shad0\bord17\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur35\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CADA
+Dialogue: 2,0:00:04.55,0:00:06.60,Letter,,0,0,0,,{\an7\pos(86,-72)\org(417,85)\fnMontserrat Thin Black\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CADA
+Dialogue: 0,0:00:04.87,0:00:06.60,Letter,,0,0,0,,{\an7\pos(86,151)\org(432,260)\fnMontserrat Thin Black\fs232.6\bord0\shad0\bord14\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur28\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DEMÃO
+Dialogue: 2,0:00:04.87,0:00:06.60,Letter,,0,0,0,,{\an7\pos(86,151)\org(432,260)\fnMontserrat Thin Black\fs232.6\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DEMÃO
+Dialogue: 0,0:00:05.25,0:00:06.60,Letter,,0,0,0,,{\an7\pos(128,272)\org(446,380)\fnKaushan Script\fs217.8\frz7\bord0\shad0\bord13\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur26\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}é um passo
+Dialogue: 2,0:00:05.25,0:00:06.60,Letter,,0,0,0,,{\an7\pos(128,272)\org(446,380)\fnKaushan Script\fs217.8\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}é um passo
+Dialogue: 0,0:00:06.70,0:00:08.60,Letter,,0,0,0,,{\an7\pos(242,-25)\org(544,133)\fnMontserrat Thin Black\fs288.0\bord0\shad0\bord17\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur35\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AZUL
+Dialogue: 2,0:00:06.70,0:00:08.60,Letter,,0,0,0,,{\an7\pos(242,-25)\org(544,133)\fnMontserrat Thin Black\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AZUL
+Dialogue: 0,0:00:07.00,0:00:08.60,Letter,,0,0,0,,{\an7\pos(745,66)\org(788,244)\fnKaushan Script\fs304.7\frz7\bord0\shad0\bord18\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur37\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}e
+Dialogue: 2,0:00:07.00,0:00:08.60,Letter,,0,0,0,,{\an7\pos(745,66)\org(788,244)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}e
+Dialogue: 0,0:00:07.25,0:00:08.60,Letter,,0,0,0,,{\an7\pos(238,258)\org(540,355)\fnMontserrat Thin Black\fs177.3\bord0\shad0\bord11\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur21\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}BRANCO
+Dialogue: 2,0:00:07.25,0:00:08.60,Letter,,0,0,0,,{\an7\pos(238,258)\org(540,355)\fnMontserrat Thin Black\fs177.3\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}BRANCO
+Dialogue: 0,0:00:08.70,0:00:10.60,Letter,,0,0,0,,{\an7\pos(197,3)\org(542,98)\fnMontserrat Thin Black\fs176.0\bord0\shad0\bord11\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur21\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AS CORES
+Dialogue: 2,0:00:08.70,0:00:10.60,Letter,,0,0,0,,{\an7\pos(197,3)\org(542,98)\fnMontserrat Thin Black\fs176.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AS CORES
+Dialogue: 0,0:00:09.02,0:00:10.60,Letter,,0,0,0,,{\an7\pos(194,109)\org(540,200)\fnMontserrat Thin Black\fs167.4\bord0\shad0\bord10\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur20\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DA NOSSA
+Dialogue: 2,0:00:09.02,0:00:10.60,Letter,,0,0,0,,{\an7\pos(194,109)\org(540,200)\fnMontserrat Thin Black\fs167.4\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DA NOSSA
+Dialogue: 0,0:00:09.40,0:00:10.60,Letter,,0,0,0,,{\an7\pos(369,169)\org(621,309)\fnKaushan Script\fs304.7\frz7\bord0\shad0\bord18\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur37\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}cidade
+Dialogue: 2,0:00:09.40,0:00:10.60,Letter,,0,0,0,,{\an7\pos(369,169)\org(621,309)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}cidade
+Dialogue: 0,0:00:10.70,0:00:12.90,Letter,,0,0,0,,{\an7\pos(216,-10)\org(540,75)\fnMontserrat Thin Black\fs155.3\bord0\shad0\bord9\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur19\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}UM LUGAR
+Dialogue: 2,0:00:10.70,0:00:12.90,Letter,,0,0,0,,{\an7\pos(216,-10)\org(540,75)\fnMontserrat Thin Black\fs155.3\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}UM LUGAR
+Dialogue: 0,0:00:11.05,0:00:12.90,Letter,,0,0,0,,{\an7\pos(464,-11)\org(658,159)\fnKaushan Script\fs304.7\frz7\bord0\shad0\bord18\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur37\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}para
+Dialogue: 2,0:00:11.05,0:00:12.90,Letter,,0,0,0,,{\an7\pos(464,-11)\org(658,159)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}para
+Dialogue: 0,0:00:11.30,0:00:12.90,Letter,,0,0,0,,{\an7\pos(216,244)\org(540,315)\fnMontserrat Thin Black\fs131.3\bord0\shad0\bord8\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur16\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}ENCONTRAR
+Dialogue: 2,0:00:11.30,0:00:12.90,Letter,,0,0,0,,{\an7\pos(216,244)\org(540,315)\fnMontserrat Thin Black\fs131.3\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}ENCONTRAR
+Dialogue: 0,0:00:13.00,0:00:15.30,Letter,,0,0,0,,{\an7\pos(439,-108)\org(624,39)\fnKaushan Script\fs304.7\frz7\bord0\shad0\bord18\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur37\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}feito
+Dialogue: 2,0:00:13.00,0:00:15.30,Letter,,0,0,0,,{\an7\pos(439,-108)\org(624,39)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}feito
+Dialogue: 0,0:00:13.30,0:00:15.30,Letter,,0,0,0,,{\an7\pos(259,102)\org(540,242)\fnMontserrat Thin Black\fs253.5\bord0\shad0\bord15\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur30\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PARA
+Dialogue: 2,0:00:13.30,0:00:15.30,Letter,,0,0,0,,{\an7\pos(259,102)\org(540,242)\fnMontserrat Thin Black\fs253.5\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PARA
+Dialogue: 0,0:00:13.60,0:00:15.30,Letter,,0,0,0,,{\an7\pos(259,263)\org(540,374)\fnMontserrat Thin Black\fs202.6\bord0\shad0\bord12\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur24\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}TODOS
+Dialogue: 2,0:00:13.60,0:00:15.30,Letter,,0,0,0,,{\an7\pos(259,263)\org(540,374)\fnMontserrat Thin Black\fs202.6\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}TODOS
+Dialogue: 0,0:00:15.55,0:00:17.40,Letter,,0,0,0,,{\an7\pos(108,-3)\org(446,155)\fnMontserrat Thin Black\fs288.0\bord0\shad0\bord17\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur35\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}TINTA
+Dialogue: 2,0:00:15.55,0:00:17.40,Letter,,0,0,0,,{\an7\pos(108,-3)\org(446,155)\fnMontserrat Thin Black\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}TINTA
+Dialogue: 0,0:00:15.85,0:00:17.40,Letter,,0,0,0,,{\an7\pos(870,88)\org(912,266)\fnKaushan Script\fs304.7\frz7\bord0\shad0\bord18\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur37\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}e
+Dialogue: 2,0:00:15.85,0:00:17.40,Letter,,0,0,0,,{\an7\pos(870,88)\org(912,266)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}e
+Dialogue: 0,0:00:16.10,0:00:17.40,Letter,,0,0,0,,{\an7\pos(108,310)\org(540,395)\fnMontserrat Thin Black\fs181.0\bord0\shad0\bord11\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur22\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DEDICAÇÃO
+Dialogue: 2,0:00:16.10,0:00:17.40,Letter,,0,0,0,,{\an7\pos(108,310)\org(540,395)\fnMontserrat Thin Black\fs181.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}DEDICAÇÃO
+Dialogue: 0,0:00:17.50,0:00:19.40,Letter,,0,0,0,,{\an7\pos(108,50)\org(178,186)\fnMontserrat Thin Black\fs288.0\bord0\shad0\bord17\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur35\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}É
+Dialogue: 2,0:00:17.50,0:00:19.40,Letter,,0,0,0,,{\an7\pos(108,50)\org(178,186)\fnMontserrat Thin Black\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}É
+Dialogue: 0,0:00:17.75,0:00:19.40,Letter,,0,0,0,,{\an7\pos(342,208)\org(648,348)\fnKaushan Script\fs304.7\frz7\bord0\shad0\bord18\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur37\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}cuidado
+Dialogue: 2,0:00:17.75,0:00:19.40,Letter,,0,0,0,,{\an7\pos(342,208)\org(648,348)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}cuidado
+Dialogue: 0,0:00:19.50,0:00:22.50,Letter,,0,0,0,,{\an7\pos(162,45)\org(540,139)\fnMontserrat Thin Black\fs171.2\bord0\shad0\bord10\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur21\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}COM QUEM
+Dialogue: 2,0:00:19.50,0:00:22.50,Letter,,0,0,0,,{\an7\pos(162,45)\org(540,139)\fnMontserrat Thin Black\fs171.2\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}COM QUEM
+Dialogue: 0,0:00:19.82,0:00:22.50,Letter,,0,0,0,,{\an7\pos(166,118)\org(434,277)\fnMontserrat Thin Black\fs288.0\bord0\shad0\bord17\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur35\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}VIVE
+Dialogue: 2,0:00:19.82,0:00:22.50,Letter,,0,0,0,,{\an7\pos(166,118)\org(434,277)\fnMontserrat Thin Black\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}VIVE
+Dialogue: 0,0:00:20.14,0:00:22.50,Letter,,0,0,0,,{\an7\pos(166,289)\org(456,445)\fnMontserrat Thin Black\fs288.0\bord0\shad0\bord17\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur35\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AQUI
+Dialogue: 2,0:00:20.14,0:00:22.50,Letter,,0,0,0,,{\an7\pos(166,289)\org(456,445)\fnMontserrat Thin Black\fs288.0\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AQUI
+Dialogue: 0,0:00:22.75,0:00:25.50,Letter,,0,0,0,,{\an7\pos(540,76)\org(788,157)\fnMontserrat Thin Black\fs148.7\bord0\shad0\bord9\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur18\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}SENTAR,
+Dialogue: 2,0:00:22.75,0:00:25.50,Letter,,0,0,0,,{\an7\pos(540,76)\org(788,157)\fnMontserrat Thin Black\fs148.7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}SENTAR,
+Dialogue: 0,0:00:23.07,0:00:25.50,Letter,,0,0,0,,{\an7\pos(540,175)\org(788,228)\fnMontserrat Thin Black\fs96.7\bord0\shad0\bord6\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur12\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CONVERSAR,
+Dialogue: 2,0:00:23.07,0:00:25.50,Letter,,0,0,0,,{\an7\pos(540,175)\org(788,228)\fnMontserrat Thin Black\fs96.7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}CONVERSAR,
+Dialogue: 0,0:00:23.50,0:00:25.50,Letter,,0,0,0,,{\an7\pos(570,187)\org(798,289)\fnKaushan Script\fs198.6\frz7\bord0\shad0\bord12\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur24\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}conviver
+Dialogue: 2,0:00:23.50,0:00:25.50,Letter,,0,0,0,,{\an7\pos(570,187)\org(798,289)\fnKaushan Script\fs198.6\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}conviver
+Dialogue: 0,0:00:25.75,0:00:28.90,Letter,,0,0,0,,{\an7\pos(259,94)\org(648,153)\fnMontserrat Thin Black\fs125.3\bord0\shad0\bord8\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur15\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}SANTANÓPOLIS
+Dialogue: 2,0:00:25.75,0:00:28.90,Letter,,0,0,0,,{\an7\pos(259,94)\org(648,153)\fnMontserrat Thin Black\fs125.3\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}SANTANÓPOLIS
+Dialogue: 0,0:00:26.15,0:00:28.90,Letter,,0,0,0,,{\an7\pos(845,121)\org(933,261)\fnKaushan Script\fs304.7\frz7\bord0\shad0\bord18\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur37\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}de
+Dialogue: 2,0:00:26.15,0:00:28.90,Letter,,0,0,0,,{\an7\pos(845,121)\org(933,261)\fnKaushan Script\fs304.7\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}de
+Dialogue: 0,0:00:26.40,0:00:28.90,Letter,,0,0,0,,{\an7\pos(261,329)\org(650,395)\fnMontserrat Thin Black\fs120.9\bord0\shad0\bord7\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur15\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AZUL E BRANCO
+Dialogue: 2,0:00:26.40,0:00:28.90,Letter,,0,0,0,,{\an7\pos(261,329)\org(650,395)\fnMontserrat Thin Black\fs120.9\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}AZUL E BRANCO
+Dialogue: 1,0:00:29.00,0:00:34.00,Letter,,0,0,0,,{\an7\pos(0,0)\org(480,112)\bord0\shad0\1c&H00275901\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)\p1}m 94 77 l 859 77 l 859 147 l 94 147
+Dialogue: 2,0:00:29.00,0:00:34.00,Letter,,0,0,0,,{\an7\pos(108,68)\org(480,112)\fnMontserrat Thin Black\fs81.6\bord0\shad0\1c&H00FFFFFF\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}OBRA EM ANDAMENTO
+Dialogue: 0,0:00:29.40,0:00:34.00,Letter,,0,0,0,,{\an7\pos(108,119)\org(540,233)\fnMontserrat Thin Black\fs207.7\bord0\shad0\bord12\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur25\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PRAÇA DA
+Dialogue: 2,0:00:29.40,0:00:34.00,Letter,,0,0,0,,{\an7\pos(108,119)\org(540,233)\fnMontserrat Thin Black\fs207.7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}PRAÇA DA
+Dialogue: 0,0:00:29.65,0:00:34.00,Letter,,0,0,0,,{\an7\pos(108,250)\org(540,343)\fnMontserrat Thin Black\fs170.1\bord0\shad0\bord10\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur20\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}BOA ESPERA
+Dialogue: 2,0:00:29.65,0:00:34.00,Letter,,0,0,0,,{\an7\pos(108,250)\org(540,343)\fnMontserrat Thin Black\fs170.1\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx135\fscy135\t(0,160,0.6,\fscx100\fscy100)}BOA ESPERA
+Dialogue: 0,0:00:29.95,0:00:34.00,Letter,,0,0,0,,{\an7\pos(160,300)\org(557,434)\fnKaushan Script\fs262.1\frz7\bord0\shad0\bord16\1c&H000000&\3c&H000000&\1a&H40&\3a&H78&\blur31\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}em pintura
+Dialogue: 2,0:00:29.95,0:00:34.00,Letter,,0,0,0,,{\an7\pos(160,300)\org(557,434)\fnKaushan Script\fs262.1\frz7\bord0\shad0\1c&HFFFFFF&\1a&H00&\fad(110,140)\fscx70\fscy70\t(0,220,0.6,\fscx100\fscy100)}em pintura

@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Cena 0: pergunta de abertura (aprovada pelo dono). Palavras surgem uma a uma. -->
+<style>
+@font-face{font-family:"Inter";font-weight:900;src:url("../../../../../ferramentas/fontes/inter-latin-900-normal.woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url("../../../../../ferramentas/fontes/instrument-serif-latin-400-italic.woff2")}
+html,body{margin:0;width:1080px;height:1920px;background:#1F5E3B;overflow:hidden}
+.box{position:absolute;left:110px;right:110px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center}
+.l{white-space:nowrap}
+.i{font-family:"Instrument Serif";font-style:italic;font-size:92px;line-height:1.05}
+.b{font-family:Inter;font-weight:900;font-size:128px;letter-spacing:-0.045em;line-height:1.0}
+.w{display:inline-block;opacity:0;transform:translateY(26px);filter:blur(8px);animation:in .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none;filter:blur(0)}}
+</style></head><body><div class="box">
+<div class="l i"><span class="w">Já</span> <span class="w">imaginou</span> <span class="w">ter</span> <span class="w">um</span></div>
+<div class="l b"><span class="w">lugar</span> <span class="w">só</span> <span class="w">seu</span></div>
+<div class="l i"><span class="w">para</span> <span class="w">construir</span> <span class="w">o</span></div>
+<div class="l b"><span class="w">seu</span> <span class="w">sonho?</span></div>
+</div>
+<script>
+// tempo de entrada de cada palavra (s): ritmo de leitura, pausa antes das palavras de destaque
+const t=[0.40,0.62,0.86,1.02, 1.45,1.75,1.98, 2.55,2.78,3.05, 3.45,3.80];
+document.querySelectorAll('.w').forEach((w,k)=>w.style.animationDelay=t[k]+'s');
+</script></body></html>

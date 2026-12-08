@@ -10,6 +10,7 @@ quando o cliente permitir.
 | `prefeito-vitor/` | Prefeito Vitor | Perfil pessoal / político |
 | `deni-de-vitor/` | Deni de Vitor | Perfil pessoal |
 | `itamar-supermercado/` | Itamar Supermercado | Comércio |
+| `loteamento-luiz-atanazio/` | Loteamento Luiz Atanázio | Imobiliário (venda de lotes) |
 
 Em cada pasta:
 - `brief.md` — quem é, cores, fontes, contatos, o que pode e não pode.

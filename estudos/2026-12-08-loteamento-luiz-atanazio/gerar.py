@@ -192,16 +192,39 @@ print("total", round(total, 1))
 # ---- versões separadas: só o desenho e só a tabela ----
 css = doc[doc.index("<style>"):doc.index("</style>") + 8]
 cab = '<link rel="stylesheet" href="../../ferramentas/fontes.css">'
-pl = doc[doc.index('<div class="planta">'):doc.index('<div class="lado">')]
+svg_body = doc[doc.index('<defs>'):doc.index('</svg>')]
+VB = (25, 110, 1270, 1030); W = 1300
+k = W / VB[2]; Hs = VB[3] * k; e10 = 10 * S * k
+leg = "".join(f'<div class="lg"><i style="background:{c}"></i>{t}</div>' for c, t in [
+    ("#FFFFFF", "L1 a L10 · frente para a Estrada do Rodeador"),
+    ("#EEF2FF", "L11 a L19 · frente para a rua projetada"),
+    ("#F2FBF6", "L20 a L28 · frente para a rua projetada"),
+    ("url(#x)", "")][:3])
 open("planta-desenho.html", "w").write(
-    f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1420x1300">'
-    f'<title>Loteamento Luiz Atanázio — planta</title>{cab}{css.replace("width:2400px","width:1420px")}</head><body>{pl}</body></html>')
+    f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1754x1240">'
+    f'<title>Loteamento Luiz Atanázio — planta</title>{cab}{css}'
+    '<style>body{width:1754px!important;height:1240px!important}.pg{display:flex;height:100%;padding:50px 40px 40px 56px;box-sizing:border-box;gap:34px}'
+    '.col{width:360px;display:flex;flex-direction:column}.col h1{margin:0;font-size:40px;line-height:1.08}'
+    '.col .sub{margin:14px 0 0;font-size:19px;line-height:1.5}.dados{margin-top:34px;font-size:19px;line-height:1.7}'
+    '.dados b{font-size:30px;font-family:Montserrat;font-weight:800;display:block;line-height:1.1}'
+    '.lg{display:flex;align-items:center;gap:10px;font-size:16px;margin-top:10px}.lg i{width:30px;height:20px;border:2px solid #0B1033;flex:none}'
+    '.ns{margin-top:auto}.ns .esc{font:600 15px Inter}.des{flex:1;display:flex;align-items:center}</style></head><body><div class="pg">'
+    '<div class="col"><h1>LOTEAMENTO<br>LUIZ ATANÁZIO</h1><div class="sub">Planta dos lotes<br>Estrada do Rodeador</div>'
+    f'<div class="dados"><b>28 lotes</b>3 quadras · rua projetada de 6 m<br>Área total dos lotes: <b>{fmt(total)} m²</b></div>'
+    f'<div style="margin-top:28px">{leg}</div>'
+    f'<div class="ns"><svg width="300" height="150"><g transform="translate(60,50)"><circle r="34" fill="#fff" stroke="#0B1033" stroke-width="2"/>'
+    '<polygon points="-27,0 11,-10 11,10" fill="#2B4BFF"/><text x="-56" y="8" class="n">N</text></g>'
+    f'<rect x="10" y="118" width="{e10}" height="9" fill="#0B1033"/><rect x="{10+e10}" y="118" width="{e10}" height="9" fill="#fff" stroke="#0B1033"/>'
+    f'<text x="10" y="110" class="esc" text-anchor="middle">0</text><text x="{10+e10}" y="110" class="esc" text-anchor="middle">10</text>'
+    f'<text x="{10+2*e10}" y="110" class="esc" text-anchor="middle">20 m</text></svg></div></div>'
+    f'<div class="des"><svg width="{W}" height="{Hs:.0f}" viewBox="{VB[0]} {VB[1]} {VB[2]} {VB[3]}">{svg_body}</svg></div>'
+    '</div></body></html>')
 tb = doc[doc.index('<table>'):doc.index('</table>') + 8]
 open("planta-tabela.html", "w").write(
     f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1240x1754">'
     f'<title>Loteamento Luiz Atanázio — tabela de lotes</title>{cab}{css}'
     '<style>body{width:1240px!important;height:1754px!important}.pg{padding:70px 80px}'
     'h1{margin:0}.sub{margin:6px 0 34px 0;font-size:20px}table{font-size:23px}'
-    'th{font-size:20px;padding:14px 12px}td{padding:9px 12px}</style></head><body><div class="pg">'
+    'th{font-size:20px;padding:14px 12px}td{padding:10.5px 12px}</style></head><body><div class="pg">'
     '<h1>LOTEAMENTO LUIZ ATANÁZIO</h1><div class="sub">Tabela de lotes · Estrada do Rodeador · 28 lotes</div>'
     f'{tb}</div></body></html>')

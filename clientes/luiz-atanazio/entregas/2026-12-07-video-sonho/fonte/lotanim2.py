@@ -3,6 +3,7 @@ import json, math, numpy as np
 from PIL import Image, ImageDraw, ImageChops
 g=json.load(open('ov/lotes12.json'))
 pino=Image.open('ov/pino.png'); PW,PH=pino.size
+PCACHE={}
 PIN12=(1781,1204); PINSC=2.2  # pino no centro do terreno (centroide do contorno)
 def eout(p): p=min(max(p,0),1); return 1-(1-p)**3
 def eback(p): p=min(max(p,0),1); c=1.7; return 1+(c+1)*(p-1)**3+c*(p-1)**2
@@ -46,7 +47,9 @@ def overlay(size,fn,field,toO,t,SS=2,done=False):
     if pa>0:
         sc=PINSC*max(eback(pa),0.01); pw,ph=int(PW*sc),int(PH*sc)
         if pw>2:
-            pi=pino.resize((pw,ph),Image.LANCZOS)
-            if pa<1: pi.putalpha(pi.split()[3].point(lambda v:int(v*min(1,pa*2))))
-            ax,ay=toO(fn([PIN12])[0]); ov.alpha_composite(pi,(int(ax-pw/2),int(ay-ph*0.42)))  # cabeça do pino no centro do terreno
+            pi=PCACHE.get(pw) or PCACHE.setdefault(pw,pino.resize((pw,ph),Image.LANCZOS))
+            if pa<1: pi=pi.copy(); pi.putalpha(pi.split()[3].point(lambda v:int(v*min(1,pa*2))))
+            ax,ay=toO(fn([PIN12])[0]); dx,dy=ax-pw/2,ay-ph*0.42   # cabeça do pino no centro do terreno
+            # posição subpixel (sem arredondar) para o pino acompanhar a câmera sem tremer
+            ov.alpha_composite(pi.transform(size,Image.AFFINE,(1,0,-dx,0,1,-dy),resample=Image.BICUBIC))
     return ov

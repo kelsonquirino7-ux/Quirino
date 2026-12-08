@@ -1,5 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
-<!-- Estilo "Cinematic fonts" (ref. referencias/lettering-cinematic-ref.jpg):
+<!-- v5: só os letterings principais (trechos do texto aprovado), maiores.
+     Estilo "Cinematic fonts" (ref. referencias/lettering-cinematic-ref.jpg):
      .b = Inter Black, informação principal · .i = Instrument Serif Italic, texto de apoio -->
 <style>
 @font-face{font-family:"Inter";font-weight:900;src:url("../../../../../ferramentas/fontes/inter-latin-900-normal.woff2")}
@@ -19,17 +20,13 @@ html,body{margin:0;background:transparent}
    text-shadow:0 0 2px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.65),0 4px 22px rgba(0,0,0,.6)}
 .i+.b{margin-top:-4px}.b+.i{margin-top:-14px}
 </style></head><body>
-<div class="card" id="l01"><div class="txt"><span class="i">Seu sonho merece um</span><span class="b">lugar</span><span class="b">especial.</span></div></div>
-<div class="card" id="l02"><div class="txt"><span class="i">Conheça o</span><span class="b">Loteamento</span><span class="b">Luiz Atanázio.</span></div></div>
-<div class="card" id="l03"><div class="txt"><span class="b">Terrenos</span><span class="i">do tamanho dos seus</span><span class="b">sonhos.</span></div></div>
-<div class="card" id="l04"><div class="txt"><span class="i">Na</span><span class="b">Fazenda</span><span class="b">Mucambo,</span><span class="i">a tranquilidade</span><span class="i">que você procura.</span></div></div>
-<div class="card" id="l05"><div class="txt"><span class="i">A apenas</span><span class="b">10 minutos</span><span class="i">do centro de</span><span class="i">Santanópolis.</span></div></div>
-<div class="card" id="l06"><div class="txt"><span class="i">A</span><span class="b">5 minutos</span><span class="i">do supermercado.</span></div></div>
-<div class="card" id="l07"><div class="txt"><span class="i">Com acesso à</span><span class="b">água e energia</span><span class="b">elétrica.</span></div></div>
-<div class="card" id="l08"><div class="txt"><span class="i">Um lugar de</span><span class="b">paz</span><span class="i">para construir sua história.</span></div></div>
-<div class="card" id="l09"><div class="txt"><span class="i">Mais que um terreno,</span><span class="i">o primeiro passo para</span><span class="i">realizar um</span><span class="b">grande</span><span class="b">sonho!</span></div></div>
-<div class="card" id="l10a"><div class="txt"><span class="i">Seu futuro começa com uma</span><span class="b">escolha.</span></div></div>
-<div class="card" id="l10b"><div class="txt"><span class="i">Consulte as condições e</span><span class="b">garanta seu</span><span class="b">terreno!</span></div></div>
+<div class="card" id="l02"><div class="txt"><span class="i">Conheça o</span><span class="b">Loteamento</span><span class="b">Luiz Atanázio</span></div></div>
+<div class="card" id="l03"><div class="txt"><span class="b">Terrenos</span><span class="i">do tamanho dos seus</span><span class="b">sonhos</span></div></div>
+<div class="card" id="l04"><div class="txt"><span class="i">No</span><span class="b">Povoado</span><span class="b">Mucambo</span></div></div>
+<div class="card" id="l05"><div class="txt"><span class="b">10 minutos</span><span class="i">do centro de Santanópolis</span></div></div>
+<div class="card" id="l06"><div class="txt"><span class="b">5 minutos</span><span class="i">do supermercado</span></div></div>
+<div class="card" id="l07"><div class="txt"><span class="b">Água e</span><span class="b">energia elétrica</span></div></div>
+<div class="card" id="l10b"><div class="txt"><span class="b">Garanta</span><span class="b">seu terreno!</span></div></div>
 <!-- Rodapé fixo (todas as cenas menos o encerramento): logo pequena + contato -->
 <div class="card" id="rodape"><div style="position:absolute;left:0;right:0;top:1700px;display:flex;align-items:center;justify-content:center;gap:26px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))">
  <img src="logo-oficial-sem-fundo.png" style="height:120px">
@@ -44,8 +41,8 @@ html,body{margin:0;background:transparent}
 <script>
 // ajusta cada linha à largura: .b até 170px, .i até 96px, máx. 930px de largura
 window.fitAll=()=>{document.querySelectorAll('.txt').forEach(t=>{t.querySelectorAll('.b,.i').forEach(el=>{
- let max=el.classList.contains('b')?112:76, s=max; el.style.fontSize=s+'px';
- const w=()=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width};
- while(w()>740&&s>24){s-=1;el.style.fontSize=s+'px'}})})};
+ let max=el.classList.contains('b')?150:72, s=max; el.style.fontSize=s+'px';
+ const w=()=>{const r=document.createRange();r.selectNodeContents(el);return Math.max(r.getBoundingClientRect().width,el.getBoundingClientRect().width,el.scrollWidth)};
+ while(w()>800&&s>24){s-=1;el.style.fontSize=s+'px'}})})};
 </script>
 </body></html>

@@ -1,7 +1,7 @@
 # Brief — Loteamento Luiz Atanázio
 
 - Empreendimento: Loteamento Luiz Atanázio (empresa privada, venda de terrenos)
-- Local: Fazenda Mucambo — a 10 min do centro de Santanópolis (BA), 5 min do supermercado
+- Local: Povoado Mucambo (o dono corrigiu em 2026-12-08: usar "Povoado", não "Fazenda") — a 10 min do centro de Santanópolis (BA), 5 min do supermercado
 - Infraestrutura informada: acesso a água e energia elétrica
 - Contato: (75) 98157-5021
 - Slogan: "O espaço ideal para o seu sonho acontecer."

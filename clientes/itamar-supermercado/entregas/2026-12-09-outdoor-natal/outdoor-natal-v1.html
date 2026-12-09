@@ -1,0 +1,67 @@
+<!doctype html><meta charset="utf-8"><meta name="tamanho" content="1920x640"><meta name="escala" content="2.95260">
+<!-- Outdoor 9x3 m · arte 48x16 cm (1920x640 css = 40 px/cm). Render: node ferramentas/render-outdoor.js este.html -> 5669x1890 px (300 dpi) -->
+<link rel="stylesheet" href="../../../../ferramentas/fontes.css">
+<style>
+:root{--amarelo:#FFD302;--vermelho:#FF291E;--marrom:#280E01;--vinho:#B5150D}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:640px;overflow:hidden;position:relative;font-family:"Baloo 2",sans-serif;
+  background:radial-gradient(ellipse 900px 520px at 1060px 300px,#D91D13 0,#C2170E 45%,#8F0E07 100%)}
+.neve{position:absolute;inset:0}
+.itamar{position:absolute;left:-50px;top:10px;height:770px;filter:drop-shadow(0 14px 22px rgba(40,14,1,.45))}
+.presentes{position:absolute;left:700px;bottom:-6px;width:360px}
+.texto{position:absolute;left:980px;top:50px;width:680px;text-align:center;color:#fff}
+.texto h1{font:800 112px/0.9 "Baloo 2";letter-spacing:-1px;text-shadow:0 6px 14px rgba(40,14,1,.35)}
+.logo{display:block;width:540px;margin:22px auto 0;filter:drop-shadow(0 10px 16px rgba(40,14,1,.45))}
+.faixa{position:absolute;right:0;top:0;bottom:0;width:260px;background:var(--amarelo);
+  background-image:repeating-linear-gradient(135deg,transparent 0 34px,rgba(255,41,30,.16) 34px 50px)}
+.faixa svg{position:absolute;inset:0}
+.arroba{position:absolute;right:40px;bottom:48px;width:180px;text-align:center;color:var(--marrom);font:800 30px/1.0 "Baloo 2"}
+.arroba small{display:block;font:600 24px "Baloo 2"}
+</style>
+
+<svg class="neve" viewBox="0 0 1920 640" aria-hidden="true">
+  <g fill="#fff" opacity=".22" id="pts"></g>
+  <g fill="none" stroke="#FFD302" stroke-width="3" stroke-linecap="round" opacity=".55">
+    <path d="M940 70l0 40M920 90h40M926 76l28 28M954 76l-28 28"/>
+    <path d="M1650 540l0 30M1635 555h30M1640 545l20 20M1660 545l-20 20"/>
+    <path d="M1690 90l0 26M1677 103h26"/>
+  </g>
+</svg>
+
+<img class="itamar" src="itamar-recorte.png" alt="">
+
+<!-- presentes nas cores da marca, à frente do braço -->
+<svg class="presentes" viewBox="0 0 330 260" aria-hidden="true">
+  <g transform="translate(10 96)">
+    <rect width="170" height="164" rx="8" fill="#FFD302"/><rect x="120" width="50" height="164" fill="#E8B800" opacity=".55"/><rect y="0" width="170" height="34" rx="6" fill="#F2C200"/>
+    <rect x="72" width="26" height="164" fill="#FF291E"/><rect y="66" width="170" height="24" fill="#FF291E" opacity="0"/>
+    <path d="M85 4c-30-44-78-20-48 4zM85 4c30-44 78-20 48 4z" fill="none" stroke="#FF291E" stroke-width="12" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(160 136)">
+    <rect width="150" height="124" rx="8" fill="#fff"/><rect x="105" width="45" height="124" fill="#E3DCD2" opacity=".7"/><rect width="150" height="28" rx="6" fill="#F1ECE4"/>
+    <rect x="62" width="24" height="124" fill="#FF291E"/><rect y="56" width="150" height="22" fill="#FF291E"/>
+    <path d="M74 2c-26-38-66-18-40 4zM74 2c26-38 66-18 40 4z" fill="none" stroke="#FF291E" stroke-width="11" stroke-linejoin="round"/>
+  </g>
+</svg>
+
+<div class="texto">
+  <h1>Aproveite<br>o Natal com</h1>
+  <img class="logo" src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
+</div>
+
+<div class="faixa">
+  <svg viewBox="0 0 240 640" aria-hidden="true">
+    <!-- bolas de Natal penduradas -->
+    <g stroke="#280E01" stroke-width="3"><line x1="70" y1="0" x2="70" y2="150"/><line x1="170" y1="0" x2="170" y2="250"/><line x1="115" y1="0" x2="115" y2="350"/></g>
+    <g><rect x="58" y="140" width="24" height="18" rx="3" fill="#280E01"/><circle cx="70" cy="196" r="44" fill="#FF291E"/><path d="M30 186q40 18 80 0" stroke="#fff" stroke-width="7" fill="none"/><circle cx="56" cy="180" r="9" fill="#fff" opacity=".6"/></g>
+    <g><rect x="158" y="240" width="24" height="18" rx="3" fill="#280E01"/><circle cx="170" cy="294" r="40" fill="#fff"/><path d="M132 284q38 18 76 0" stroke="#FF291E" stroke-width="7" fill="none"/><path d="M134 304q36 16 72 0" stroke="#FF291E" stroke-width="5" fill="none"/></g>
+    <g><rect x="103" y="340" width="24" height="18" rx="3" fill="#280E01"/><circle cx="115" cy="398" r="46" fill="#FF291E"/><path d="M115 368l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z" fill="#FFD302"/></g>
+  </svg>
+  <p class="arroba"><small>Siga</small>@itamar<br>supermercado</p>
+</div>
+
+<script>
+// pontos de neve fixos (semente determinística)
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const g=document.getElementById('pts');
+for(let i=0;i<110;i++){const x=r()*1680,y=r()*640,rad=1.5+r()*4;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',rad);g.appendChild(c)}
+</script>

@@ -5,11 +5,10 @@
 <link rel="stylesheet" href="../../../../ferramentas/fontes.css">
 <style>
 *{box-sizing:border-box;margin:0}
-:root{--cx:1028px} /* centro do espaço livre entre Itamar (≈760px) e guirlanda (≈1296px) */
-body{width:1920px;height:640px;overflow:hidden;position:relative;background:#7A0C0C url(cenario-natal-3x1-sem-sino.jpg) center/1920px 640px no-repeat}
-.itamar-box{position:absolute;left:0;top:0;width:820px;height:640px;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 64%,transparent 82%);mask-image:linear-gradient(90deg,#000 0,#000 64%,transparent 82%)}
-.itamar{position:absolute;left:-150px;top:52px;height:700px;filter:drop-shadow(0 14px 26px rgba(40,0,0,.55))}
+:root{--cx:995px} /* centro do espaço livre entre o cotovelo do Itamar (≈694px) e a guirlanda (≈1296px) */
+body{width:1920px;height:640px;overflow:hidden;position:relative;background:#7A0C0C url(cenario-natal-3x1-limpo.jpg) center/1920px 640px no-repeat}
+.brilho-itamar{position:absolute;left:-160px;top:-40px;width:760px;height:720px;background:radial-gradient(ellipse at 50% 48%,rgba(255,214,120,.55) 0,rgba(255,170,60,.28) 32%,rgba(255,120,40,0) 66%)}
+.itamar{position:absolute;left:-200px;top:24px;height:1015px;filter:drop-shadow(0 0 22px rgba(255,200,100,.45)) drop-shadow(0 16px 28px rgba(40,0,0,.55))}
 .texto{position:absolute;top:100px;bottom:60px;left:calc(var(--cx) - 360px);width:720px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .feliz{font:600 132px/0.9 "Playfair Display";letter-spacing:1px;
   background:linear-gradient(180deg,#FFFFFF 0,#E9E9EE 40%,#A9A9B3 62%,#F4F4F7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -20,7 +19,8 @@ body{width:1920px;height:640px;overflow:hidden;position:relative;background:#7A0
 .frase{margin-top:18px;color:#fff;font:600 31px/1.3 "Montserrat";text-shadow:0 2px 8px rgba(40,0,0,.6)}
 .logo{display:block;width:220px;margin-top:22px;filter:drop-shadow(0 8px 12px rgba(30,0,0,.5))}
 </style>
-<div class="itamar-box"><img class="itamar" src="itamar-recorte.png" alt=""></div>
+<div class="brilho-itamar"></div>
+<img class="itamar" src="itamar-recorte-bracos.png" alt="">
 <div class="texto">
   <div class="feliz">Feliz</div>
   <div class="natal">Natal</div>

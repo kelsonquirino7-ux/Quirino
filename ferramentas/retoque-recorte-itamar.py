@@ -64,6 +64,18 @@ Fh=np.dstack([nblur(orig[...,c]*hairin,5) for c in range(3)])/np.maximum(nblur(h
 Fh=np.clip(Fh,0,255)
 F=0.55*Fh+0.45*np.minimum(orig,Fh+35)  # fios escuros, sem brilho de fundo
 wb=np.clip(band*1.6,0,1)[...,None]; a=a*(1-wb)+F*wb
+# 2c) brilho/reflexo claro no cabelo parecia fundo branco: escurecer para o tom do cabelo
+Lc=L(a); sat=a.max(-1)-a.min(-1)
+hairzone=nblur(((L(orig)<90)&(al0>0.5)).astype(np.float32)*255,0)
+hz=np.asarray(Image.fromarray(hairzone.astype(np.uint8)).filter(ImageFilter.MaxFilter(15))).astype(np.float32)/255
+hz*=(yy<600)
+face=(xx>790)&(xx<1140)&(yy>440); hz[face]=0
+hz=nblur(hz*255,3)/255
+light=np.clip((Lc-55)/40,0,1)*np.clip((60-sat)/30,0,1)
+hfull=((L(orig)<85)&(al0>0.5)).astype(np.float32)
+Fh2=np.dstack([nblur(orig[...,c]*hfull,9) for c in range(3)])/np.maximum(nblur(hfull*255,9)/255,1e-3)[...,None]
+w2=(hz*light*0.85)[...,None]
+a=a*(1-w2)+np.minimum(Fh2+18,a)*w2
 # 3) afinar o rosto (liquify horizontal suave em torno do centro do rosto)
 cx=964.0; k=0.055
 G=np.where(yy<780,np.exp(-((yy-780)/170)**2),np.exp(-((yy-780)/115)**2))

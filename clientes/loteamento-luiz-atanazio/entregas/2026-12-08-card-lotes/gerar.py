@@ -1,6 +1,8 @@
 # Gera card.html com a demarcação (SVG) a partir de piquetes.json.
-# Uso: python3 gerar.py  →  depois: node ../../../../ferramentas/render.js card.html
-import json
+# Uso: python3 gerar.py [modelo.tpl.html saida.html]  (padrão: card.tpl.html card.html)
+# Ex.: python3 gerar.py  →  depois: node ../../../../ferramentas/render.js card.html
+import json, sys
+TPL,OUT=(sys.argv[1],sys.argv[2]) if len(sys.argv)>2 else ('card.tpl.html','card.html')
 P=json.load(open('piquetes.json'))
 F,A,B,M,R=P['cerca'],P['rua_esq'],P['rua_dir'],P['fundo'],P['lateral']
 def pts(l): return ' '.join(f'{x},{y}' for x,y in l)
@@ -28,5 +30,5 @@ cx,cy=(mid[3][0]+mid[4][0])/2,(mid[3][1]+mid[4][1])/2
 svg.append(f'<g transform="translate({cx:.0f} {cy:.0f}) rotate({ang:.1f})"><rect class="tagrua" x="-62" y="-19" width="124" height="38" rx="19"/><text class="txtrua" dy="10">RUA</text></g>')
 todos=F+A+B+M+R
 for x,y in todos: svg.append(f'<circle class="piq" cx="{x}" cy="{y}" r="6.5"/>')
-html=open('card.tpl.html').read().replace('<!--DEMARCACAO-->','\n'.join(svg))
-open('card.html','w').write(html); print(len(lotes),'lotes,',len(todos),'piquetes')
+html=open(TPL).read().replace('<!--DEMARCACAO-->','\n'.join(svg))
+open(OUT,'w').write(html); print(len(lotes),'lotes,',len(todos),'piquetes')

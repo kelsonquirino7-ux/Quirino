@@ -2,7 +2,8 @@
 import numpy as np
 from PIL import Image, ImageFilter
 src=Image.open('drone-area-lotes-2026-12.jpg').convert('RGB')
-W,H=src.size; EXT=585
+import sys
+W,H=src.size; EXT=int(sys.argv[1]) if len(sys.argv)>1 else 585   # 585 = card feed; 900 = story
 # 1) realce do verde (vegetação), sem mexer no solo
 hsv=np.asarray(src.convert('HSV')).astype(float)
 h=hsv[...,0]*360/255; s=hsv[...,1]; v=hsv[...,2]
@@ -26,4 +27,4 @@ canvas=Image.new('RGB',(W,H+EXT)); canvas.paste(sky,(0,0));
 m=Image.fromarray((np.clip(np.linspace(0,1,60),0,1)[:,None]*np.ones((1,W))*255).astype(np.uint8))
 mask=Image.new('L',(W,H),255); mask.paste(m,(0,0))
 canvas.paste(img,(0,EXT),mask)
-canvas.save('drone-area-lotes-2026-12-tratada.jpg',quality=92)
+canvas.save('drone-area-lotes-2026-12-tratada.jpg' if EXT==585 else f'drone-area-lotes-2026-12-tratada-ceu{EXT}.jpg',quality=92)

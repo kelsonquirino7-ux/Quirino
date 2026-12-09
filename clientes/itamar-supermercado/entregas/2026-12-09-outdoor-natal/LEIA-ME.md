@@ -4,4 +4,4 @@
 - Fonte editável: `outdoor-natal.html` → `node ferramentas/render-outdoor.js outdoor-natal.html`.
 - Margem de segurança: textos e logo a ≥ 1 cm das bordas. Sem sangria: se a gráfica pedir, ampliar o fundo.
 - Contraste: branco sobre vermelho #CF1B12–#D81F15 ≥ 5:1.
-- v2 (atual): layout fiel à referência do dono (fundo vermelho liso, pessoa à esquerda, "Aproveite o Natal com" + logo, coluna de presentes à direita). v1 guardada em `outdoor-natal-v1.html`.
+- v3 (atual): fiel à 2ª referência (fundo dourado com raios, esferas douradas, gorro no logo, "Feliz Natal" em script Great Vibes OFL), frase "Que não falte amor, união e motivos para celebrar!". v1 e v2 guardadas (`outdoor-natal-v1.html`, `outdoor-natal-v2.html`).

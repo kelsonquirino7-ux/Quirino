@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><meta name="tamanho" content="1920x640"><meta name="escala" content="2.95260">
+<!-- Outdoor 9x3 m · arte 48x16 cm (40 px/cm). Layout fiel à referência enviada pelo dono (composição), com identidade do Itamar.
+     Render: node ferramentas/render-outdoor.js este.html -> 5669x1890 px (300 dpi) -->
+<link rel="stylesheet" href="../../../../ferramentas/fontes.css">
+<style>
+:root{--amarelo:#FFD302;--vermelho:#FF291E;--marrom:#280E01;--fundo:#CF1B12}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:640px;overflow:hidden;position:relative;font-family:"Baloo 2",sans-serif;
+  background:radial-gradient(ellipse 1100px 600px at 900px 280px,#D81F15 0,var(--fundo) 60%,#B9170F 100%)}
+.itamar-box{position:absolute;left:0;top:0;width:860px;height:640px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%)}
+.itamar{position:absolute;left:-150px;top:18px;height:800px;filter:drop-shadow(0 12px 20px rgba(60,4,2,.4))}
+.texto{position:absolute;left:770px;width:800px;top:50px;text-align:center;color:#fff}
+.texto h1{font:600 128px/0.98 "Baloo 2";letter-spacing:-1px}
+.logo{display:block;width:470px;margin:14px auto 0;filter:drop-shadow(0 8px 14px rgba(60,4,2,.4))}
+.coluna{position:absolute;right:52px;top:50px;bottom:50px;width:200px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.coluna svg{display:block}
+.mini{width:190px}
+.divisa{position:absolute;left:1620px;top:0;bottom:0;width:5px;background:#fff;opacity:.9}
+</style>
+
+<div class="itamar-box"><img class="itamar" src="itamar-recorte.png" alt=""></div>
+
+<div class="texto">
+  <h1>Aproveite<br>o Natal com</h1>
+  <img class="logo" src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
+</div>
+
+<div class="divisa"></div>
+<div class="coluna">
+  <!-- presente listrado (linhas brancas), como o ícone superior da referência -->
+  <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><clipPath id="cx"><rect x="18" y="60" width="164" height="132"/></clipPath></defs>
+    <g clip-path="url(#cx)" stroke="#fff" stroke-width="13">
+      <path d="M-40 60l170 170M0 60l170 170M40 60l170 170M80 60l170 170M120 60l170 170M160 60l170 170"/>
+    </g>
+    <rect x="18" y="60" width="164" height="132" fill="none" stroke="#fff" stroke-width="7"/>
+    <rect x="8" y="44" width="184" height="26" fill="#fff"/>
+    <path d="M100 44c-22-40-64-30-50-6 8 12 50 6 50 6zM100 44c22-40 64-30 50-6-8 12-50 6-50 6z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+  </svg>
+  <img class="mini" src="../../identidade/logo-itamar-3d-transparente.png" alt="">
+  <!-- presente branco com laço vermelho, como o ícone inferior da referência -->
+  <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+    <rect x="22" y="58" width="156" height="138" fill="#fff"/>
+    <rect x="12" y="40" width="176" height="28" fill="#fff"/>
+    <rect x="90" y="40" width="20" height="156" fill="#FF291E"/>
+    <path d="M100 42c-24-38-66-26-50-4 9 12 50 4 50 4zM100 42c24-38 66-26 50-4-9 12-50 4-50 4z" fill="none" stroke="#FF291E" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M100 44l-18 30M100 44l18 30" stroke="#FF291E" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+</div>

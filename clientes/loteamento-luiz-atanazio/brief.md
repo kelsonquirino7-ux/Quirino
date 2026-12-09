@@ -11,6 +11,6 @@
 - Fontes: Montserrat 900/800 (títulos, parecida com o logo), Inter 600 (texto).
 - Layout de referência do dono: céu claro no topo, título grande, caixas de destaque, mapa com pinos, barra de contato embaixo.
 - Planta: 25 lotes demarcados pelos piquetes da foto de drone (`fotos/drone-area-lotes-2026-12.jpg`),
-  numeração **provisória** 1–8 (à esquerda da rua), 9–16 (à direita da rua), 17–25 (frente para a rua lateral).
+  numeração definida pelo dono: de baixo para cima, da direita para a esquerda — 1–9 (frente para a rua lateral), 10–17 (à direita da rua interna), 18–25 (à esquerda da rua interna).
   Confirmar com a planta oficial; tamanhos e preços não informados.
 - Assinatura Quirino permitida? [PREENCHER]

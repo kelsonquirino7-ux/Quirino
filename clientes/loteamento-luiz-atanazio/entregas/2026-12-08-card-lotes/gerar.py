@@ -6,9 +6,11 @@ F,A,B,M,R=P['cerca'],P['rua_esq'],P['rua_dir'],P['fundo'],P['lateral']
 def pts(l): return ' '.join(f'{x},{y}' for x,y in l)
 def cen(q): return sum(p[0] for p in q)/4, sum(p[1] for p in q)/4
 lotes=[]
-for i in range(8): lotes.append([F[i],A[i],A[i+1],F[i+1]])
-for i in range(8): lotes.append([B[i],M[i],M[i+1],B[i+1]])
+# Numeração: quadra da direita primeiro, depois a do meio e a da esquerda;
+# em cada quadra conta de baixo (frente) para cima (fundo).
 for i in range(9): lotes.append([M[i],R[i],R[i+1],M[i+1]])
+for i in range(8): lotes.append([B[i],M[i],M[i+1],B[i+1]])
+for i in range(8): lotes.append([F[i],A[i],A[i+1],F[i+1]])
 svg=[]
 svg.append(f'<polygon class="rua" points="{pts(A+B[::-1])}"/>')
 mid=[((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in zip(A,B)]

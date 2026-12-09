@@ -9,3 +9,4 @@
 - Ajuste: braços completados com Magnific Expand (30 créditos) a partir da foto original (`fotos/loja/itamar-coracao-camisa-amarela-expandida.png`); recorte novo `itamar-recorte-bracos.png`; estrela do canto removida (`cenario-natal-3x1-limpo.jpg`); Itamar maior com luz dourada atrás; eixo do texto em x=995px.
 - Ajuste: festão estendido até o canto esquerdo, atrás da cabeça do Itamar (`cenario-natal-3x1-festao.jpg`, trecho do próprio festão espelhado); frase em Montserrat 700 44px; eixo do texto em x=1005px.
 - Ajuste: bokeh do próprio fundo da guirlanda replicado atrás do Itamar (`cenario-natal-3x1-bokeh.jpg`); brilho dourado reduzido; frase sem "união": "Que não falte amor e motivos para celebrar!".
+- Ajuste: luz do Itamar integrada à cena (`itamar-recorte-bracos-cena.png`, gerado por `ferramentas/integrar-luz-cena.py`: −0,32 EV, balanço quente, sombras puxadas ao vermelho, base mais escura, contorno de luz quente do festão).

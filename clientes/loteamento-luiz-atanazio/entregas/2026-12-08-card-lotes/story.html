@@ -3,10 +3,8 @@
 <style>
 :root{--verde:#145234;--verde2:#1E6B45;--terra:#B4461B;--creme:#EAD7B5;--ceu:#EEF4E6}
 *{box-sizing:border-box;margin:0}
-body{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:var(--verde);background:linear-gradient(#E9F1E1,#DCE9D3 380px,#C9D9BF 600px)}
-.mapa{position:absolute;left:0;top:0;width:1080px;height:1680px}
-.chao{position:absolute;left:0;right:0;top:1530px;bottom:0;background:linear-gradient(rgba(20,82,52,0),rgba(20,82,52,.85) 110px,#145234 150px)}
-.nevoa{position:absolute;left:0;top:380px;width:1080px;height:260px;background:linear-gradient(#DCE9D3,rgba(220,233,211,.55) 45%,rgba(220,233,211,0))}
+body{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:var(--verde)}
+.mapa{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .lote{fill:rgba(234,215,181,.28);stroke:#fff;stroke-width:3.4;stroke-linejoin:round}
 .rua{fill:rgba(28,28,30,.66);stroke:var(--creme);stroke-width:3.5}
 .eixo{fill:none;stroke:#fff;stroke-width:2.6;stroke-dasharray:14 12}
@@ -21,22 +19,22 @@ body{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:In
 .logo{width:150px;height:150px;border-radius:26px;box-shadow:0 10px 24px rgba(20,82,52,.3)}
 .local{text-align:right;font:700 22px/1.25 Montserrat;letter-spacing:.14em;color:var(--verde2)}
 .local b{display:block;font:900 40px Montserrat;letter-spacing:-.01em;color:var(--verde)}
-.tit{position:absolute;top:520px;left:0;right:0;text-align:center;font:900 84px/1 Montserrat;letter-spacing:-.025em;text-shadow:0 2px 14px rgba(255,255,255,.55)}
+.tit{position:absolute;top:470px;left:0;right:0;text-align:center;font:900 84px/1 Montserrat;letter-spacing:-.025em;text-shadow:0 2px 14px rgba(255,255,255,.55)}
 .tit b{color:var(--terra)}
-.caixas{position:absolute;top:760px;left:70px;right:70px;display:flex;gap:18px}
+.caixas{position:absolute;top:700px;left:70px;right:70px;display:flex;gap:18px}
 .cx{flex:1;border-radius:18px;padding:18px 22px;display:flex;align-items:center;gap:20px;box-shadow:0 10px 22px rgba(0,0,0,.18)}
 .c1{background:var(--verde2);color:#fff}.c2{background:var(--verde);color:#fff}
 .cx big{white-space:nowrap;font:900 58px/1 Montserrat;letter-spacing:-.03em}
 .cx span{font:700 21px/1.2 Montserrat;letter-spacing:.04em;border-left:2px solid rgba(255,255,255,.45);padding-left:18px}
-.rod{position:absolute;left:70px;right:70px;bottom:230px;background:rgba(238,244,230,.93);border-radius:14px;padding:18px 34px;display:flex;justify-content:space-between;align-items:center}
+.rod{position:absolute;left:70px;right:70px;top:830px;background:rgba(238,244,230,.93);border-radius:14px;padding:18px 34px;display:flex;justify-content:space-between;align-items:center}
 .rod small{display:block;font:600 16px Inter;letter-spacing:.14em;color:var(--verde2)}
 .rod strong{font:800 36px Montserrat;color:var(--verde)}
 .rod .d{text-align:right}
 .wa{display:flex;align-items:center;gap:14px}
 .wa svg{width:48px;height:48px}
 </style>
-<svg class="mapa" viewBox="392 -1080 1626 2530" preserveAspectRatio="xMidYMax slice">
-<image href="../../fotos/drone-area-lotes-2026-12-tratada-ceu1080.jpg" x="0" y="-1080" width="2576" height="2529"/>
+<svg class="mapa" viewBox="392 -1445 1626 2892" preserveAspectRatio="xMidYMax slice">
+<image href="../../fotos/drone-area-lotes-2026-12-tratada-ceu1445.jpg" x="0" y="-1445" width="2576" height="2894"/>
 <polygon class="rua" points="757,1029 868,947 957,873 1039,804 1106,752 1172,709 1228,675 1275,645 1317,620 1385,630 1346,656 1303,686 1252,722 1195,764 1129,821 1055,890 979,968 878,1053"/>
 <polyline class="eixo" points="817.5,1041.0 923.5,957.5 1006.0,881.5 1084.0,812.5 1150.5,758.0 1212.0,715.5 1265.5,680.5 1310.5,650.5 1351.0,625.0"/>
 <polygon class="lote" points="1286,1118 1856,1236 1860,1126 1359,1027"/>
@@ -140,7 +138,6 @@ body{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:In
 <g class="pin" transform="translate(1570 905)"><ellipse class="base" rx="40" ry="14"/><path class="gota" d="M0 0C-20-40-75-80-75-140a75 75 0 0 1 150 0C75-80 20-40 0 0Z"/><circle class="miolo" cy="-140" r="50"/><path class="ic" d="M-28-128v30h56v-30M-38-122l38-34 38 34"/></g>
 <g class="pin" transform="translate(1262 683) scale(.62)"><ellipse class="base" rx="40" ry="14"/><path class="gota" d="M0 0C-20-40-75-80-75-140a75 75 0 0 1 150 0C75-80 20-40 0 0Z"/><circle class="miolo" cy="-140" r="50"/><path class="ic" d="M-14-112l6-56M14-112l-6-56M0-160v8M0-140v8M0-120v8"/></g>
 </svg>
-<div class="chao"></div>
 <div class="topo"><img class="logo" src="../../identidade/logo-luiz-atanazio-recorte.png" alt=""><div class="local">SANTANÓPOLIS · BA<b>LOTES À VENDA</b></div></div>
 <p class="tit">Lotes do tamanho<br><b>do seu sonho.</b></p>
 <div class="caixas">

@@ -4,4 +4,5 @@
 - Fonte editável: `outdoor-natal.html` → `node ferramentas/render-outdoor.js outdoor-natal.html`.
 - Margem de segurança: textos e logo a ≥ 1 cm das bordas. Sem sangria: se a gráfica pedir, ampliar o fundo.
 - Contraste: branco sobre vermelho #CF1B12–#D81F15 ≥ 5:1.
-- v3 (atual): fiel à 2ª referência (fundo dourado com raios, esferas douradas, gorro no logo, "Feliz Natal" em script Great Vibes OFL), frase "Que não falte amor, união e motivos para celebrar!". v1 e v2 guardadas (`outdoor-natal-v1.html`, `outdoor-natal-v2.html`).
+- v3: fiel à 2ª referência (fundo dourado com raios, esferas douradas, gorro no logo, "Feliz Natal" em script Great Vibes OFL), frase "Que não falte amor, união e motivos para celebrar!". v1 e v2 guardadas (`outdoor-natal-v1.html`, `outdoor-natal-v2.html`).
+- v4 (atual): fiel à 3ª referência (vermelho com bokeh, festão, sino, estrelas, guirlanda — cenário gerado no Magnific, 410 créditos), "Feliz" prateado + "Natal" dourado em Playfair Display (OFL), frase em Montserrat. v3 em `outdoor-natal-v3.html`.

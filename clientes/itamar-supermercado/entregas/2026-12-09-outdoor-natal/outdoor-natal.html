@@ -1,82 +1,28 @@
 <!doctype html><meta charset="utf-8"><meta name="tamanho" content="1920x640"><meta name="escala" content="2.95260">
-<!-- Outdoor 9x3 m · arte 48x16 cm (40 px/cm). v3: composição fiel à 2ª referência do dono (fundo dourado com raios,
-     esferas douradas, pessoa à esquerda, título marrom, logo central com gorro, script dourado, bloco de texto à direita).
-     Render: node ferramentas/render-outdoor.js este.html -> 5669x1890 px (300 dpi) -->
+<!-- Outdoor 9x3 m · arte 48x16 cm (40 px/cm). v4: layout fiel à 3ª referência do dono (fundo vermelho com bokeh, festão no topo,
+     sino pendurado, estrelas desfocadas, guirlanda; "Feliz" prateado + "Natal" dourado em serifa; frase branca).
+     Cenário gerado no Magnific (cenario-natal-2.png, recortado em 3:1). Render: node ferramentas/render-outdoor.js este.html -->
 <link rel="stylesheet" href="../../../../ferramentas/fontes.css">
 <style>
-:root{--amarelo:#FFD302;--vermelho:#FF291E;--marrom:#280E01}
 *{box-sizing:border-box;margin:0}
-body{width:1920px;height:640px;overflow:hidden;position:relative;font-family:"Baloo 2",sans-serif;color:var(--marrom);
-  background:radial-gradient(ellipse 900px 520px at 1250px 300px,#FFF6DA 0,#F5E3AE 38%,#E2C47A 75%,#C9A452 100%)}
-.raios{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 1250px 300px,rgba(255,255,255,.22) 0 1.2deg,rgba(255,255,255,0) 1.2deg 7deg);
-  -webkit-mask-image:radial-gradient(ellipse 1100px 600px at 1250px 300px,#000 20%,transparent 85%)}
-.esfera{position:absolute;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,rgba(255,250,220,.95) 0,rgba(255,240,180,.0) 32%),
-             repeating-radial-gradient(circle at 50% -60%,#B7801F 0 7px,#F3D27A 7px 12px,#C9922B 12px 17px),#B98422;
-  box-shadow:inset -30px -40px 70px rgba(70,35,0,.65),inset 20px 20px 40px rgba(255,240,190,.35),0 18px 30px rgba(90,50,0,.35)}
-.e1{width:330px;height:330px;left:600px;top:440px}
-.e2{width:200px;height:200px;right:-60px;top:-90px}
-.e3{width:120px;height:120px;left:-40px;top:-50px;opacity:.9}
-.itamar-box{position:absolute;left:0;top:0;width:900px;height:640px;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 85%,transparent 100%)}
-.itamar{position:absolute;left:-150px;top:20px;height:790px;filter:drop-shadow(0 12px 22px rgba(90,50,0,.35))}
-.titulo{position:absolute;left:640px;top:96px;width:560px}
-.titulo h1{font:800 64px/0.94 "Baloo 2";text-transform:uppercase;letter-spacing:-.5px;color:#4A2A0A}
-.titulo p{margin-top:14px;font:600 30px/1.05 "Baloo 2";text-transform:uppercase;letter-spacing:1px;color:#5A3510}
-.titulo p b{font-weight:800}
-.marca{position:absolute;left:1160px;top:130px;width:370px}
-.marca .logo{width:370px;display:block;filter:drop-shadow(0 14px 18px rgba(90,50,0,.45))}
-.gorro{position:absolute;left:-54px;top:-112px;width:225px;transform:rotate(-16deg);filter:drop-shadow(0 10px 12px rgba(60,20,0,.35))}
-.script{position:absolute;left:1060px;top:388px;width:600px;padding:0 30px;text-align:center;white-space:nowrap;font:400 106px/1.15 "Great Vibes";
-  background:linear-gradient(180deg,#9A6A14 0,#6B430A 55%,#8A5C10 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 0 rgba(255,248,220,.9)) drop-shadow(0 6px 8px rgba(90,50,0,.3))}
-.info{position:absolute;right:60px;top:110px;width:290px;text-align:center;color:#4A2A0A}
-.info .k{font:800 28px/1 "Baloo 2";letter-spacing:2px;text-transform:uppercase}
-.info .t{font:600 24px/1.15 "Baloo 2";text-transform:uppercase;letter-spacing:1px;margin-top:8px}
-.info .grande{font:800 44px/1 "Baloo 2";margin-top:6px;color:#4A2A0A}
-.info .sep{width:120px;height:3px;background:#9A6A14;margin:18px auto;border-radius:2px}
-.info .arroba{font:800 27px/1 "Baloo 2";margin-top:6px}
-.info img{width:170px;margin-top:20px}
-.brilho{position:absolute;width:40px;height:40px;background:radial-gradient(circle,#fff 0,rgba(255,255,255,0) 60%)}
-.brilho::before,.brilho::after{content:"";position:absolute;left:19px;top:-14px;width:2px;height:68px;background:linear-gradient(transparent,#fff,transparent)}
-.brilho::after{transform:rotate(90deg)}
+body{width:1920px;height:640px;overflow:hidden;position:relative;background:#7A0C0C url(cenario-natal-3x1.jpg) center/1920px 640px no-repeat}
+.itamar-box{position:absolute;left:0;top:0;width:820px;height:640px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 84%,transparent 100%)}
+.itamar{position:absolute;left:-170px;top:78px;height:760px;filter:drop-shadow(0 14px 26px rgba(40,0,0,.55))}
+.texto{position:absolute;left:480px;width:700px;top:96px;text-align:center}
+.feliz{font:600 132px/0.9 "Playfair Display";letter-spacing:1px;
+  background:linear-gradient(180deg,#FFFFFF 0,#E9E9EE 40%,#A9A9B3 62%,#F4F4F7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 8px rgba(40,0,0,.45))}
+.natal{font:700 168px/0.86 "Playfair Display";letter-spacing:1px;margin-top:-4px;
+  background:linear-gradient(180deg,#FFE29A 0,#FFC34D 45%,#F29A1E 75%,#FFD36B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 10px rgba(40,0,0,.5))}
+.frase{margin-top:20px;color:#fff;font:600 31px/1.3 "Montserrat";text-shadow:0 2px 8px rgba(40,0,0,.6)}
+.logo{position:absolute;left:50%;transform:translateX(-50%);top:506px;width:220px;filter:drop-shadow(0 8px 12px rgba(30,0,0,.5))}
 </style>
-<div class="raios"></div>
-<div class="esfera e3"></div><div class="esfera e2"></div>
 <div class="itamar-box"><img class="itamar" src="itamar-recorte.png" alt=""></div>
-<div class="esfera e1"></div>
-
-<div class="titulo">
-  <h1>Que não falte amor, união e motivos para celebrar!</h1>
-  <p><b>Itamar Supermercado</b><br>Natal 2026</p>
+<div class="texto">
+  <div class="feliz">Feliz</div>
+  <div class="natal">Natal</div>
+  <p class="frase">Que não falte amor, união<br>e motivos para celebrar!</p>
 </div>
-
-<div class="marca">
-  <img class="logo" src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
-  <svg class="gorro" viewBox="0 0 260 220" aria-hidden="true">
-    <defs>
-      <linearGradient id="vr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4A3A"/><stop offset=".55" stop-color="#D81E14"/><stop offset="1" stop-color="#8E0C06"/></linearGradient>
-      <filter id="pelo" x="-20%" y="-40%" width="140%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/><feGaussianBlur stdDeviation=".6"/></filter>
-      <radialGradient id="br" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#F1ECE4"/><stop offset="1" stop-color="#CFC6B8"/></radialGradient>
-    </defs>
-    <path d="M40 160C60 90 110 30 170 22c40-5 70 20 72 60-20-22-48-26-66-10-20 18-12 60-4 92z" fill="url(#vr)"/>
-    <path d="M150 40c30-4 56 12 66 40" stroke="#FF7A6A" stroke-width="6" fill="none" opacity=".5"/>
-    <g filter="url(#pelo)">
-      <rect x="22" y="150" width="200" height="52" rx="26" fill="url(#br)"/>
-      <circle cx="238" cy="96" r="24" fill="url(#br)"/>
-    </g>
-  </svg>
-</div>
-<div class="script">Feliz Natal</div>
-<div class="brilho" style="left:1170px;top:150px"></div>
-<div class="brilho" style="left:1540px;top:420px"></div>
-<div class="brilho" style="left:1080px;top:470px;transform:scale(.7)"></div>
-
-<div class="info">
-  <div class="t">Desejamos a você<br>e à sua família</div>
-  <div class="grande">BOAS FESTAS!</div>
-  <div class="sep"></div>
-  <div class="t">Siga no Instagram</div>
-  <div class="arroba">@itamarsupermercado</div>
-  <img src="../../identidade/logo-itamar-3d-transparente.png" alt="">
-</div>
+<img class="logo" style="left:830px" src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">

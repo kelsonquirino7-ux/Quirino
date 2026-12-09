@@ -1,36 +1,40 @@
 <!doctype html><meta charset="utf-8"><meta name="tamanho" content="1080x1350"><link rel="stylesheet" href="../../../../ferramentas/fontes.css">
-<!-- Card Loteamento Luiz Atanázio (1080x1350). Fonte editável: card.tpl.html + piquetes.json → python3 gerar.py → card.html -->
+<!-- Card Loteamento Luiz Atanázio v2 (1080x1350). Fonte editável: card.tpl.html + piquetes.json → python3 gerar.py → card.html -->
 <style>
-:root{--verde:#0E3B2E;--verde2:#145340;--ouro:#F5B700;--creme:#FFF6DC}
+:root{--verde:#145234;--verde2:#1E6B45;--terra:#B4461B;--creme:#EAD7B5;--ceu:#EEF4E6}
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1350px;background:var(--verde);color:#fff;font-family:Inter,sans-serif;display:flex;flex-direction:column;overflow:hidden}
-.topo{padding:54px 60px 30px;background:radial-gradient(circle at 92% 0,#1d6b50 0 260px,transparent 261px)}
-.pre{font:800 30px Montserrat;letter-spacing:.32em;color:var(--ouro)}
-.nome{font:900 100px/0.95 Montserrat;letter-spacing:-.02em;margin-top:8px}
-.foto{position:relative;height:726px;border-top:6px solid var(--ouro);border-bottom:6px solid var(--ouro)}
-.foto svg{display:block;width:1080px;height:714px}
-.lote{fill:rgba(245,183,0,.20);stroke:#fff;stroke-width:3.2;stroke-linejoin:round}
-.rua{fill:rgba(28,28,30,.62);stroke:var(--ouro);stroke-width:3.5}
+body{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;color:var(--verde);background:linear-gradient(#E9F1E1,#DCE9D3 380px,#C9D9BF 600px)}
+.mapa{position:absolute;left:0;top:388px;width:1080px;height:962px}
+.nevoa{position:absolute;left:0;top:380px;width:1080px;height:260px;background:linear-gradient(#DCE9D3,rgba(220,233,211,.55) 45%,rgba(220,233,211,0))}
+.lote{fill:rgba(234,215,181,.28);stroke:#fff;stroke-width:3.4;stroke-linejoin:round}
+.rua{fill:rgba(28,28,30,.66);stroke:var(--creme);stroke-width:3.5}
 .eixo{fill:none;stroke:#fff;stroke-width:2.6;stroke-dasharray:14 12}
 .piq{fill:#fff;stroke:#C0392B;stroke-width:3.2}
-.num circle{fill:var(--verde);stroke:var(--ouro);stroke-width:2.2}
+.num circle{fill:var(--verde);stroke:#fff;stroke-width:2.2}
 .num text{fill:#fff;font-family:Montserrat;font-weight:800;text-anchor:middle}
-.tagrua{fill:var(--ouro)}
+.tagrua{fill:var(--creme)}
 .txtrua{fill:var(--verde);font:900 28px Montserrat;letter-spacing:.12em;text-anchor:middle}
-.leg{position:absolute;left:24px;bottom:22px;display:flex;gap:18px;background:rgba(14,59,46,.88);padding:10px 18px;border-radius:14px;font:600 21px Inter}
-.leg span{display:flex;align-items:center;gap:8px}
-.leg i{display:inline-block;width:20px;height:20px}
-.i1{border:3px solid #fff;background:rgba(245,183,0,.35)}.i2{background:#333;border:3px solid var(--ouro)}.i3{border-radius:50%;background:#fff;border:3px solid #C0392B}
-.base{flex:1;padding:34px 60px 50px;display:flex;flex-direction:column;justify-content:space-between}
-.frase{font:900 74px/1.02 Montserrat;letter-spacing:-.02em}
-.frase b{color:var(--ouro)}
-.cta{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.botao{background:var(--ouro);color:var(--verde);font:900 34px Montserrat;padding:22px 34px;border-radius:999px;letter-spacing:.01em}
-.contato{font:600 28px/1.3 Inter;text-align:right;color:var(--creme)}
+.pin .gota{fill:#C0392B;stroke:#8E2418;stroke-width:3}.pin .miolo{fill:#fff}.pin .ic{fill:none;stroke:#8E2418;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.pin .base{fill:none;stroke:var(--verde2);stroke-width:6}
+.topo{position:absolute;left:60px;right:60px;top:46px;display:flex;justify-content:space-between;align-items:center}
+.logo{width:150px;height:150px;border-radius:26px;box-shadow:0 10px 24px rgba(20,82,52,.3)}
+.local{text-align:right;font:700 22px/1.25 Montserrat;letter-spacing:.14em;color:var(--verde2)}
+.local b{display:block;font:900 40px Montserrat;letter-spacing:-.01em;color:var(--verde)}
+.tit{position:absolute;top:222px;left:0;right:0;text-align:center;font:900 70px/1 Montserrat;letter-spacing:-.025em}
+.tit b{color:var(--terra)}
+.caixas{position:absolute;top:400px;left:70px;right:70px;display:flex;gap:18px}
+.cx{flex:1;border-radius:18px;padding:18px 22px;display:flex;align-items:center;gap:20px;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.c1{background:var(--verde2);color:#fff}.c2{background:var(--verde);color:#fff}
+.cx big{white-space:nowrap;font:900 58px/1 Montserrat;letter-spacing:-.03em}
+.cx span{font:700 21px/1.2 Montserrat;letter-spacing:.04em;border-left:2px solid rgba(255,255,255,.45);padding-left:18px}
+.rod{position:absolute;left:110px;right:110px;bottom:34px;background:rgba(238,244,230,.93);border-radius:14px;padding:18px 34px;display:flex;justify-content:space-between;align-items:center}
+.rod small{display:block;font:600 16px Inter;letter-spacing:.14em;color:var(--verde2)}
+.rod strong{font:800 36px Montserrat;color:var(--verde)}
+.rod .d{text-align:right}
+.wa{display:flex;align-items:center;gap:14px}
+.wa svg{width:48px;height:48px}
 </style>
-<div class="topo"><div class="pre">LOTEAMENTO</div><div class="nome">LUIZ ATANÁZIO</div></div>
-<div class="foto">
-<svg viewBox="392 380 1626 1069" preserveAspectRatio="xMidYMid slice">
+<svg class="mapa" viewBox="392 0 1626 1449" preserveAspectRatio="xMidYMax slice">
 <image href="../../fotos/drone-area-lotes-2026-12.jpg" x="0" y="0" width="2576" height="1449"/>
 <polygon class="rua" points="757,1029 868,947 957,873 1039,804 1106,752 1172,709 1228,675 1275,645 1317,620 1385,630 1346,656 1303,686 1252,722 1195,764 1129,821 1055,890 979,968 878,1053"/>
 <polyline class="eixo" points="817.5,1041.0 923.5,957.5 1006.0,881.5 1084.0,812.5 1150.5,758.0 1212.0,715.5 1265.5,680.5 1310.5,650.5 1351.0,625.0"/>
@@ -132,10 +136,18 @@ body{width:1080px;height:1350px;background:var(--verde);color:#fff;font-family:I
 <circle class="piq" cx="1965" cy="744" r="6.5"/>
 <circle class="piq" cx="1976" cy="713" r="6.5"/>
 <circle class="piq" cx="1983" cy="680" r="6.5"/>
+<g class="pin" transform="translate(1570 905)"><ellipse class="base" rx="40" ry="14"/><path class="gota" d="M0 0C-20-40-75-80-75-140a75 75 0 0 1 150 0C75-80 20-40 0 0Z"/><circle class="miolo" cy="-140" r="50"/><path class="ic" d="M-28-128v30h56v-30M-38-122l38-34 38 34"/></g>
+<g class="pin" transform="translate(1262 683) scale(.62)"><ellipse class="base" rx="40" ry="14"/><path class="gota" d="M0 0C-20-40-75-80-75-140a75 75 0 0 1 150 0C75-80 20-40 0 0Z"/><circle class="miolo" cy="-140" r="50"/><path class="ic" d="M-14-112l6-56M14-112l-6-56M0-160v8M0-140v8M0-120v8"/></g>
 </svg>
-<div class="leg"><span><i class="i1"></i>Lotes</span><span><i class="i2"></i>Rua</span><span><i class="i3"></i>Piquetes</span></div>
+<div class="nevoa"></div>
+<div class="topo"><img class="logo" src="../../identidade/logo-luiz-atanazio-recorte.png" alt=""><div class="local">SANTANÓPOLIS · BA<b>LOTES À VENDA</b></div></div>
+<p class="tit">Lotes do tamanho<br><b>do seu sonho.</b></p>
+<div class="caixas">
+ <div class="cx c1"><big>10 MIN</big><span>DO CENTRO DE<br>SANTANÓPOLIS</span></div>
+ <div class="cx c2"><big>✓</big><span>VENHA CONFERIR<br>AS CONDIÇÕES</span></div>
 </div>
-<div class="base">
-<p class="frase">Lotes do tamanho<br>do <b>seu sonho.</b></p>
-<div class="cta"><div class="botao">VENHA CONFERIR AS CONDIÇÕES</div><div class="contato">[PREENCHER<br>WhatsApp / @]</div></div>
+<div class="rod">
+ <div class="wa"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1E6B45"/><path d="M15 34l2-6a10 10 0 1 1 4 4z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 20c0 4 4 8 8 8l2-2-3-2-1 1c-1.5-.5-2.5-1.5-3-3l1-1-2-3z" fill="#fff"/></svg>
+ <div><small>CHAME NO WHATSAPP</small><strong>(75) 98157-5021</strong></div></div>
+ <div class="d"><small>LOCALIZAÇÃO</small><strong>Santanópolis – BA</strong></div>
 </div>

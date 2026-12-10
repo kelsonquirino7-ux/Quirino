@@ -26,9 +26,28 @@ for n,(src,(x0,x1,y0,y1),top,modo) in JOBS.items():
     arr=np.array(br.resize((d,d),Image.LANCZOS)).astype(float); arr[...,:3]*=tone/255
     b=Image.fromarray(arr.astype('uint8')); im.paste(b,(int(cx-d/2),int(cy-d/2)),b)
     dr=ImageDraw.Draw(im)
-    f1=font("exo-2-latin-800-normal.ttf",int(d*0.10)); f2=font("exo-2-latin-700-normal.ttf",int(d*0.08))
-    y=cy+d/2+7; dr.text((cx,y),L1,font=f1,fill=NAVY,anchor="mt")
-    y+=f1.getbbox(L1)[3]+5; dr.text((cx,y),L2,font=f2,fill=NAVY,anchor="mt")
+    # bloco de texto com a largura do brasão (diâmetro d), desenhado em 4x e reduzido
+    K=4; D=d*K
+    def fit(name,text,track):
+        sz=400
+        while True:
+            f=font(name,sz); w=f.getlength(text)+track*sz*(len(text)-1)
+            if w<=D: return f,sz
+            sz-=1
+    f1,s1=fit("exo-2-latin-800-normal.ttf",L1,0.02)
+    f2,s2=fit("exo-2-latin-700-normal.ttf",L2,0.12)
+    h1=f1.getbbox("PÓ")[3]; h2=f2.getbbox("ÇÃ")[3]; g=round(D*0.03)
+    layer=Image.new("RGBA",(D,h1+g+h2+K*4),(0,0,0,0)); ld=ImageDraw.Draw(layer)
+    def line(f,sz,text,track,y):
+        ws=[f.getlength(c) for c in text]; gap=(D-sum(ws))/(len(text)-1)
+        x=0
+        for c,w in zip(text,ws):
+            ld.text((x,y),c,font=f,fill=NAVY+(255,),anchor="ls"); x+=w+gap
+    asc1=f1.getmetrics()[0]; line(f1,s1,L1,0.02,f1.getbbox("P")[3]-f1.getbbox("P")[1]+ (h1-(f1.getbbox("P")[3]-f1.getbbox("P")[1])))
+    line(f2,s2,L2,0.12,h1+g+(f2.getbbox("S")[3]-f2.getbbox("S")[1])+(h2-(f2.getbbox("ÇÃ")[3]-f2.getbbox("S")[1]))*0)
+    small=layer.resize((d,layer.height//K),Image.LANCZOS)
+    im.paste(small,(int(cx-d/2),int(cy+d/2+round(d*0.06))),small)
+    y=cy+d/2+small.height
     im.save(f"exportados/{n}.jpg",quality=92)
     im.crop((int(cx-d*1.1),int(cy-d*0.65),int(cx+d*1.1),int(y+40))).save(f"/tmp/claude-0/s/449110476386/scratchpad/{n}-z.png")
-    print(n,"largura linha 1:",int(f1.getlength(L1)),"px; brasão",d)
+    print(n,"brasão",d)

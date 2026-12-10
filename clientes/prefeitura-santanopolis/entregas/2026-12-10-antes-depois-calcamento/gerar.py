@@ -18,7 +18,7 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:An
 .foto{position:absolute;inset:0;background-size:cover}
 .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 80%,#0004)}
 .emo{position:absolute;filter:drop-shadow(0 6px 8px #0004)}
-.logo{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:250px;filter:drop-shadow(0 3px 8px #0008)}
+.logo{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);width:440px;filter:drop-shadow(0 3px 8px #0008)}
 .bloco{position:absolute;left:0;right:0;top:36px;display:flex;flex-direction:column;align-items:center}
 .caixa{position:relative;display:flex;flex-direction:column;align-items:center}
 .l{display:inline-block;line-height:1;padding:12px 20px 9px}
@@ -49,7 +49,6 @@ def antes(rua, local, pos):
   {emo("1f622","left:-120px;top:110px;width:170px;transform:rotate(-10deg)")}
   {emo("1f97a","right:-120px;top:110px;width:170px;transform:rotate(10deg)")}
 </div>
-  <span class="pin">{PIN}{local}</span>
 </div>
 {LOGO}"""
 

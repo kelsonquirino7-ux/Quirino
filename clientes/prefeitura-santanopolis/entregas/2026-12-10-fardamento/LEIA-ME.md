@@ -15,3 +15,5 @@ Imagens de conceito geradas no Magnific (Google Nano Banana 3, 2k; 3 × 65 créd
 Para produção, a confecção deve refazer o molde em vetor com o brasão do PDF oficial.
 
 Revisão 1 (10/12/2026): todas com gola careca; onda dos shorts da V2 no mesmo sentido da camisa.
+
+Revisão 2 (10/12/2026): abaixo do brasão, "SANTANÓPOLIS" (Exo 2 ExtraBold) e "SECRETARIA DE EDUCAÇÃO" (Exo 2 Bold), cor #002F67. Na V1 o conjunto subiu para caber acima da faixa turquesa.

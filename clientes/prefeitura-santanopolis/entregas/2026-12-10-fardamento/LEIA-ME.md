@@ -7,9 +7,11 @@ Cores: marinho `#002F67` (azul institucional) · azul apoio `#1D4F8F` · turques
 
 | Versão | Referência | Descrição |
 |---|---|---|
-| V1 · Faixas (`exportados/v1-faixas.jpg`) | ref-1 | Polo branca em cima, marinho embaixo, faixa turquesa no peito, gola e punhos listrados. Short-saia pregueada e bermuda marinho com friso lateral turquesa/branco. |
-| V2 · Onda (`exportados/v2-onda.jpg`) | ref-2 | Camiseta gola careca, lado esquerdo marinho e onda curva em azuis. Short-saia e bermuda marinho com a mesma onda na lateral. |
-| V3 · Raglan (`exportados/v3-raglan.jpg`) | ref-3 | Polo branca com mangas raglan marinho, faixa diagonal dupla marinho/turquesa. Short-saia e bermuda com faixa diagonal. |
+| V1 · Faixas (`exportados/v1-faixas.jpg`) | ref-1 | Camiseta gola careca listrada, branca em cima, marinho embaixo, faixa turquesa no peito, punhos listrados. Short-saia pregueada e bermuda marinho com friso lateral turquesa/branco. |
+| V2 · Onda (`exportados/v2-onda.jpg`) | ref-2 | Camiseta gola careca, lado esquerdo marinho e onda curva em azuis. Short-saia e bermuda marinho com a mesma onda na lateral, no mesmo sentido da camisa (espelhadas na edição). |
+| V3 · Raglan (`exportados/v3-raglan.jpg`) | ref-3 | Camiseta gola careca branca com mangas raglan marinho, faixa diagonal dupla marinho/turquesa. Short-saia e bermuda com faixa diagonal. |
 
-Imagens de conceito geradas no Magnific (Google Nano Banana 3, 2k; 3 × 65 créditos), em `fontes/`.
+Imagens de conceito geradas no Magnific (Google Nano Banana 3, 2k; 3 × 65 créditos + 2 × 65 na revisão gola careca), em `fontes/`.
 Para produção, a confecção deve refazer o molde em vetor com o brasão do PDF oficial.
+
+Revisão 1 (10/12/2026): todas com gola careca; onda dos shorts da V2 no mesmo sentido da camisa.

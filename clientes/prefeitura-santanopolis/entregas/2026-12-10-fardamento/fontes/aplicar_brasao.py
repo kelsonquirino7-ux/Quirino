@@ -8,16 +8,18 @@ br=Image.open("../../identidade/brasao-colorido.png").convert("RGBA")
 # fonte, caixa do brasão gerado pela IA (x0,x1,y0,y1), novo topo do brasão (None = mesmo lugar)
 JOBS={"v1-faixas":("fontes/v1-faixas-careca-magnific.jpg",(1271,1418,465,613),410,"tecido"),
       "v2-onda":("fontes/v2-onda-corrigida.jpg",(1261,1400,394,531),None,"liso"),
-      "v3-raglan":("fontes/v3-raglan-careca-magnific.jpg",(1264,1409,525,670),None,"liso")}
+      "v3-raglan":("fontes/v3-raglan-careca-magnific.jpg",(1264,1409,525,670),None,"liso"),
+      "v4-arcos":("fontes/v4-arcos-magnific.jpg",(1270,1417,497,645),None,"tecido")}
 def font(name,size): return ImageFont.truetype(F+name,size)
 for n,(src,(x0,x1,y0,y1),top,modo) in JOBS.items():
     a=np.array(Image.open(src).convert("RGB")).astype(float)
     cx,cy=(x0+x1)/2,(y0+y1)/2; d=int(max(x1-x0,y1-y0)*1.06)
     tone=np.median(a[int(cy-10):int(cy+10),int(x1+20):int(x1+40)].reshape(-1,3),0)
+    if modo=="tecido": tone=np.percentile(a[int(y0):int(y1),int(x0-120):int(x0-20)].reshape(-1,3),75,0)
     H,W=a.shape[:2]; yy,xx=np.ogrid[:H,:W]
-    hole=((xx-cx)**2+(yy-cy)**2)<=(d/2+10)**2; known=(~hole).astype(float); s=25
+    hole=((xx-cx)**2+(yy-cy)**2)<=(d/2+10)**2; whit=(a.min(2)>175)&((a.max(2)-a.min(2))<20); known=((~hole)&whit).astype(float); s=18
     smooth=np.stack([nd.gaussian_filter(a[...,c]*known,s) for c in range(3)],-1)/np.maximum(nd.gaussian_filter(known,s),1e-6)[...,None]
-    src2=np.roll(a,220,1); tex=src2-np.stack([nd.gaussian_filter(src2[...,c],s) for c in range(3)],-1)
+    src2=np.roll(a,(-260,0),(0,1)) if n=="v4-arcos" else np.roll(a,220,1); tex=src2-np.stack([nd.gaussian_filter(src2[...,c],s) for c in range(3)],-1)
     m=nd.gaussian_filter(hole.astype(float),2)[...,None]
     fill=(smooth+tex*0.8) if modo=="tecido" else tone
     a=a*(1-m)+fill*m

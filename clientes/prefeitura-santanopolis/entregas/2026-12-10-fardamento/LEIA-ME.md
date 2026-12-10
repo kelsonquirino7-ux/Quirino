@@ -17,3 +17,4 @@ Para produção, a confecção deve refazer o molde em vetor com o brasão do PD
 Revisão 1 (10/12/2026): todas com gola careca; onda dos shorts da V2 no mesmo sentido da camisa.
 
 Revisão 2 (10/12/2026): abaixo do brasão, "SANTANÓPOLIS" (Exo 2 ExtraBold) e "SECRETARIA DE EDUCAÇÃO" (Exo 2 Bold), cor #002F67. Na V1 o conjunto subiu para caber acima da faixa turquesa.
+Revisão 3 (10/12/2026): texto trocado para "PREFEITURA DE SANTANÓPOLIS" / "SECRETARIA DE EDUCAÇÃO", fonte menor. Script: `python3 fontes/aplicar_brasao.py` (rodar desta pasta).

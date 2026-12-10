@@ -54,7 +54,7 @@ def antes(rua, local, pos):
 {LOGO}"""
 
 def depois(rua, pos):
-    return BASE + f"""<div class="foto" style="background-image:url('{FOTOS}{rua}-depois.jpg');background-position:{pos}"></div>
+    return BASE + f"""<div class="foto" style="background-image:url('{FOTOS}{rua}-depois-hd.jpg');background-position:{pos}"></div>
 <div class="bloco"><div class="caixa">
   <span class="bolha">{''.join(f'<img src="{E}1f44f.png">' for _ in range(4))}</span>
   <span class="agora">AGORA</span>

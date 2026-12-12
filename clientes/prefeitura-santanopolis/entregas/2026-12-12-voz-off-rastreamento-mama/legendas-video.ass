@@ -7,8 +7,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Voz,Anton,112,&H00FFFFFF,&H00FFFFFF,&H007A1FD6,&H90000000,0,0,0,0,100,100,1,0,1,8,2,2,70,70,330,1
-Style: Dep,Anton,118,&H00FFFFFF,&H00FFFFFF,&H007A1FD6,&H90000000,0,0,0,0,100,100,1,0,1,8,2,2,70,70,330,1
+Style: Voz,Anton,84,&H00FFFFFF,&H00FFFFFF,&H007A1FD6,&H90000000,0,0,0,0,100,100,1,0,1,6,2,2,70,70,200,1
+Style: Dep,Anton,88,&H00FFFFFF,&H00FFFFFF,&H007A1FD6,&H90000000,0,0,0,0,100,100,1,0,1,6,2,2,70,70,200,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

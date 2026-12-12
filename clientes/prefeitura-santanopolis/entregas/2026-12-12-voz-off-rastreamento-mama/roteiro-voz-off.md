@@ -37,3 +37,7 @@ Rastreamento do Câncer de Mama. Prevenir é um ato de amor.
 
 ## Locução gerada
 `voz-off-joana.mp3`: voz Joana Cordeiro (feminina, ~30 anos), gerada no Magnific em 2026-12-12 (148 créditos), 57 s.
+
+## Vídeo montado
+`video-carreta-mama-9x16.mp4` (Reels, 1080×1920, 60 s com vinheta). Imagens: pasta do Drive "CARRETA DA MAMA" (8 vídeos),
+cortadas nas pausas da locução. Legenda animada (`legenda.srt`), destaques (`destaques.txt`), `.ass` editável ao lado.

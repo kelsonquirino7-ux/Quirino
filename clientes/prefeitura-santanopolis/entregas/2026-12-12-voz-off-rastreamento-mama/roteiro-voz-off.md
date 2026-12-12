@@ -34,3 +34,6 @@ Rastreamento do Câncer de Mama. Prevenir é um ato de amor.
 ## Observações
 - Público-alvo (faixa etária) e tipo de exame não constam nos cards; por isso a voz não cita. Se a Secretaria enviar, dá pra incluir.
 - Sem nome de autoridade (CF art. 37 §1º).
+
+## Locução gerada
+`voz-off-joana.mp3`: voz Joana Cordeiro (feminina, ~30 anos), gerada no Magnific em 2026-12-12 (148 créditos), 57 s.

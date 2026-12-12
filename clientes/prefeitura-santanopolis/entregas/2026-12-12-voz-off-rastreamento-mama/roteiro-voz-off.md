@@ -44,3 +44,10 @@ cortadas nas pausas da locução; em "a carreta rosa chegou" entra a lateral ros
 - Lettering nas cenas-chave, estilo "composição tipográfica" (Anton, linhas pontilhadas, palavra em caixa rosa `#E8318A`
   com texto `#2B0718`, contraste 4,7:1): fonte editável `lettering/lettering.html` (`?i=1..7`), PNGs transparentes ao lado.
 - Música de fundo: `musica-fundo-lyria.mp3` (Magnific, Google Lyria 3 Pro, 160 créditos), baixa sob a voz e subindo na vinheta.
+
+## Versão com depoimentos (77 s)
+Depoimentos (pasta do Drive, transcritos com Whisper) entram nas pausas da locução:
+- 6,45 s, após "não dá pra deixar pra depois": IMG_7601 (3,5–9,9 s) "A gente tem que se amar, se cuidar, não deixar pra depois, que depois não tem mais chance." (início da fala inaudível, cortado)
+- 50,95 s, após "o exame não pode ser feito": 5AD91E8C (0–9,1 s) "Vamos, mulheres, fazer nossos exames. É bom para a saúde. Se cuide."
+- 67,65 s, após "passa de mão em mão": IMG_7608 (0–1,55 s) "Cuide-se, mulher!" [CONFIRMAR palavra "mulher"; resto da fala inaudível, cortado]
+Legenda de voz off e depoimentos: `legendas-video.ass` (Anton branca com contorno rosa #D61F7A, sincronizada palavra a palavra).

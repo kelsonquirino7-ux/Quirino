@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Voz,Anton,112,&H00FFFFFF,&H00FFFFFF,&H007A1FD6,&H90000000,0,0,0,0,100,100,1,0,1,8,2,2,70,70,330,1
+Style: Dep,Anton,118,&H00FFFFFF,&H00FFFFFF,&H007A1FD6,&H90000000,0,0,0,0,100,100,1,0,1,8,2,2,70,70,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.60,Voz,,0,0,0,,{\fad(80,80)}TEM CONVERSA QUE A GENTE VIVE ADIANDO.
+Dialogue: 1,0:00:02.74,0:00:06.20,Voz,,0,0,0,,{\fad(80,80)}COM A SAÚDE, NÃO DÁ PRA DEIXAR PRA DEPOIS.
+Dialogue: 1,0:00:06.55,0:00:09.05,Dep,,0,0,0,,{\fad(80,80)}A GENTE TEM QUE SE AMAR, SE CUIDAR,
+Dialogue: 1,0:00:09.15,0:00:10.55,Dep,,0,0,0,,{\fad(80,80)}NÃO DEIXAR PRA DEPOIS,
+Dialogue: 1,0:00:10.63,0:00:12.80,Dep,,0,0,0,,{\fad(80,80)}QUE DEPOIS NÃO TEM MAIS CHANCE.
+Dialogue: 1,0:00:13.52,0:00:15.60,Voz,,0,0,0,,{\fad(80,80)}SANTANÓPOLIS RECEBE O PROGRAMA ESTADUAL
+Dialogue: 1,0:00:15.64,0:00:17.90,Voz,,0,0,0,,{\fad(80,80)}DE RASTREAMENTO DO CÂNCER DE MAMA.
+Dialogue: 1,0:00:18.04,0:00:19.70,Voz,,0,0,0,,{\fad(80,80)}A CARRETA ROSA CHEGOU,
+Dialogue: 1,0:00:19.84,0:00:21.90,Voz,,0,0,0,,{\fad(80,80)}E CHEGOU PRA CUIDAR DE VOCÊ.
+Dialogue: 1,0:00:22.22,0:00:24.85,Voz,,0,0,0,,{\fad(80,80)}DE 12 A 17 DE DEZEMBRO,
+Dialogue: 1,0:00:24.92,0:00:27.60,Voz,,0,0,0,,{\fad(80,80)}NA PRAÇA JOÃO NERY, EM FRENTE À PREFEITURA.
+Dialogue: 1,0:00:27.84,0:00:30.15,Voz,,0,0,0,,{\fad(80,80)}O ATENDIMENTO É POR ORDEM DE CHEGADA:
+Dialogue: 1,0:00:30.18,0:00:32.85,Voz,,0,0,0,,{\fad(80,80)}DE MANHÃ, DAS 7H AO MEIO-DIA,
+Dialogue: 1,0:00:32.90,0:00:35.25,Voz,,0,0,0,,{\fad(80,80)}E EM ALGUNS DIAS TAMBÉM À TARDE,
+Dialogue: 1,0:00:35.30,0:00:36.60,Voz,,0,0,0,,{\fad(80,80)}DAS 13H ÀS 16H.
+Dialogue: 1,0:00:36.86,0:00:39.40,Voz,,0,0,0,,{\fad(80,80)}CADA DIA ATENDE ÁREAS DIFERENTES.
+Dialogue: 1,0:00:39.66,0:00:41.95,Voz,,0,0,0,,{\fad(80,80)}PROCURE O SEU AGENTE COMUNITÁRIO DE SAÚDE
+Dialogue: 1,0:00:42.02,0:00:44.15,Voz,,0,0,0,,{\fad(80,80)}E DESCUBRA QUAL É O SEU DIA.
+Dialogue: 1,0:00:44.40,0:00:47.80,Voz,,0,0,0,,{\fad(80,80)}E ATENÇÃO: LEVE UM DOCUMENTO DE IDENTIFICAÇÃO.
+Dialogue: 1,0:00:48.02,0:00:50.70,Voz,,0,0,0,,{\fad(80,80)}SEM ELE, O EXAME NÃO PODE SER FEITO.
+Dialogue: 1,0:00:50.95,0:00:55.50,Dep,,0,0,0,,{\fad(80,80)}VAMOS, MULHERES, FAZER NOSSOS EXAMES.
+Dialogue: 1,0:00:55.55,0:00:58.35,Dep,,0,0,0,,{\fad(80,80)}É BOM PARA A SAÚDE.
+Dialogue: 1,0:00:58.67,0:01:00.00,Dep,,0,0,0,,{\fad(80,80)}SE CUIDE.
+Dialogue: 1,0:01:00.22,0:01:02.20,Voz,,0,0,0,,{\fad(80,80)}CHAME SUA MÃE, SUA IRMÃ,
+Dialogue: 1,0:01:02.26,0:01:03.95,Voz,,0,0,0,,{\fad(80,80)}SUA VIZINHA, SUA AMIGA.
+Dialogue: 1,0:01:04.30,0:01:07.25,Voz,,0,0,0,,{\fad(80,80)}CUIDAR É UM GESTO QUE PASSA DE MÃO EM MÃO.
+Dialogue: 1,0:01:07.65,0:01:09.17,Dep,,0,0,0,,{\fad(80,80)}“CUIDE-SE, MULHER!”
+Dialogue: 1,0:01:09.57,0:01:11.37,Voz,,0,0,0,,{\fad(80,80)}RASTREAMENTO DO CÂNCER DE MAMA.
+Dialogue: 1,0:01:11.67,0:01:13.97,Voz,,0,0,0,,{\fad(80,80)}PREVENIR É UM ATO DE AMOR.

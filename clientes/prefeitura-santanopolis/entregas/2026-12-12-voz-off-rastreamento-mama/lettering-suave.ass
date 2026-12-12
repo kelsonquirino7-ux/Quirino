@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Rotulo,Anton,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,5,3,2,60,60,0,1
+Style: Principal,Anton,116,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,7,4,2,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:06.90,0:00:11.70,Principal,,0,0,0,,{\an2\move(540,1658,540,1640,0,450)\fad(350,350)}Rastreamento do\NCâncer de Mama
+Dialogue: 2,0:00:07.02,0:00:11.70,Rotulo,,0,0,0,,{\an2\move(540,1372,540,1354,0,450)\fad(350,350)}Programa Estadual
+Dialogue: 2,0:00:16.00,0:00:21.30,Principal,,0,0,0,,{\an2\move(540,1658,540,1640,0,450)\fad(350,350)}Praça João Nery
+Dialogue: 2,0:00:16.12,0:00:21.30,Rotulo,,0,0,0,,{\an2\move(540,1512,540,1494,0,450)\fad(350,350)}12 a 17 de dezembro
+Dialogue: 2,0:00:21.60,0:00:26.60,Principal,,0,0,0,,{\an2\move(540,1658,540,1640,0,450)\fad(350,350)}Das 7h às 12h
+Dialogue: 2,0:00:21.72,0:00:26.60,Rotulo,,0,0,0,,{\an2\move(540,1512,540,1494,0,450)\fad(350,350)}Por ordem de chegada
+Dialogue: 2,0:00:26.80,0:00:30.30,Principal,,0,0,0,,{\an2\move(540,1658,540,1640,0,450)\fad(350,350)}Das 13h às 16h
+Dialogue: 2,0:00:26.92,0:00:30.30,Rotulo,,0,0,0,,{\an2\move(540,1512,540,1494,0,450)\fad(350,350)}Em alguns dias, à tarde
+Dialogue: 2,0:00:33.50,0:00:38.00,Principal,,0,0,0,,{\an2\move(540,1658,540,1640,0,450)\fad(350,350)}Agente de Saúde
+Dialogue: 2,0:00:33.62,0:00:38.00,Rotulo,,0,0,0,,{\an2\move(540,1512,540,1494,0,450)\fad(350,350)}Procure o seu
+Dialogue: 2,0:00:38.30,0:00:44.50,Principal,,0,0,0,,{\an2\move(540,1658,540,1640,0,450)\fad(350,350)}Documento de\Nidentificação
+Dialogue: 2,0:00:38.42,0:00:44.50,Rotulo,,0,0,0,,{\an2\move(540,1372,540,1354,0,450)\fad(350,350)}Indispensável
+Dialogue: 2,0:00:52.30,0:00:57.00,Principal,,0,0,0,,{\an2\move(540,1658,540,1640,0,450)\fad(350,350)}Prevenir é um\Nato de amor

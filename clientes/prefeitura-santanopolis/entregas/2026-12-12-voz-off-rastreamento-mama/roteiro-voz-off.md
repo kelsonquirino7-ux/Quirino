@@ -40,4 +40,4 @@ Rastreamento do Câncer de Mama. Prevenir é um ato de amor.
 
 ## Vídeo montado
 `video-carreta-mama-9x16.mp4` (Reels, 1080×1920, 60 s com vinheta). Imagens: pasta do Drive "CARRETA DA MAMA" (8 vídeos),
-cortadas nas pausas da locução. Legenda animada (`legenda.srt`), destaques (`destaques.txt`), `.ass` editável ao lado.
+cortadas nas pausas da locução. Lettering só nas cenas importantes, fonte Anton (OFL, estilo Impact) branca com contorno, sem fundo: `lettering-suave.ass` (editável).

@@ -40,4 +40,7 @@ Rastreamento do Câncer de Mama. Prevenir é um ato de amor.
 
 ## Vídeo montado
 `video-carreta-mama-9x16.mp4` (Reels, 1080×1920, 60 s com vinheta). Imagens: pasta do Drive "CARRETA DA MAMA" (8 vídeos),
-cortadas nas pausas da locução. Lettering só nas cenas importantes, fonte Anton (OFL, estilo Impact) branca com contorno, sem fundo: `lettering-suave.ass` (editável).
+cortadas nas pausas da locução; em "a carreta rosa chegou" entra a lateral rosa da carreta.
+- Lettering nas cenas-chave, estilo "composição tipográfica" (Anton, linhas pontilhadas, palavra em caixa rosa `#E8318A`
+  com texto `#2B0718`, contraste 4,7:1): fonte editável `lettering/lettering.html` (`?i=1..7`), PNGs transparentes ao lado.
+- Música de fundo: `musica-fundo-lyria.mp3` (Magnific, Google Lyria 3 Pro, 160 créditos), baixa sob a voz e subindo na vinheta.

@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1080x1920">
+<link rel="stylesheet" href="../../../../../ferramentas/fontes.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.bloco{position:absolute;left:90px;bottom:300px;width:900px;font-family:Anton;text-transform:uppercase;line-height:1.02;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.rot{color:#FFC1DF;font-size:46px;white-space:nowrap;letter-spacing:1px;margin-bottom:10px}
+.pont{height:0;border-top:6px dotted #FFC1DF;margin:10px 0}
+.l{white-space:nowrap;display:block;color:#fff}
+.caixa{background:#E8318A;color:#2B0718;padding:6px 18px 2px;margin-top:6px}
+.sub{color:#fff;margin-top:14px}
+</style></head><body><div class="bloco" id="b"></div>
+<script>
+const D={
+1:["Programa Estadual","Rastreamento do","Câncer de Mama",""],
+2:["12 a 17 de dezembro","Praça","João Nery","Em frente à Prefeitura"],
+3:["Por ordem de chegada","Manhã","7h às 12h",""],
+4:["Em alguns dias","Tarde","13h às 16h",""],
+5:["Cada dia atende uma área","Procure o seu","Agente de Saúde",""],
+6:["Atenção","Leve seu","Documento","de identificação"],
+7:["Rastreamento do Câncer de Mama","Prevenir é um","ato de amor",""]};
+const [r,a,c,s]=D[new URLSearchParams(location.search).get('i')||1];
+const b=document.getElementById('b');
+b.innerHTML=`<div class="rot">${r}</div><div class="pont"></div><span class="l" id="a">${a}</span><div class="pont"></div>`+
+ `<span class="l caixa" id="c">${c}</span>`+(s?`<span class="l sub" id="s">${s}</span>`:'');
+document.fonts.ready.then(()=>{
+ const fit=(el,W,max)=>{let f=200;el.style.fontSize=f+'px';el.style.display='inline-block';
+   f=Math.min(max,f*W/el.getBoundingClientRect().width);el.style.fontSize=f+'px';el.style.display='block';};
+ fit(document.querySelector(".rot"),900,52);fit(document.getElementById('a'),900,190);fit(document.getElementById('c'),900-36,190);
+ const se=document.getElementById('s'); if(se) fit(se,900,72);
+ document.body.dataset.ok=1;});
+</script></body></html>

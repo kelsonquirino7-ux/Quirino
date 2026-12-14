@@ -9,3 +9,4 @@
 - **V3 (layout fiel à referência):** `card-v3.png` (fonte `card-v3.html`), com as pessoas recortadas da v2 (`pessoas-v2.png`, recorte local sem custo).
 - Créditos Magnific: 150 × 3 rodadas (2 opções cada) + 3 (remove-bg) + 35 (segmentação SAM do recorte final) = 488.
 - Recorte final (`pessoas-real.png`): máscara SAM do Magnific (`mascara-sam-magnific.png`), certificado preenchido, borda suavizada e luz corrigida.
+- Story (1080x1920): `story-v5.html` / `story-v5.png`, mesmo recorte e cidade do card V5, sem créditos extras.

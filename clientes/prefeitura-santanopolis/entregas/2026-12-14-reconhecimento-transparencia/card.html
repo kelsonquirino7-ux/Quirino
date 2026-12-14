@@ -1,58 +1,52 @@
 <!doctype html><meta charset="utf-8"><meta name="tamanho" content="1080x1350"><link rel="stylesheet" href="../../../../ferramentas/fontes.css">
-<!-- Card: Santanópolis recebe reconhecimento em transparência pública (1080x1350).
-     Estilo blocos coloridos (ref. em referencias/). Azul do brief + vermelho só em detalhes (pedido do dono).
-     Selo 3D gerado no Magnific (selo-3d.png), recolorido para azul (selo-3d-azul.png). Sem destaque a autoridade (CF art. 37 §1º). -->
+<!-- Card feed 1080x1350 (mesmo layout do story.html): Santanópolis recebe reconhecimento em transparência pública.
+     Estilo da ref. referencias/2026-12-ref-story-escolas-renovadas.jpg, só com as cores do brief.
+     Selo 3D do Magnific recolorido (selo-3d-azul.png). Sem destaque a autoridade (CF art. 37 §1º). -->
 <style>
-:root{--azul:#002F67;--azul2:#1D4F8F;--tinta:#E7EEF8;--branco:#fff;--verm:#C8102E}
+:root{--azul:#002F67;--azul2:#1D4F8F;--tinta:#E7EEF8;--branco:#fff}
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1350px;background:var(--azul2);font-family:Inter,sans-serif;position:relative;overflow:hidden}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Inter,sans-serif;
+  background:radial-gradient(120% 70% at 50% 40%,#2a62a8 0%,var(--azul2) 45%,var(--azul) 100%)}
 .b{position:absolute}
-/* faixa de blocos no topo */
-.t1{left:0;top:0;width:230px;height:120px;background:var(--tinta)}
-.t2{left:230px;top:0;width:250px;height:120px;background:var(--azul)}
-.t3{left:480px;top:0;width:170px;height:120px;background:var(--verm);display:grid;place-items:center}
-.t3 i{width:80px;height:80px;border:5px solid #fff;border-radius:50%;display:grid;place-items:center}
-.t4{left:650px;top:0;width:260px;height:120px;background:var(--tinta)}
-.t5{left:910px;top:0;width:170px;height:290px;background:var(--azul)}
-.t6{left:910px;top:290px;width:170px;height:170px;background:var(--branco)}
-.t7{left:910px;top:460px;width:170px;height:60px;background:var(--verm)}
+/* molduras arredondadas finas */
+.m1{left:-60px;top:150px;width:1200px;height:1000px;border:3px solid rgba(255,255,255,.22);border-radius:120px}
+.m2{left:20px;top:230px;width:1040px;height:860px;border:3px solid rgba(255,255,255,.18);border-radius:100px}
+.m3{left:-200px;top:1110px;width:1480px;height:260px;border:3px solid rgba(255,255,255,.12);border-radius:140px}
+/* topo */
+.topo{left:0;top:42px;width:1080px;text-align:center;color:var(--tinta);font:700 30px "Exo 2";letter-spacing:.3em}
 /* foto */
-.foto{left:0;top:120px;width:910px;height:590px;background:url(../../fotos/eventos/2026-12-certificado-transparencia-tcm-ba.jpg) 50% 28%/cover}
-.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,47,103,0) 55%,rgba(0,47,103,.6))}
-/* arcos atrás do selo */
-.arcos{left:-116px;top:445px;width:620px;height:620px;border-radius:50%;
-  background:repeating-radial-gradient(circle,transparent 0 22px,rgba(255,255,255,.22) 22px 25px);
+.foto{left:90px;top:330px;width:900px;height:620px;border:12px solid var(--branco);border-radius:60px 60px 160px 60px;
+  background:url(../../fotos/eventos/2026-12-certificado-transparencia-tcm-ba.jpg) 50% 45%/cover;box-shadow:0 30px 60px rgba(0,20,50,.45)}
+/* titulo */
+.t1{left:60px;top:100px;width:960px;height:170px;background:var(--tinta);border-radius:48px 48px 48px 0;
+  display:grid;place-items:center;font:800 88px/1 "Exo 2";color:var(--azul);letter-spacing:-.01em;box-shadow:0 20px 40px rgba(0,20,50,.35)}
+.t2{left:170px;top:236px;width:840px;height:136px;background:var(--branco);border-radius:44px;
+  display:grid;place-items:center;font:800 80px/1 "Exo 2";color:var(--azul2);box-shadow:0 20px 40px rgba(0,20,50,.3)}
+/* balão de texto */
+.balao{left:60px;top:860px;width:600px;background:var(--branco);border-radius:44px;padding:32px 36px 34px;
+  font:400 30px/1.25 Inter;color:var(--azul);box-shadow:0 16px 36px rgba(0,20,50,.3)}
+.balao b{font-weight:600}
+.balao small{display:block;margin-top:18px;font:600 21px/1.3 Inter;color:var(--azul2);letter-spacing:.04em}
+/* selo */
+.arcos{left:610px;top:640px;width:560px;height:560px;border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 22px,rgba(255,255,255,.25) 22px 25px);
   -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
-.selo{left:14px;top:575px;width:360px;height:360px;transform:rotate(-8deg);filter:drop-shadow(0 22px 28px rgba(0,15,40,.55))}
-/* titulo em caixas */
-.kicker{left:400px;top:650px;white-space:nowrap;background:var(--branco);color:var(--azul);font:800 32px/1 "Exo 2";letter-spacing:.14em;padding:16px 24px 16px 20px;border-left:12px solid var(--verm)}
-.h{font:800 70px/1 "Exo 2";white-space:nowrap;padding:14px 26px 18px;letter-spacing:-.01em}
-.h1{left:400px;top:718px;font-size:62px;color:var(--branco);background:var(--azul);box-shadow:12px 12px 0 var(--verm)}
-.h2{left:376px;top:838px;font-size:60px;color:var(--azul);background:var(--branco);box-shadow:12px 12px 0 var(--azul)}
-/* texto */
-.sub{left:60px;top:985px;width:940px;padding-left:28px;border-left:8px solid var(--verm);color:var(--branco);font:500 31px/1.35 Inter}
-.sub b{font-weight:700}
-.pin{left:60px;top:1092px;display:flex;gap:18px;align-items:center;color:var(--branco);font:500 27px/1.25 Inter}
-.pin i{flex:none;width:60px;height:60px;border-radius:50%;background:var(--verm);display:grid;place-items:center}
-/* rodape */
-.linha{left:0;top:1196px;width:1080px;height:8px;background:var(--verm)}
-.rod{left:0;top:1204px;width:1080px;height:116px;background:var(--azul);display:flex;align-items:center;justify-content:center}
-.rod img{height:80px}
-.f1{left:0;top:1320px;width:360px;height:30px;background:var(--tinta)}
-.f2{left:360px;top:1320px;width:360px;height:30px;background:var(--verm)}
-.f3{left:720px;top:1320px;width:360px;height:30px;background:var(--branco)}
+.selo{left:670px;top:700px;width:380px;height:380px;transform:rotate(8deg);filter:drop-shadow(0 24px 30px rgba(0,15,40,.55))}
+/* logo */
+.logo{left:280px;top:1150px;width:520px;height:140px;background:var(--branco);border-radius:40px;display:grid;place-items:center;box-shadow:0 16px 36px rgba(0,20,50,.3)}
+.logo img{height:92px}
+/* faixa */
+.f1{left:0;top:1320px;width:300px;height:30px;background:var(--tinta)}
+.f2{left:300px;top:1320px;width:400px;height:30px;background:var(--branco)}
+.f3{left:700px;top:1320px;width:380px;height:30px;background:#2a62a8}
 </style>
-<div class="b t1"></div><div class="b t2"></div>
-<div class="b t3"><i><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></div>
-<div class="b t4"></div><div class="b t5"></div><div class="b t6"></div><div class="b t7"></div>
+<div class="b m1"></div><div class="b m2"></div><div class="b m3"></div>
+<div class="b topo">SANTANÓPOLIS RECEBE</div>
 <div class="b foto"></div>
+<div class="b t1">TRANSPARÊNCIA</div>
+<div class="b t2">RECONHECIDA!</div>
+<div class="b balao"><b>Santanópolis</b> recebe o <b>Certificado de Avanço em Transparência</b>, do programa Transparência em Rede.<small>TRIBUNAL DE CONTAS DOS MUNICÍPIOS DA BAHIA · TCM-BA</small></div>
 <div class="b arcos"></div>
-<div class="b kicker">SANTANÓPOLIS RECEBE</div>
-<div class="b h h1">RECONHECIMENTO</div>
-<div class="b h h2">EM TRANSPARÊNCIA</div>
 <img class="b selo" src="selo-3d-azul.png" alt="">
-<p class="b sub">Certificado de Avanço em Transparência, do programa <b>Transparência em Rede</b>.</p>
-<div class="b pin"><i><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i><span>Tribunal de Contas dos Municípios<br>do Estado da Bahia (TCM-BA)</span></div>
-<div class="b linha"></div>
-<div class="b rod"><img src="../../identidade/logo-prefeitura-branco.png" alt=""></div>
+<div class="b logo"><img src="../../identidade/logo-prefeitura-azul-transparente.png" alt=""></div>
 <div class="b f1"></div><div class="b f2"></div><div class="b f3"></div>

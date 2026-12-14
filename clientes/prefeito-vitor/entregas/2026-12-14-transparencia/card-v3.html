@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><meta name="tamanho" content="1080x1350"><link rel="stylesheet" href="../../../../ferramentas/fontes.css">
+<!-- V3 — layout fiel à ref. referencias/2026-12-ref-card-contas-aprovadas.jpg, nas cores do Vitor.
+     Pessoas: recorte (pessoas-v2.png) da imagem gerada no Magnific (magnific-v2-opcao-a.png) com o certificado real reaplicado.
+     Peça do perfil pessoal: sem brasão/logo da Prefeitura. -->
+<style>
+:root{--verde:#0AA514;--escuro:#015927;--fundo:#013A1A;--claro:#8BF08F}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff;background:var(--fundo)}
+.b{position:absolute}
+/* cidade em tela cheia (melhor ângulo: centro + bifurcação da estrada) */
+.cidade{inset:0;background:url(../../../prefeitura-santanopolis/fotos/cidade/2022-09-10-vista-aerea-santanopolis-drone.jpg) -760px 400px/2050px auto no-repeat,#2d5a2a}
+.cidade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,58,26,.15) 40%,rgba(1,58,26,.35) 100%)}
+/* forma escura em cima, com borda curva (como na referência) */
+.forma{left:0;top:0;width:1080px;height:1350px}
+/* título */
+.tit{left:70px;top:58px;width:900px}
+.tit .p{font:700 38px/1.15 Montserrat}
+.tit .g{font:900 112px/.92 Montserrat;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+.tit .c{color:rgba(139,240,143,.92);font-size:92px}
+.tit .linha{display:flex;align-items:center;gap:12px}
+.tit .linha img{width:118px;height:118px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.sub{left:70px;top:528px;font:700 28px/1.2 Montserrat}
+.regua{left:70px;top:576px;width:440px;height:14px;border-radius:10px;background:rgba(139,240,143,.55)}
+/* balão */
+.balao{left:0;top:640px;width:430px;background:var(--escuro);border-radius:0 80px 80px 0;padding:38px 36px 42px 70px;
+  font:500 29px/1.3 Montserrat;color:#E6F7E8;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.balao b{font-weight:800;color:#fff}
+/* pessoas */
+.pessoas{left:330px;top:470px;width:810px;filter:drop-shadow(-16px 10px 30px rgba(0,0,0,.45))}
+/* logo */
+.logo{left:300px;bottom:70px;background:#fff;border-radius:28px;padding:12px 22px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.logo img{height:96px;display:block}
+/* faixas */
+.f1{left:0;bottom:0;width:330px;height:26px;background:var(--escuro)}
+.f2{left:330px;bottom:0;width:420px;height:26px;background:var(--verde)}
+.f3{left:750px;bottom:0;width:330px;height:26px;background:var(--claro)}
+</style>
+<div class="b cidade"></div>
+<svg class="b forma" viewBox="0 0 1080 1350"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#037a33"/><stop offset="1" stop-color="#015927"/></linearGradient></defs>
+  <path d="M0 0H1080V420C1080 520 1000 560 900 560H560C470 560 430 600 430 680V700H0Z" fill="url(#g)"/>
+  <path d="M760 0H1080V250C1080 330 1020 360 950 360H860C800 360 760 320 760 260Z" fill="rgba(255,255,255,.05)"/></svg>
+<div class="b tit">
+  <div class="p">Santanópolis avança no</div>
+  <div class="g">Compromisso</div>
+  <div class="p">com a</div>
+  <div class="g c">Transparência</div>
+  <div class="linha"><div class="g">Pública!</div><img src="selo-3d-verde.png" alt=""></div>
+</div>
+<div class="b sub">TCM-BA · Salvador, 14/12/2026</div>
+<div class="b regua"></div>
+<div class="b balao">Município recebe o <b>Certificado de Avanço em Transparência</b>, do programa <b>Transparência em Rede</b>.</div>
+<img class="b pessoas" src="pessoas-v2.png" alt="">
+<div class="b logo"><img src="../../identidade/logo-vitor-prefeito-do-povo.png" alt=""></div>
+<div class="b f1"></div><div class="b f2"></div><div class="b f3"></div>

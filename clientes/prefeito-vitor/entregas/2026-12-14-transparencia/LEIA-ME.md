@@ -7,4 +7,5 @@
 - Brutos: `magnific-opcao-a.png`, `magnific-opcao-b.png`. Versão anterior em HTML: `card-v1.html`.
 - **V2 (pessoas mais próximas):** `card-magnific-v2.png`, da opção `magnific-v2-opcao-a.png` (certificado real reaplicado).
 - **V3 (layout fiel à referência):** `card-v3.png` (fonte `card-v3.html`), com as pessoas recortadas da v2 (`pessoas-v2.png`, recorte local sem custo).
-- Créditos Magnific: 150 × 3 rodadas (2 opções cada) + 3 (recorte) = 453.
+- Créditos Magnific: 150 × 3 rodadas (2 opções cada) + 3 (remove-bg) + 35 (segmentação SAM do recorte final) = 488.
+- Recorte final (`pessoas-real.png`): máscara SAM do Magnific (`mascara-sam-magnific.png`), certificado preenchido, borda suavizada e luz corrigida.

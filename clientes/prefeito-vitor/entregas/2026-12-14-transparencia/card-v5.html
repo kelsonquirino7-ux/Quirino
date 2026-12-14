@@ -8,7 +8,7 @@
 body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff;background:#2b4a24}
 .b{position:absolute}
 /* foto real da cidade (drone), enquadrada no centro + estrada */
-.cidade{inset:0;background:url(../../../prefeitura-santanopolis/fotos/cidade/2022-09-10-vista-aerea-santanopolis-drone.jpg) -820px 330px/2200px auto no-repeat}
+.cidade{inset:0;background:url(../../../prefeitura-santanopolis/fotos/cidade/2022-09-10-vista-aerea-santanopolis-drone.jpg) -960px 560px/2400px auto no-repeat}
 .cidade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,214,150,.10) 40%,rgba(1,58,26,.25) 100%)}
 .formas{left:0;top:0;width:1080px;height:1350px}
 /* título */
@@ -30,7 +30,7 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Mo
 /* pessoas (foto real) */
 .pessoas{left:420px;top:540px;width:720px;filter:drop-shadow(-16px 12px 28px rgba(0,0,0,.45))}
 /* logo menor */
-.logo{left:90px;bottom:60px;background:#fff;border-radius:26px;padding:10px 20px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.logo{left:50%;transform:translateX(-50%);bottom:60px;background:#fff;border-radius:26px;padding:10px 20px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
 .logo img{height:78px;display:block}
 /* faixas */
 .f1{left:0;bottom:0;width:270px;height:22px;background:var(--escuro)}
@@ -44,7 +44,7 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Mo
     <linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#015927"/><stop offset="1" stop-color="#02662b"/></linearGradient>
   </defs>
   <!-- verde vivo: topo inteiro, descendo pela esquerda e em diagonal à direita -->
-  <path d="M0 0H1080V500L690 640H120C60 640 0 690 0 760Z" fill="url(#v)"/>
+  <path d="M0 0H1080V575L690 650H120C60 640 0 690 0 760Z" fill="url(#v)"/>
   <!-- forma escura arredondada atrás do título -->
   <path d="M75 0H700V170C700 230 750 260 810 260H1080V0Z" fill="rgba(255,255,255,.06)"/>
   <path d="M75 0H640C690 0 700 60 700 120V250C700 330 640 380 560 380H240C140 380 75 320 75 230Z" fill="url(#e)"/>

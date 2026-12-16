@@ -14,10 +14,10 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
 /* papai noel */
 .noel{position:absolute;right:-40px;top:20px;width:640px;height:640px;background:url(img/papai-noel.png) center/cover;z-index:1;
   -webkit-mask-image:radial-gradient(ellipse 48% 52% at 60% 44%,#000 55%,transparent 100%)}
-.topo{position:absolute;left:56px;top:66px;z-index:2;width:600px}
+.topo{position:absolute;left:56px;top:54px;z-index:2;width:600px}
 .topo .logo{height:118px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
-.titulo{position:absolute;left:0;top:0;z-index:2;font-family:"Yeseva One";font-weight:400;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
-.validade{position:absolute;left:87px;top:470px;z-index:2;font:600 25px/1.2 "Baloo 2";white-space:nowrap}
+.titulo{position:absolute;left:87px;top:188px;width:599px;z-index:2;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.validade{position:absolute;left:87px;top:489px;z-index:2;font:600 24px/1.2 "Baloo 2";white-space:nowrap}
 /* grade: 12 produtos do mesmo tamanho */
 .grade{position:absolute;left:36px;right:36px;top:528px;bottom:62px;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:12px}
 .item{background:rgba(40,2,0,.28);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 8px 4px}
@@ -40,13 +40,8 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
   <img class="logo" src="../../identidade/logo-itamar-3d-transparente.png" alt="">
 </div>
 
-<!-- Título ajustado: tinta das letras vai de x=87 (14 px após a ponta da estrela) até x=686 (14 px antes do Papai Noel) -->
-<svg class="titulo" width="1080" height="520" viewBox="0 0 1080 520">
-  <text x="84.23" y="292.8" font-size="69.21" fill="#fff">Ofertas especiais</text>
-  <text x="84.46" y="455" font-size="63.36" fill="#fff">de</text>
-  <text x="165.57" y="461" font-size="192" fill="#7A0904">Natal</text>
-  <text x="165.57" y="455" font-size="192" fill="#FFD302">Natal</text>
-</svg>
+<!-- Título 3D gerado no Magnific (img/titulo-3d.png), tinta de x=87 (14 px após a estrela) a x=686 (14 px antes do Papai Noel) -->
+<img class="titulo" src="img/titulo-3d.png" alt="Ofertas especiais de Natal">
 <p class="validade">Ofertas válidas enquanto durarem os estoques.</p>
 
 <div class="grade">

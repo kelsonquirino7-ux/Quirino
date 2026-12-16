@@ -6,3 +6,7 @@ Produto reaproveitado entre semanas: não precisa mandar a foto de novo.
 `carne-moida.png`, `ossos-bovinos.png` e `cha-de-fora-com-osso.png` são ilustrativas (geradas por IA, trocar se o cliente mandar foto).
 `produtos/mercearia/` — 12 embalagens em PNG sem fundo (fotos enviadas pelo dono em 16/12/2026, recorte Magnific).
 `produtos/eletro/` — 6 itens de eletro/utilidades em PNG sem fundo (fotos enviadas pelo dono em 16/12/2026, recorte Magnific).
+
+## produtos/acougue/
+Cortes de carne recortados no Magnific (PNG sem fundo); fotos originais enviadas pelo dono em `originais/`.
+acem-com-osso, peito-com-osso, costela, musculo, cruz-machado-com-osso, contra-file.

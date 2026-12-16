@@ -12,14 +12,14 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
 /* estrelas */
 .estrela{position:absolute;z-index:4;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 /* papai noel */
-.noel{position:absolute;right:-40px;top:20px;width:640px;height:640px;background:url(img/papai-noel.png) center/cover;z-index:1;
+.noel{position:absolute;right:-40px;top:0;width:560px;height:560px;background:url(img/papai-noel.png) center/cover;z-index:1;
   -webkit-mask-image:radial-gradient(ellipse 48% 52% at 60% 44%,#000 55%,transparent 100%)}
 .topo{position:absolute;left:56px;top:54px;z-index:2;width:600px}
 .topo .logo{height:118px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
-.titulo{position:absolute;left:87px;top:188px;width:599px;z-index:2;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
-.validade{position:absolute;left:87px;top:489px;z-index:2;font:600 24px/1.2 "Baloo 2";white-space:nowrap}
+.titulo{position:absolute;left:87px;top:66px;width:647px;z-index:2;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.validade{position:absolute;left:87px;top:392px;z-index:2;font:600 24px/1.2 "Baloo 2";white-space:nowrap}
 /* grade: 12 produtos do mesmo tamanho */
-.grade{position:absolute;left:36px;right:36px;top:528px;bottom:62px;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:12px}
+.grade{position:absolute;left:36px;right:36px;top:436px;bottom:150px;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:12px}
 .item{background:rgba(40,2,0,.28);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 8px 4px}
 .foto{width:100%;flex:1;background:center bottom no-repeat;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 .linha{display:flex;align-items:center;justify-content:center;gap:8px;height:66px;margin-top:4px}
@@ -30,17 +30,15 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
 .preco .dir{display:flex;flex-direction:column;align-items:flex-start;margin-left:2px}
 .preco .cent{font-size:34px;line-height:1;margin-top:3px}
 .preco .un{font-size:18px;line-height:1;color:#fff;text-shadow:none}
-.rodape{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:2;font:600 22px/1.2 "Baloo 2"}
+.rodape{position:absolute;left:0;right:0;bottom:12px;text-align:center;z-index:2;font:600 18px/1.2 "Baloo 2"}
+.logo-rodape{position:absolute;left:50%;bottom:42px;height:100px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
 </style>
 
 <div class="luzes"><div class="fio"></div></div>
 <div class="noel"></div>
 
-<div class="topo">
-  <img class="logo" src="../../identidade/logo-itamar-3d-transparente.png" alt="">
-</div>
 
-<!-- Título 3D gerado no Magnific (img/titulo-3d.png), tinta de x=87 (14 px após a estrela) a x=686 (14 px antes do Papai Noel) -->
+<!-- Título 3D gerado no Magnific (img/titulo-3d.png), tinta de x=87 (14 px após a estrela) a x=734 (14 px antes do Papai Noel) -->
 <img class="titulo" src="img/titulo-3d.png" alt="Ofertas especiais de Natal">
 <p class="validade">Ofertas válidas enquanto durarem os estoques.</p>
 
@@ -59,6 +57,7 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
   <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/agua-sanitaria-clorito-1l.png);background-size:30.1px 98.0px"></div><div class="linha"><div class="desc">Água sanitária Clorito 1 L</div><div class="preco"><span class="rs">R$</span><span class="int">1</span><span class="dir"><span class="cent">,79</span><span class="un">UND</span></span></div></div></div>
 </div>
 
+<img class="logo-rodape" src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
 <div class="rodape">Imagens meramente ilustrativas.</div>
 
 <script>
@@ -66,7 +65,7 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
 const star=(x,y,s,r)=>{const d=document.createElement('div');d.className='estrela';d.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${r}deg)`;
 d.innerHTML=`<svg viewBox="0 0 100 100" width="${s}" height="${s}"><defs><linearGradient id="g${x}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".45" stop-color="#F2B630"/><stop offset="1" stop-color="#A9670E"/></linearGradient></defs>
 <polygon points="50,4 62,37 97,38 69,59 79,93 50,73 21,93 31,59 3,38 38,37" fill="url(#g${x})"/><polygon points="50,4 50,73 21,93 31,59 3,38 38,37" fill="rgba(255,255,255,.18)"/></svg>`;document.body.appendChild(d)};
-star(-30,230,110,-12);star(470,40,86,14);star(1000,38,60,6);
+star(-30,230,110,-12);star(345,1232,58,-12);star(677,1232,58,12);star(1000,38,60,6);
 // luzinhas
 const L=document.querySelector('.luzes');for(let i=0;i<14;i++){const x=20+i*78,t=Math.sin(i/13*Math.PI)*38+6;const b=document.createElement('i');b.style.left=x+'px';b.style.top=t+'px';L.appendChild(b)}
 </script>

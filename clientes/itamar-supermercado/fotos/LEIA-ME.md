@@ -9,4 +9,4 @@ Produto reaproveitado entre semanas: não precisa mandar a foto de novo.
 
 ## produtos/acougue/
 Cortes de carne recortados no Magnific (PNG sem fundo); fotos originais enviadas pelo dono em `originais/`.
-acem-com-osso, peito-com-osso, costela, musculo, cruz-machado-com-osso, contra-file.
+acem-com-osso, peito-com-osso, costela, musculo, cruz-machado-com-osso (na tábua, refeita no Magnific; a versão sem tábua é cruz-machado-com-osso-sem-tabua), contra-file.

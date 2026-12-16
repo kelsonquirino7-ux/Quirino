@@ -7,12 +7,10 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
   background:#B5100A url(img/fundo-pinheiros.png) center/1080px 1350px no-repeat}
 .estrela{position:absolute;z-index:4;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 .logo{position:absolute;left:50%;bottom:18px;height:108px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
-.titulo{position:absolute;left:34px;top:70px;width:560px;z-index:2;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
-.chamada{position:absolute;left:44px;top:360px;z-index:2;font:700 30px/1.1 "Baloo 2";text-shadow:0 2px 6px rgba(0,0,0,.45)}
-.chamada b{color:var(--amarelo);font-weight:800}
-.boi{position:absolute;right:-6px;top:58px;height:600px;z-index:1;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));
+.titulo{position:absolute;left:40px;top:66px;width:590px;z-index:2;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.boi{position:absolute;right:-6px;top:40px;height:560px;z-index:1;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%),linear-gradient(to bottom,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%),linear-gradient(to bottom,#000 82%,transparent 100%);mask-composite:intersect}
-.grade{position:absolute;left:30px;right:30px;top:590px;bottom:140px;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:18px 14px}
+.grade{position:absolute;left:40px;right:34px;top:520px;bottom:140px;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:18px 14px}
 .item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .foto{width:100%;flex:1;background:center bottom no-repeat;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
 .tag{margin-top:8px;width:94%;background:var(--caixa);border:3px solid var(--amarelo);border-radius:16px;padding:6px 10px 4px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35)}
@@ -21,27 +19,26 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
 .tag .p small{font-size:24px;margin-right:4px}
 .tag .p em{font-style:normal;font-size:34px}
 .tag .p b{font-size:22px;margin-left:4px;color:#fff}
-.validade{position:absolute;left:44px;top:446px;z-index:2;white-space:nowrap;font:600 22px/1 "Baloo 2";text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.validade{position:absolute;left:6px;top:330px;z-index:2;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg);font:600 20px/1 "Baloo 2";text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .aviso{position:absolute;right:10px;top:620px;z-index:2;font:600 15px/1 "Baloo 2";writing-mode:vertical-rl;transform:rotate(180deg);opacity:.9}
 </style>
 
 <img class="logo" src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
 <img class="titulo" src="../2026-12-16-ofertas-natal/img/titulo-3d.png" alt="Ofertas especiais de Natal">
-<p class="chamada">Os melhores cortes<br>para a sua <b>ceia</b>!</p>
 <img class="boi" src="img/boi-natal.png" alt="">
 
 <div class="grade">
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/acem-com-osso.png);background-size:303px 176px"></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/acem-com-osso.png);background-size:342px 199px"></div>
     <div class="tag"><span class="n">Acém com osso</span><span class="p"><small>R$</small>29<em>,90</em><b>kg</b></span></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/peito-com-osso.png);background-size:299px 178px"></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/peito-com-osso.png);background-size:338px 201px"></div>
     <div class="tag"><span class="n">Peito com osso</span><span class="p"><small>R$</small>29<em>,90</em><b>kg</b></span></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/costela.png);background-size:290px 184px"></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/costela.png);background-size:328px 208px"></div>
     <div class="tag"><span class="n">Costela</span><span class="p"><small>R$</small>29<em>,90</em><b>kg</b></span></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/musculo.png);background-size:299px 178px"></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/musculo.png);background-size:338px 201px"></div>
     <div class="tag"><span class="n">Músculo</span><span class="p"><small>R$</small>29<em>,90</em><b>kg</b></span></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/cruz-machado-com-osso.png);background-size:318px 110px"></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/cruz-machado-com-osso.png);background-size:359px 124px"></div>
     <div class="tag"><span class="n">Cruz machado com osso</span><span class="p"><small>R$</small>32<em>,90</em><b>kg</b></span></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/contra-file.png);background-size:298px 179px"></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/acougue/contra-file.png);background-size:337px 202px"></div>
     <div class="tag"><span class="n">Contra filé</span><span class="p"><small>R$</small>49<em>,90</em><b>kg</b></span></div></div>
 </div>
 
@@ -52,6 +49,6 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
 const star=(x,y,s,r)=>{const d=document.createElement('div');d.className='estrela';d.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${r}deg)`;
 d.innerHTML=`<svg viewBox="0 0 100 100" width="${s}" height="${s}"><defs><linearGradient id="g${x}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".45" stop-color="#F2B630"/><stop offset="1" stop-color="#A9670E"/></linearGradient></defs>
 <polygon points="50,4 62,37 97,38 69,59 79,93 50,73 21,93 31,59 3,38 38,37" fill="url(#g${x})"/><polygon points="50,4 50,73 21,93 31,59 3,38 38,37" fill="rgba(255,255,255,.18)"/></svg>`;document.body.appendChild(d)};
-star(596,40,56,14);star(-26,520,90,-12);
+
 bk.forEach(([x,y,s])=>{const b=document.createElement('div');b.className='bokeh';b.style.cssText=`left:${x-s}px;top:${y-s}px;width:${2*s}px;height:${2*s}px`;document.body.prepend(b)});
 </script>

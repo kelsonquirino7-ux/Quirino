@@ -4,3 +4,4 @@
 Produto reaproveitado entre semanas: não precisa mandar a foto de novo.
 `produtos/acougue/` — 38 cortes do açougue em PNG sem fundo. 35 vieram do vídeo de TV original do cliente;
 `carne-moida.png`, `ossos-bovinos.png` e `cha-de-fora-com-osso.png` são ilustrativas (geradas por IA, trocar se o cliente mandar foto).
+`produtos/mercearia/` — 12 embalagens em PNG sem fundo (fotos enviadas pelo dono em 16/12/2026, recorte Magnific).

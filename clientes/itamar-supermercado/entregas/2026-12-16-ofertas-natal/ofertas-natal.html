@@ -30,8 +30,8 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
 .preco .dir{display:flex;flex-direction:column;align-items:flex-start;margin-left:2px}
 .preco .cent{font-size:34px;line-height:1;margin-top:3px}
 .preco .un{font-size:18px;line-height:1;color:#fff;text-shadow:none}
-.rodape{position:absolute;left:0;right:0;bottom:12px;text-align:center;z-index:2;font:600 18px/1.2 "Baloo 2"}
-.logo-rodape{position:absolute;left:50%;bottom:42px;height:100px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.rodape{position:absolute;right:10px;bottom:24px;z-index:2;font:600 15px/1 "Baloo 2";writing-mode:vertical-rl;transform:rotate(180deg);opacity:.9}
+.logo-rodape{position:absolute;left:50%;bottom:22px;height:110px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
 </style>
 
 <div class="luzes"><div class="fio"></div></div>
@@ -58,14 +58,14 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
 </div>
 
 <img class="logo-rodape" src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
-<div class="rodape">Imagens meramente ilustrativas.</div>
+<div class="rodape">Imagem meramente ilustrativa.</div>
 
 <script>
 // estrela dourada (SVG)
 const star=(x,y,s,r)=>{const d=document.createElement('div');d.className='estrela';d.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${r}deg)`;
 d.innerHTML=`<svg viewBox="0 0 100 100" width="${s}" height="${s}"><defs><linearGradient id="g${x}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".45" stop-color="#F2B630"/><stop offset="1" stop-color="#A9670E"/></linearGradient></defs>
 <polygon points="50,4 62,37 97,38 69,59 79,93 50,73 21,93 31,59 3,38 38,37" fill="url(#g${x})"/><polygon points="50,4 50,73 21,93 31,59 3,38 38,37" fill="rgba(255,255,255,.18)"/></svg>`;document.body.appendChild(d)};
-star(-30,230,110,-12);star(345,1232,58,-12);star(677,1232,58,12);star(1000,38,60,6);
+star(-30,230,110,-12);star(338,1240,60,-12);star(682,1240,60,12);
 // luzinhas
 const L=document.querySelector('.luzes');for(let i=0;i<14;i++){const x=20+i*78,t=Math.sin(i/13*Math.PI)*38+6;const b=document.createElement('i');b.style.left=x+'px';b.style.top=t+'px';L.appendChild(b)}
 </script>

@@ -16,19 +16,15 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
   -webkit-mask-image:radial-gradient(ellipse 48% 52% at 60% 44%,#000 55%,transparent 100%)}
 .topo{position:absolute;left:56px;top:66px;z-index:2;width:600px}
 .topo .logo{height:118px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
-.titulo{margin-top:6px;line-height:.86}
-.titulo .l1{display:block;font:800 82px/0.86 "Baloo 2";text-shadow:0 5px 14px rgba(0,0,0,.4)}
-.titulo .l2{display:flex;align-items:flex-end;gap:10px}
-.titulo .de{font:800 50px/1 "Baloo 2";margin-bottom:22px}
-.titulo .natal{font:800 150px/0.86 "Baloo 2";color:var(--amarelo);text-shadow:0 6px 0 #7A0904,0 10px 22px rgba(0,0,0,.45)}
-.validade{margin-top:10px;font:600 25px/1.2 "Baloo 2";white-space:nowrap}
+.titulo{position:absolute;left:0;top:0;z-index:2;font-family:"Baloo 2";font-weight:800;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.validade{position:absolute;left:87px;top:470px;z-index:2;font:600 25px/1.2 "Baloo 2";white-space:nowrap}
 /* faixa de destaques */
 .faixa{position:absolute;left:40px;right:40px;top:540px;height:280px;background:var(--faixa);border-radius:30px;z-index:2;
   box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.18);display:grid;grid-template-columns:repeat(3,1fr);padding:0 18px 18px}
 .faixa .item .foto{height:215px;margin-top:-60px}
-.grade{position:absolute;left:40px;right:40px;top:832px;height:408px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);row-gap:0}
+.grade{position:absolute;left:40px;right:40px;top:828px;height:432px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);row-gap:0}
 .item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.foto{width:100%;height:84px;background:center bottom/contain no-repeat;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));display:grid;place-items:center}
+.foto{width:100%;height:92px;background:center bottom no-repeat;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));display:grid;place-items:center}
 .foto.vazio{width:62%;border:3px dashed rgba(255,211,2,.55);border-radius:16px;font:600 20px "Baloo 2";color:rgba(255,255,255,.7);filter:none}
 .foto.vazio::after{content:"[FOTO]"}
 .linha{display:flex;align-items:center;gap:10px;margin-top:2px;height:52px}
@@ -51,26 +47,33 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:"B
 
 <div class="topo">
   <img class="logo" src="../../identidade/logo-itamar-3d-transparente.png" alt="">
-  <div class="titulo"><span class="l1">Ofertas especiais</span><span class="l2"><span class="de">de</span><span class="natal">Natal</span></span></div>
-  <p class="validade">Ofertas válidas enquanto durarem os estoques.</p>
 </div>
 
+<!-- Título ajustado: tinta das letras vai de x=87 (14 px após a ponta da estrela) até x=686 (14 px antes do Papai Noel) -->
+<svg class="titulo" width="1080" height="520" viewBox="0 0 1080 520">
+  <text x="84.73" y="278.6" font-size="75.67" fill="#fff">Ofertas especiais</text>
+  <text x="84.85" y="455" font-size="71.78" fill="#fff">de</text>
+  <text x="165.18" y="461" font-size="217.5" fill="#7A0904">Natal</text>
+  <text x="165.18" y="455" font-size="217.5" fill="#FFD302">Natal</text>
+</svg>
+<p class="validade">Ofertas válidas enquanto durarem os estoques.</p>
+
 <div class="faixa">
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/file-peito-cancao-1kg.png)"></div><div class="linha"><div class="desc">Filé de peito Canção 1 kg</div><div class="preco"><span class="rs">R$</span><span class="int">19</span><span class="dir"><span class="cent">,89</span><span class="un">UND</span></span></div></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/queijo-mussarela-dafazenda.png)"></div><div class="linha"><div class="desc">Queijo mussarela da fazenda</div><div class="preco"><span class="rs">R$</span><span class="int">44</span><span class="dir"><span class="cent">,90</span><span class="un">KG</span></span></div></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/charque-gma-traseiro.png)"></div><div class="linha"><div class="desc">Charque GMA traseiro</div><div class="preco"><span class="rs">R$</span><span class="int">39</span><span class="dir"><span class="cent">,90</span><span class="un">KG</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/file-peito-cancao-1kg.png);background-size:182.0px 196px"></div><div class="linha"><div class="desc">Filé de peito Canção 1 kg</div><div class="preco"><span class="rs">R$</span><span class="int">19</span><span class="dir"><span class="cent">,89</span><span class="un">UND</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/queijo-mussarela-dafazenda.png);background-size:247.6px 161.6px"></div><div class="linha"><div class="desc">Queijo mussarela da fazenda</div><div class="preco"><span class="rs">R$</span><span class="int">44</span><span class="dir"><span class="cent">,90</span><span class="un">KG</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/charque-gma-traseiro.png);background-size:250.1px 159.9px"></div><div class="linha"><div class="desc">Charque GMA traseiro</div><div class="preco"><span class="rs">R$</span><span class="int">39</span><span class="dir"><span class="cent">,90</span><span class="un">KG</span></span></div></div></div>
 </div>
 
 <div class="grade">
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/hamburguer-jundiai-36und.png)"></div><div class="linha"><div class="desc">Hambúrguer Jundiaí 36 und</div><div class="preco"><span class="rs">R$</span><span class="int">23</span><span class="dir"><span class="cent">,90</span><span class="un">UND</span></span></div></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/molho-tomate-pomodoro-cica-300g.png)"></div><div class="linha"><div class="desc">Molho de tomate Pomodoro</div><div class="preco"><span class="rs">R$</span><span class="int">1</span><span class="dir"><span class="cent">,09</span><span class="un">UND</span></span></div></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/espaguete-lili-400g.png)"></div><div class="linha"><div class="desc">Macarrão espaguete Lili</div><div class="preco"><span class="rs">R$</span><span class="int">1</span><span class="dir"><span class="cent">,99</span><span class="un">UND</span></span></div></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/bombom-garoto-220g.png)"></div><div class="linha"><div class="desc">Bombom Garoto</div><div class="preco"><span class="rs">R$</span><span class="int">9</span><span class="dir"><span class="cent">,99</span><span class="un">UND</span></span></div></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/cafe-uniao-tradicional.png)"></div><div class="linha"><div class="desc">Café a vácuo União</div><div class="preco"><span class="rs">R$</span><span class="int">10</span><span class="dir"><span class="cent">,89</span><span class="un">UND</span></span></div></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/flocao-milho-gota-400g.png)"></div><div class="linha"><div class="desc">Flocão de milho Gota</div><div class="preco"><span class="rs">R$</span><span class="int">1</span><span class="dir"><span class="cent">,19</span><span class="un">UND</span></span></div></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/cream-cracker-pilar-400g.png)"></div><div class="linha"><div class="desc">Biscoito cream cracker Pilar</div><div class="preco"><span class="rs">R$</span><span class="int">4</span><span class="dir"><span class="cent">,79</span><span class="un">UND</span></span></div></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/ovos-extra-grande-30und.png)"></div><div class="linha"><div class="desc">Ovos extra grande 30 und</div><div class="preco"><span class="rs">R$</span><span class="int">16</span><span class="dir"><span class="cent">,89</span><span class="un">UND</span></span></div></div></div>
-  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/agua-sanitaria-clorito-1l.png)"></div><div class="linha"><div class="desc">Água sanitária Clorito 1 L</div><div class="preco"><span class="rs">R$</span><span class="int">1</span><span class="dir"><span class="cent">,79</span><span class="un">UND</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/hamburguer-jundiai-36und.png);background-size:98.0px 66.3px"></div><div class="linha"><div class="desc">Hambúrguer Jundiaí 36 und</div><div class="preco"><span class="rs">R$</span><span class="int">23</span><span class="dir"><span class="cent">,90</span><span class="un">UND</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/molho-tomate-pomodoro-cica-300g.png);background-size:57.7px 92px"></div><div class="linha"><div class="desc">Molho de tomate Pomodoro</div><div class="preco"><span class="rs">R$</span><span class="int">1</span><span class="dir"><span class="cent">,09</span><span class="un">UND</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/espaguete-lili-400g.png);background-size:124.6px 52.2px"></div><div class="linha"><div class="desc">Macarrão espaguete Lili</div><div class="preco"><span class="rs">R$</span><span class="int">1</span><span class="dir"><span class="cent">,99</span><span class="un">UND</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/bombom-garoto-220g.png);background-size:114.7px 56.7px"></div><div class="linha"><div class="desc">Bombom Garoto</div><div class="preco"><span class="rs">R$</span><span class="int">9</span><span class="dir"><span class="cent">,99</span><span class="un">UND</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/cafe-uniao-tradicional.png);background-size:45.6px 92px"></div><div class="linha"><div class="desc">Café a vácuo União</div><div class="preco"><span class="rs">R$</span><span class="int">10</span><span class="dir"><span class="cent">,89</span><span class="un">UND</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/flocao-milho-gota-400g.png);background-size:71.3px 91.1px"></div><div class="linha"><div class="desc">Flocão de milho Gota</div><div class="preco"><span class="rs">R$</span><span class="int">1</span><span class="dir"><span class="cent">,19</span><span class="un">UND</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/cream-cracker-pilar-400g.png);background-size:62.5px 92px"></div><div class="linha"><div class="desc">Biscoito cream cracker Pilar</div><div class="preco"><span class="rs">R$</span><span class="int">4</span><span class="dir"><span class="cent">,79</span><span class="un">UND</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/ovos-extra-grande-30und.png);background-size:95.7px 67.9px"></div><div class="linha"><div class="desc">Ovos extra grande 30 und</div><div class="preco"><span class="rs">R$</span><span class="int">16</span><span class="dir"><span class="cent">,89</span><span class="un">UND</span></span></div></div></div>
+  <div class="item"><div class="foto" style="background-image:url(../../fotos/produtos/mercearia/agua-sanitaria-clorito-1l.png);background-size:28.3px 92px"></div><div class="linha"><div class="desc">Água sanitária Clorito 1 L</div><div class="preco"><span class="rs">R$</span><span class="int">1</span><span class="dir"><span class="cent">,79</span><span class="un">UND</span></span></div></div></div>
 </div>
 
 <div class="rodape">Imagens meramente ilustrativas.<b>@itamarsupermercado</b></div>

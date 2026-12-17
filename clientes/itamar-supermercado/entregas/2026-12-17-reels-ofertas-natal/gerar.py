@@ -12,7 +12,7 @@ from PIL import ImageFont
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[3]
 FONTE = RAIZ / "ferramentas/fontes/ttf/anton-regular.ttf"
-VINHETA = RAIZ / "clientes/itamar-supermercado/modelos/vinheta-9x16.png"
+VINHETA = AQUI / "vinheta-sem-arroba.png"
 W, H = 1080, 1920
 VH = 1000                    # altura do vídeo principal (ampliado 1,39x com lanczos)
 VY = 430                     # topo do vídeo principal

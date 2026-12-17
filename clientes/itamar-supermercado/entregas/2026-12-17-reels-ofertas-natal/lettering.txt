@@ -1,0 +1,10 @@
+# início-fim | linha 1 | linha 2 | emoji esquerda | emoji direita  (códigos Noto Animated Emoji)
+3.55-6.0   | HOJE É NA BASE   | DO IMPROVISO!     | 1f60e | 1f64c
+7.55-10.2  | NA CONTRAMÃO     | DA ECONOMIA!      | 1f631 | 1f4a5
+10.7-13.4  | MUITAS           | OFERTAS!          | 1f929 | 1f525
+13.45-15.8 | NOVIDADES        | DE NATAL!         | 1f389 | 2728
+17.85-19.3 | NOVIDADE NO      | AÇOUGUE!          | 1f440 | 1f525
+19.3-21.7  | VAMOS BAIXAR O   | PREÇO DA CARNE!   | 1f911 | 1f4af
+23.1-24.9  | NATAL TEM QUE    | TER CHURRASCO!    | 1f924 | 1f525
+25.9-28.0  | ITAMAR           | SUPERMERCADO      | 1f6d2 | 1f44f
+28.0-30.9  | HOJE DE NOITE    | SAEM AS OFERTAS!  | 1f6a8 | 1f440

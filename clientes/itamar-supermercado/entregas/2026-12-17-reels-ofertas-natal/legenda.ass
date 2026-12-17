@@ -1,0 +1,122 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Legenda,Anton,150,&H00FFFFFF&,&H00FFFFFF&,&H001E29FF&,&H60010E28&,0,0,0,0,100,100,1,0,1,11,6,5,0,0,0,1
+Style: L1,Anton,190,&H001E29FF&,&H001E29FF&,&H00FFFFFF&,&H40010E28&,0,0,0,0,100,100,1,0,1,10,10,5,0,0,0,1
+Style: L2,Anton,260,&H0002D3FF&,&H0002D3FF&,&H00010E28&,&H40010E28&,0,0,0,0,100,100,1,0,1,12,12,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 5,0:00:00.80,0:00:01.28,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}EEEI{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:01.28,0:00:01.48,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}BOM{\1c&H00FFFFFF&} DIA
+Dialogue: 5,0:00:01.48,0:00:01.82,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}BOM {\1c&H0002D3FF&}DIA{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:01.82,0:00:02.02,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}BOA{\1c&H00FFFFFF&} TARDE
+Dialogue: 5,0:00:02.02,0:00:02.48,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}BOA {\1c&H0002D3FF&}TARDE{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:02.48,0:00:02.60,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}BOA{\1c&H00FFFFFF&} NOITE
+Dialogue: 5,0:00:02.60,0:00:03.24,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}BOA {\1c&H0002D3FF&}NOITE{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:03.24,0:00:03.58,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VIU?{\1c&H00FFFFFF&}
+Dialogue: 7,0:00:03.55,0:00:06.00,L1,,0,0,0,,{\an5\pos(540,115)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx110.00000000000001\fscy110.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}HOJE É NA BASE
+Dialogue: 5,0:00:03.58,0:00:03.68,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}HOJE{\1c&H00FFFFFF&} É NA
+Dialogue: 7,0:00:03.67,0:00:06.00,L2,,0,0,0,,{\an5\pos(540,295)\frz3\fscx38.800000000000004\fscy38.800000000000004\t(0,150,\fscx108.64000000000001\fscy108.64000000000001)\t(150,230,\fscx97\fscy97)\fad(0,150)}DO IMPROVISO!
+Dialogue: 5,0:00:03.68,0:00:03.82,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}HOJE {\1c&H0002D3FF&}É{\1c&H00FFFFFF&} NA
+Dialogue: 5,0:00:03.82,0:00:03.94,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}HOJE É {\1c&H0002D3FF&}NA{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:03.94,0:00:04.16,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}BASE{\1c&H00FFFFFF&} DO IMPROVISO!
+Dialogue: 5,0:00:04.16,0:00:04.46,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}BASE {\1c&H0002D3FF&}DO{\1c&H00FFFFFF&} IMPROVISO!
+Dialogue: 5,0:00:04.46,0:00:06.07,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}BASE DO {\1c&H0002D3FF&}IMPROVISO!{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:06.24,0:00:06.52,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}PASSANDO{\1c&H00FFFFFF&} PARA AVISAR
+Dialogue: 5,0:00:06.52,0:00:06.72,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}PASSANDO {\1c&H0002D3FF&}PARA{\1c&H00FFFFFF&} AVISAR
+Dialogue: 5,0:00:06.72,0:00:07.02,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}PASSANDO PARA {\1c&H0002D3FF&}AVISAR{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:07.02,0:00:07.20,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}PARA{\1c&H00FFFFFF&} VOCÊS QUE
+Dialogue: 5,0:00:07.20,0:00:07.54,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}PARA {\1c&H0002D3FF&}VOCÊS{\1c&H00FFFFFF&} QUE
+Dialogue: 5,0:00:07.54,0:00:07.68,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}PARA VOCÊS {\1c&H0002D3FF&}QUE{\1c&H00FFFFFF&}
+Dialogue: 7,0:00:07.55,0:00:10.20,L1,,0,0,0,,{\an5\pos(540,115)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx110.00000000000001\fscy110.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}NA CONTRAMÃO
+Dialogue: 7,0:00:07.67,0:00:10.20,L2,,0,0,0,,{\an5\pos(540,295)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx112.00000000000001\fscy112.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}DA ECONOMIA!
+Dialogue: 5,0:00:07.68,0:00:07.94,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}NÓS{\1c&H00FFFFFF&} ESTAMOS NA
+Dialogue: 5,0:00:07.94,0:00:08.28,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}NÓS {\1c&H0002D3FF&}ESTAMOS{\1c&H00FFFFFF&} NA
+Dialogue: 5,0:00:08.28,0:00:08.66,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}NÓS ESTAMOS {\1c&H0002D3FF&}NA{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:08.66,0:00:09.08,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}CONTRAMÃO{\1c&H00FFFFFF&} DA ECONOMIA
+Dialogue: 5,0:00:09.08,0:00:09.24,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}CONTRAMÃO {\1c&H0002D3FF&}DA{\1c&H00FFFFFF&} ECONOMIA
+Dialogue: 5,0:00:09.24,0:00:09.90,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}CONTRAMÃO DA {\1c&H0002D3FF&}ECONOMIA{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:09.90,0:00:10.21,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VIU?{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:10.26,0:00:10.36,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}E{\1c&H00FFFFFF&} HOJE EU
+Dialogue: 5,0:00:10.36,0:00:10.50,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}E {\1c&H0002D3FF&}HOJE{\1c&H00FFFFFF&} EU
+Dialogue: 5,0:00:10.50,0:00:10.62,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}E HOJE {\1c&H0002D3FF&}EU{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:10.62,0:00:10.72,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VOU{\1c&H00FFFFFF&} SOLTAR MUITAS
+Dialogue: 7,0:00:10.70,0:00:13.40,L1,,0,0,0,,{\an5\pos(540,115)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx110.00000000000001\fscy110.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}MUITAS
+Dialogue: 5,0:00:10.72,0:00:11.20,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}VOU {\1c&H0002D3FF&}SOLTAR{\1c&H00FFFFFF&} MUITAS
+Dialogue: 7,0:00:10.82,0:00:13.40,L2,,0,0,0,,{\an5\pos(540,295)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx112.00000000000001\fscy112.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}OFERTAS!
+Dialogue: 5,0:00:11.20,0:00:11.86,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}VOU SOLTAR {\1c&H0002D3FF&}MUITAS{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:11.86,0:00:12.42,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}OFERTAS{\1c&H00FFFFFF&} PARA VOCÊS
+Dialogue: 5,0:00:12.42,0:00:12.64,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}OFERTAS {\1c&H0002D3FF&}PARA{\1c&H00FFFFFF&} VOCÊS
+Dialogue: 5,0:00:12.64,0:00:13.48,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}OFERTAS PARA {\1c&H0002D3FF&}VOCÊS{\1c&H00FFFFFF&}
+Dialogue: 7,0:00:13.45,0:00:15.80,L1,,0,0,0,,{\an5\pos(540,115)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx110.00000000000001\fscy110.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}NOVIDADES
+Dialogue: 5,0:00:13.48,0:00:13.56,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}MUITA{\1c&H00FFFFFF&} NOVIDADE DE
+Dialogue: 5,0:00:13.56,0:00:14.22,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}MUITA {\1c&H0002D3FF&}NOVIDADE{\1c&H00FFFFFF&} DE
+Dialogue: 7,0:00:13.57,0:00:15.80,L2,,0,0,0,,{\an5\pos(540,295)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx112.00000000000001\fscy112.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}DE NATAL!
+Dialogue: 5,0:00:14.22,0:00:14.48,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}MUITA NOVIDADE {\1c&H0002D3FF&}DE{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:14.48,0:00:15.34,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}NATAL{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:15.34,0:00:15.77,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VIU?{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:15.88,0:00:16.14,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}CHEGA{\1c&H00FFFFFF&} PARA CÁ
+Dialogue: 5,0:00:16.14,0:00:16.36,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}CHEGA {\1c&H0002D3FF&}PARA{\1c&H00FFFFFF&} CÁ
+Dialogue: 5,0:00:16.36,0:00:16.72,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}CHEGA PARA {\1c&H0002D3FF&}CÁ{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:16.72,0:00:17.02,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}ITAMAR{\1c&H00FFFFFF&} SUPERMERCADO
+Dialogue: 5,0:00:17.02,0:00:17.90,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}ITAMAR {\1c&H0002D3FF&}SUPERMERCADO{\1c&H00FFFFFF&}
+Dialogue: 7,0:00:17.85,0:00:19.30,L1,,0,0,0,,{\an5\pos(540,115)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx110.00000000000001\fscy110.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}NOVIDADE NO
+Dialogue: 5,0:00:17.90,0:00:18.46,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}NOVIDADE{\1c&H00FFFFFF&} NO AÇOUGUE
+Dialogue: 7,0:00:17.97,0:00:19.30,L2,,0,0,0,,{\an5\pos(540,295)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx112.00000000000001\fscy112.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}AÇOUGUE!
+Dialogue: 5,0:00:18.46,0:00:18.70,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}NOVIDADE {\1c&H0002D3FF&}NO{\1c&H00FFFFFF&} AÇOUGUE
+Dialogue: 5,0:00:18.70,0:00:19.34,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}NOVIDADE NO {\1c&H0002D3FF&}AÇOUGUE{\1c&H00FFFFFF&}
+Dialogue: 7,0:00:19.30,0:00:21.70,L1,,0,0,0,,{\an5\pos(540,115)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx110.00000000000001\fscy110.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}VAMOS BAIXAR O
+Dialogue: 5,0:00:19.34,0:00:19.58,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VAMOS{\1c&H00FFFFFF&} BAIXAR O
+Dialogue: 7,0:00:19.42,0:00:21.70,L2,,0,0,0,,{\an5\pos(540,295)\frz3\fscx33.6\fscy33.6\t(0,150,\fscx94.08000000000001\fscy94.08000000000001)\t(150,230,\fscx84\fscy84)\fad(0,150)}PREÇO DA CARNE!
+Dialogue: 5,0:00:19.58,0:00:20.12,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}VAMOS {\1c&H0002D3FF&}BAIXAR{\1c&H00FFFFFF&} O
+Dialogue: 5,0:00:20.12,0:00:20.28,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}VAMOS BAIXAR {\1c&H0002D3FF&}O{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:20.28,0:00:20.42,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}PREÇO{\1c&H00FFFFFF&} DE CARNE
+Dialogue: 5,0:00:20.42,0:00:20.78,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}PREÇO {\1c&H0002D3FF&}DE{\1c&H00FFFFFF&} CARNE
+Dialogue: 5,0:00:20.78,0:00:21.24,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}PREÇO DE {\1c&H0002D3FF&}CARNE{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:21.24,0:00:21.65,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VIU?{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:21.76,0:00:22.00,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VAMOS{\1c&H00FFFFFF&} BAIXAR O
+Dialogue: 5,0:00:22.00,0:00:22.50,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}VAMOS {\1c&H0002D3FF&}BAIXAR{\1c&H00FFFFFF&} O
+Dialogue: 5,0:00:22.50,0:00:22.64,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}VAMOS BAIXAR {\1c&H0002D3FF&}O{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:22.64,0:00:22.76,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}PREÇO{\1c&H00FFFFFF&} DE CARNE
+Dialogue: 5,0:00:22.76,0:00:22.96,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}PREÇO {\1c&H0002D3FF&}DE{\1c&H00FFFFFF&} CARNE
+Dialogue: 5,0:00:22.96,0:00:23.12,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}PREÇO DE {\1c&H0002D3FF&}CARNE{\1c&H00FFFFFF&}
+Dialogue: 7,0:00:23.10,0:00:24.90,L1,,0,0,0,,{\an5\pos(540,115)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx110.00000000000001\fscy110.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}NATAL TEM QUE
+Dialogue: 5,0:00:23.12,0:00:23.28,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}QUE{\1c&H00FFFFFF&} EM NATAL
+Dialogue: 7,0:00:23.22,0:00:24.90,L2,,0,0,0,,{\an5\pos(540,295)\frz3\fscx35.2\fscy35.2\t(0,150,\fscx98.56\fscy98.56)\t(150,230,\fscx88\fscy88)\fad(0,150)}TER CHURRASCO!
+Dialogue: 5,0:00:23.28,0:00:23.28,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}QUE {\1c&H0002D3FF&}EM{\1c&H00FFFFFF&} NATAL
+Dialogue: 5,0:00:23.28,0:00:23.54,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}QUE EM {\1c&H0002D3FF&}NATAL{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:23.54,0:00:23.70,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}TEM{\1c&H00FFFFFF&} QUE TER
+Dialogue: 5,0:00:23.70,0:00:23.76,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}TEM {\1c&H0002D3FF&}QUE{\1c&H00FFFFFF&} TER
+Dialogue: 5,0:00:23.76,0:00:23.94,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}TEM QUE {\1c&H0002D3FF&}TER{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:23.94,0:00:24.54,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}CHURRASCO{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:24.54,0:00:24.91,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VIU?{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:25.00,0:00:25.26,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}CHEGA{\1c&H00FFFFFF&} PARA CÁ
+Dialogue: 5,0:00:25.26,0:00:25.54,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}CHEGA {\1c&H0002D3FF&}PARA{\1c&H00FFFFFF&} CÁ
+Dialogue: 5,0:00:25.54,0:00:25.94,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}CHEGA PARA {\1c&H0002D3FF&}CÁ{\1c&H00FFFFFF&}
+Dialogue: 7,0:00:25.90,0:00:28.00,L1,,0,0,0,,{\an5\pos(540,115)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx110.00000000000001\fscy110.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}ITAMAR
+Dialogue: 5,0:00:25.94,0:00:26.32,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}ITAMAR{\1c&H00FFFFFF&} SUPERMERCADO
+Dialogue: 7,0:00:26.02,0:00:28.00,L2,,0,0,0,,{\an5\pos(540,295)\frz3\fscx36.4\fscy36.4\t(0,150,\fscx101.92000000000002\fscy101.92000000000002)\t(150,230,\fscx91\fscy91)\fad(0,150)}SUPERMERCADO
+Dialogue: 5,0:00:26.32,0:00:27.04,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}ITAMAR {\1c&H0002D3FF&}SUPERMERCADO{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:27.04,0:00:27.20,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VENHA{\1c&H00FFFFFF&} CONFERIR
+Dialogue: 5,0:00:27.20,0:00:28.00,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}VENHA {\1c&H0002D3FF&}CONFERIR{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:28.00,0:00:28.25,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VIU?{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:28.00,0:00:28.26,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}HOJE{\1c&H00FFFFFF&} DE NOITE
+Dialogue: 7,0:00:28.00,0:00:30.90,L1,,0,0,0,,{\an5\pos(540,115)\frz3\fscx40.0\fscy40.0\t(0,150,\fscx110.00000000000001\fscy110.00000000000001)\t(150,230,\fscx100\fscy100)\fad(0,150)}HOJE DE NOITE
+Dialogue: 7,0:00:28.12,0:00:30.90,L2,,0,0,0,,{\an5\pos(540,295)\frz3\fscx31.200000000000003\fscy31.200000000000003\t(0,150,\fscx87.36000000000001\fscy87.36000000000001)\t(150,230,\fscx78\fscy78)\fad(0,150)}SAEM AS OFERTAS!
+Dialogue: 5,0:00:28.26,0:00:28.54,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}HOJE {\1c&H0002D3FF&}DE{\1c&H00FFFFFF&} NOITE
+Dialogue: 5,0:00:28.54,0:00:28.68,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}HOJE DE {\1c&H0002D3FF&}NOITE{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:28.68,0:00:28.84,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}EU{\1c&H00FFFFFF&} VOU SOLTAR
+Dialogue: 5,0:00:28.84,0:00:28.98,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}EU {\1c&H0002D3FF&}VOU{\1c&H00FFFFFF&} SOLTAR
+Dialogue: 5,0:00:28.98,0:00:29.22,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}EU VOU {\1c&H0002D3FF&}SOLTAR{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:29.22,0:00:29.38,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}AS{\1c&H00FFFFFF&} OFERTAS
+Dialogue: 5,0:00:29.38,0:00:29.98,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100}AS {\1c&H0002D3FF&}OFERTAS{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:29.98,0:00:30.12,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VIU?{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:30.12,0:00:30.54,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}CHEGA{\1c&H00FFFFFF&}
+Dialogue: 5,0:00:30.54,0:00:30.95,Legenda,,0,0,0,,{\an5\pos(540,1580)\fscx100\fscy100\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\1c&H0002D3FF&}VEM!{\1c&H00FFFFFF&}

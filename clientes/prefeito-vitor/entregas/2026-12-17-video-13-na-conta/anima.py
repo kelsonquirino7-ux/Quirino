@@ -13,7 +13,17 @@ ef=ImageFont.truetype(EMO,109)
 def emoji(ch,size=165):
     im=Image.new('RGBA',(150,150)); ImageDraw.Draw(im).text((10,10),ch,font=ef,embedded_color=True)
     im=im.crop(im.getbbox()); return im.resize((size,int(im.height*size/im.width)),Image.LANCZOS)
+import numpy as np
+from scipy import ndimage as nd
 L={k:lettering(k) for k in ['novidade','13conta','presentinho','obras','gestao','melhor']}
+def mascara(im):
+    a=np.array(im)[...,3]>100
+    lab,n=nd.label(a); sz=nd.sum(a,lab,range(1,n+1))
+    keep=np.isin(lab,[i+1 for i,v in enumerate(sz) if v>0.03*a.sum()])
+    keep=nd.binary_dilation(keep,iterations=18)
+    m=np.zeros((H,W),bool); x0=LCX-im.width//2; y0=LCY-im.height//2
+    m[y0:y0+im.height,x0:x0+im.width]=keep; return m
+MASK={k:mascara(v) for k,v in L.items()}
 lets=[(15.6,18.1,'gestao'),(27.6,30.2,'13conta'),(33.1,35.0,'novidade'),(35.0,37.9,'presentinho'),
       (38.5,40.6,'obras'),(71.8,74.2,'13conta'),(77.9,80.9,'melhor')]
 emos=[(3.6,5.4,'❤️🙏✨'),(6.3,8.7,'🙏🙌✨'),(15.6,18.1,'✅💪'),(18.2,20.2,'🙏✨'),
@@ -29,30 +39,27 @@ def split(s):
     return out
 def face_boxes(a,b):
     bx=[v for t,v in ROST.items() if a-0.3<=t<=b+0.3]
-    return [(x-60,y-0.30*h,x+w+60,y+h+0.15*h) for x,y,w,h in bx]
+    return [(x-20,y-0.30*h,x+w+20,y+h+0.10*h) for x,y,w,h in bx]
 def hit(r,boxes): return any(not(r[2]<b[0] or r[0]>b[2] or r[3]<b[1] or r[1]>b[3]) for b in boxes)
 CAND=[(x,y) for y in range(130,1661,35) for x in range(95,986,35)]
 placed=[]
 for a,b,s in emos:
     fb=face_boxes(a,b)
     act=[n for la,lb,n in lets if la<b and a<lb]
-    R=80 if act else 95
-    letbox=[]
-    for n in act:
-        im=L[n]; letbox.append((LCX-im.width/2+50,LCY-im.height/2+40,LCX+im.width/2-50,LCY+im.height/2-30))
-    ch=[];pts=[]
-    scored=[]
-    for x,y in CAND:
-        r=(x-R,y-R,x+R,y+R)
-        if hit(r,fb): continue
-        if y+R>1715: continue                     # zona da legenda
-        pen=(1000 if hit(r,letbox) else 0)
-        scored.append((pen-abs(x-540)*0.6+abs(y-1250)*0.15,x,y))
-    scored.sort()
-    for sc,x,y in scored:
-        if sc>=1000: break
-        if all((x-px)**2+(y-py)**2>(2.3*R)**2 for px,py in pts): pts.append((x,y))
-        if len(pts)==len(split(s)): break
+    obst=np.zeros((H,W),bool)
+    for n in act: obst|=MASK[n]
+    for R in ([85,72,62] if act else [95]):
+        pts=[];scored=[]
+        for x,y in CAND:
+            r=(x-R,y-R,x+R,y+R)
+            if hit(r,fb) or y+R>1715: continue
+            if obst[max(0,y-R):y+R,max(0,x-R):x+R].any(): continue
+            scored.append((abs(x-540)*0.5+abs(y-1300)*0.6,x,y))
+        scored.sort()
+        for sc,x,y in scored:
+            if all((x-px)**2+(y-py)**2>(2.3*R)**2 for px,py in pts): pts.append((x,y))
+            if len(pts)==len(split(s)): break
+        if len(pts)>=2: break
     for k,(e,(x,y)) in enumerate(zip(split(s),pts)):
         placed.append((a+0.12*k,b,emoji(e,int(R*1.75)),x,y,'emo'))
     print(f'{a:5.1f} {s} -> {pts}',file=sys.stderr)

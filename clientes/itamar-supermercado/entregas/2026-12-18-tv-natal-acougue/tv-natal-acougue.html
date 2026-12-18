@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Itamar · TV Ofertas de Natal · Açougue</title>
+<link rel="stylesheet" href="../../../../ferramentas/fontes.css">
+<!--
+  Vídeo para TV 65" na horizontal, 1920x1080, um produto por vez, com a identidade do card enviado
+  pelo dono em 18/12/2026 (fundo vermelho com bokeh, galhos de pinheiro, boi mascote, etiqueta vermelha com borda dourada).
+  Cenas animadas no Magnific (clipes/, extraídos em quadros/ pelo render-video.js).
+  Nomes e preços são texto deste arquivo (lista PRODUTOS), conferidos com a arte original.
+  window.setT(segundos) desenha o quadro daquele instante.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#5A0703;color:#fff;font-family:"Montserrat",sans-serif}
+#palco{position:absolute;inset:0;overflow:hidden;background:#8E0E08}
+.cheio{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#neve i{position:absolute;border-radius:50%;background:#fff}
+.tit{position:absolute;filter:drop-shadow(0 12px 10px rgba(50,4,0,.6))}
+.tit img{width:100%;display:block}
+.brilho{position:absolute;left:0;top:0;width:100%;filter:brightness(1.7) saturate(.8)}
+.logo{position:absolute;filter:drop-shadow(0 8px 8px rgba(40,2,0,.55))}
+/* abertura e fechamento */
+#abre{position:absolute;inset:0}
+#esq{position:absolute;left:0;top:10px;width:1080px;height:860px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#tituloG{position:relative;width:900px}
+#logoG{position:relative;margin-top:24px;height:170px}
+#validoG{position:relative;margin-top:22px;font-weight:600;font-size:32px;white-space:nowrap;text-shadow:0 2px 8px rgba(40,0,0,.7)}
+/* produto: painel à direita, na parede vermelha lisa */
+#prod{position:absolute;inset:0}
+#tituloP{left:1090px;top:34px;width:520px}
+#logoP{right:40px;top:40px;height:120px}
+#etq{position:absolute;left:1505px;top:380px;transform-origin:50% 50%}
+#etqIn{position:relative;transform:translateX(-50%);width:720px;padding:24px 36px 8px;border-radius:28px;text-align:center;color:#fff;
+  background:linear-gradient(180deg,#B5140A 0%,#930D05 60%,#7A0903 100%);
+  box-shadow:0 0 0 6px #F2C230,0 0 0 9px #FFE79A,0 18px 30px rgba(40,2,0,.55);overflow:hidden}
+#nome{display:inline-block;font-weight:800;font-size:50px;line-height:1.08;text-transform:uppercase;white-space:nowrap}
+#preco{display:flex;justify-content:center;align-items:baseline;font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1}
+#preco .rs{font-size:76px;margin-right:14px}
+#preco .v{font-size:190px;letter-spacing:-4px}
+#preco .u{font-size:70px;margin-left:14px}
+#luz{position:absolute;top:0;bottom:0;width:160px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg)}
+#pontos{position:absolute;left:1505px;top:760px;transform:translateX(-50%);display:flex;gap:16px}
+#pontos i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.3)}
+#validoP{position:absolute;left:1505px;top:792px;transform:translateX(-50%);font-weight:600;font-size:30px;white-space:nowrap;text-shadow:0 2px 8px rgba(40,0,0,.7)}
+#aviso{position:absolute;left:1505px;top:836px;transform:translateX(-50%);font-size:20px;font-weight:600;color:rgba(255,255,255,.9);text-shadow:0 2px 6px rgba(40,0,0,.8)}
+#tampa{position:absolute;inset:0;background:#5A0703;opacity:0}
+</style>
+<body>
+<div id="palco">
+  <div id="abre">
+    <img id="abreImg" class="cheio" alt="">
+    <div id="esq">
+    <div id="tituloG" class="tit"><img src="img/titulo-natal.png" alt="Ofertas especiais de Natal"><img class="brilho" src="img/titulo-natal.png" alt=""></div>
+    <img id="logoG" class="logo" src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
+    <div id="validoG">Ofertas válidas enquanto durarem os estoques.</div>
+    </div>
+  </div>
+  <div id="prod">
+    <img id="clip" class="cheio" alt="">
+    <div id="tituloP" class="tit"><img src="img/titulo-natal.png" alt=""><img class="brilho" src="img/titulo-natal.png" alt=""></div>
+    <img id="logoP" class="logo" src="../../identidade/logo-itamar-3d-transparente.png" alt="">
+    <div id="etq"><div id="etqIn"><div id="nome"></div><div id="preco"><span class="rs">R$</span><span class="v"></span><span class="u">kg</span></div><i id="luz"></i></div></div>
+    <div id="pontos"></div>
+    <div id="validoP">Ofertas válidas enquanto durarem os estoques.</div>
+    <div id="aviso">Imagem meramente ilustrativa.</div>
+  </div>
+  <div id="neve"></div>
+  <div id="tampa"></div>
+</div>
+<script>
+// [nome, preço, pasta dos quadros] — exatamente como na arte enviada pelo dono em 18/12/2026 (preço por kg)
+const PRODUTOS = [
+ ['Carne suína','18,90','carne-suina'],
+ ['Peito com osso','29,90','peito-com-osso'],
+ ['Costela','29,90','costela'],
+ ['Músculo','29,90','musculo'],
+ ['Cruz machado com osso','32,90','cruz-machado'],
+ ['Contra filé','49,90','contra-file'],
+];
+const FPS=30, ABRE=6, PASSO=5, FECHA=6, N=PRODUTOS.length, DUR=ABRE+N*PASSO+FECHA, CLIPQ=150, ABREQ=300;
+const Q = (pasta,n) => `quadros/${pasta}/${String(n).padStart(4,'0')}.jpg`;
+const $=s=>document.querySelector(s);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const suave=x=>{x=cl(x);return x*x*(3-2*x)};
+const fora=x=>{x=cl(x);const c=1.70158*1.3;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let semente=7; const rnd=()=>(semente=(semente*16807)%2147483647)/2147483647;
+const neve=[...Array(26)].map(()=>{const i=document.createElement('i'); const s=3+rnd()*6; Object.assign(i.style,{width:s+'px',height:s+'px',opacity:.25+rnd()*.4}); $('#neve').appendChild(i); return {i,x:rnd()*1920,y0:rnd()*1100,v:35+s*10,f:rnd()*6.28};});
+PRODUTOS.forEach(()=>$('#pontos').appendChild(document.createElement('i')));
+const poe = async (el,src) => { if (el.getAttribute('src')!==src){ el.src=src; await el.decode().catch(()=>{}); } };
+let atual=-1;
+window.setT = async t => {
+  neve.forEach(n=>{ const y=(n.y0+t*n.v)%1140-30; n.i.style.transform=`translate(${n.x+Math.sin(t*.9+n.f)*18}px,${y}px)`; });
+  { const x=-20+cl(((t+3.2)%4)/1.1)*140; document.querySelectorAll('.brilho').forEach(b=>b.style.clipPath=`polygon(${x}% 0,${x+10}% 0,${x+4}% 100%,${x-6}% 100%)`); }
+  const fimP = ABRE+N*PASSO;
+  // abertura / fechamento (cenas em sequência, sem sobrepor)
+  const emAbre = t<ABRE, emFecha = t>=fimP;
+  $('#abre').style.display = emAbre||emFecha ? 'block':'none';
+  $('#abre').style.opacity = emAbre ? 1-suave((t-(ABRE-0.3))/0.3) : suave((t-fimP)/0.3);
+  if (emAbre||emFecha){
+    const tl = emAbre ? t : t-fimP;
+    await poe($('#abreImg'), Q('abertura', 1+Math.min(ABREQ-1,Math.floor(tl*FPS))));
+    $('#tituloG').style.transform=`translateY(${-700*(1-fora((tl-0.1)/0.8))}px) scale(${1+0.01*Math.sin(t*2)})`;
+    $('#logoG').style.transform=`scale(${fora((tl-0.9)/0.6)*(1+0.02*Math.sin(t*2.2))})`;
+    $('#validoG').style.opacity=cl((tl-1.4)/0.4);
+  }
+  // produtos
+  const k = Math.floor((t-ABRE)/PASSO), u = t-ABRE-k*PASSO;
+  $('#prod').style.display = t>=ABRE && t<fimP ? 'block':'none';
+  if (t>=ABRE && t<fimP){
+    const it=PRODUTOS[k];
+    await poe($('#clip'), Q(it[2], 1+Math.min(CLIPQ-1,Math.floor(u*FPS))));
+    const ent = suave(u/0.3), sa = 1-suave((u-(PASSO-0.25))/0.25);
+    $('#clip').style.opacity = ent*sa;
+    $('#clip').style.transform = `scale(${1.04-0.04*ent})`;
+    if (k!==atual){ atual=k;
+      const nm=$('#nome'); nm.textContent=it[0]; nm.style.fontSize='50px'; for(let fs=50; nm.offsetWidth>640 && fs>30; fs--) nm.style.fontSize=fs+'px';
+      $('#preco .v').textContent=it[1];
+      document.querySelectorAll('#pontos i').forEach((p,j)=>p.style.background=j===k?'#FFD36A':j<k?'rgba(255,211,106,.55)':'rgba(255,255,255,.3)');
+    }
+    const sai = 1-suave((u-(PASSO-0.35))/0.3);
+    $('#etq').style.transform=`scale(${fora((u-0.3)/0.5)*(1+0.02*Math.sin(Math.max(0,u-0.8)*3.5))})`;
+    $('#etq').style.opacity=cl((u-0.3)/0.1)*sai;
+    $('#luz').style.left=(-200+cl((u-1.0)/0.9)*1200)+'px';
+    const entra = (t<ABRE+0.6 ? suave((t-ABRE)/0.6) : 1) * (1-suave((t-(fimP-0.3))/0.3));
+    ['#tituloP','#logoP','#pontos','#validoP','#aviso'].forEach(s=>$(s).style.opacity=entra);
+  }
+  // fim do loop escurece e o começo volta claro
+  $('#tampa').style.opacity = Math.max(1-suave(t/0.5), suave((t-(DUR-0.5))/0.5));
+};
+window.pronto = (async()=>{ await document.fonts.ready; await Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))); })();
+window.DUR = DUR;
+if (location.search) window.pronto.then(()=>setT(new URLSearchParams(location.search).get('t')*1 || 0));
+</script>
+</body>
+</html>

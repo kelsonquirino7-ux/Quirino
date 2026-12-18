@@ -36,7 +36,7 @@ alst=open(f'{T}/a.txt','w')
 for i,(n,s,e) in enumerate(AUDIO):
     o=f'{T}/a{i}.wav'
     run(ff+['-ss',str(s),'-t',str(e-s),'-i',src(n),'-map','0:a:0','-ac','2','-ar','48000',
-            '-af','afade=t=in:d=0.03,highpass=f=80',o]); alst.write(f"file '{o}'\n")
+            '-af','afade=t=in:d=0.03,highpass=f=100,lowpass=f=9000,afftdn=nr=18:nf=-35:tn=1',o]); alst.write(f"file '{o}'\n")
 o=f'{T}/a9.wav'; run(ff+['-f','lavfi','-t',str(VIN),'-i','anullsrc=r=48000:cl=stereo',o]); alst.write(f"file '{o}'\n"); alst.close()
 tot=sum(e-s for _,s,e in AUDIO)+VIN
 LYRIA=os.path.join(AQUI,'trilha-sextou-lyria.mp3')   # trilha gerada no Magnific (Lyria 3, 30 s)
@@ -52,8 +52,8 @@ est=("FontName=Baloo 2 ExtraBold,FontSize=11,PrimaryColour=&H00FFFFFF,OutlineCol
 leg=os.path.join(AQUI,'legenda.srt'); fontes=os.path.join(RAIZ,'ferramentas/fontes/ttf')
 F=(f"[0:v]subtitles='{leg}':fontsdir='{fontes}':force_style='{est}'[v];"
    "[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,asplit[voz][sc];"
-   f"[2:a]volume=0.30,afade=t=out:st={tot-1.5}:d=1.5[mus];"
-   "[mus][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[musd];"
+   f"[2:a]volume=0.55,afade=t=out:st={tot-1.5}:d=1.5[mus];"
+   "[mus][sc]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[musd];"
    "[voz][musd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]")
 run(ff+['-f','concat','-safe','0','-i',f'{T}/v.txt','-f','concat','-safe','0','-i',f'{T}/a.txt','-i',f'{T}/musica.wav',
         '-filter_complex',F,'-map','[v]','-map','[a]','-c:v','libx264','-preset','medium','-crf','20',

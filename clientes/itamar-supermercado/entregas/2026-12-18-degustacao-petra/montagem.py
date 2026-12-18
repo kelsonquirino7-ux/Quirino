@@ -39,14 +39,20 @@ for i,(n,s,e) in enumerate(AUDIO):
             '-af','afade=t=in:d=0.03,highpass=f=80',o]); alst.write(f"file '{o}'\n")
 o=f'{T}/a9.wav'; run(ff+['-f','lavfi','-t',str(VIN),'-i','anullsrc=r=48000:cl=stereo',o]); alst.write(f"file '{o}'\n"); alst.close()
 tot=sum(e-s for _,s,e in AUDIO)+VIN
-run(['python3',os.path.join(AQUI,'musica.py'),f'{T}/musica.wav',str(tot)])
+LYRIA=os.path.join(AQUI,'trilha-sextou-lyria.mp3')   # trilha gerada no Magnific (Lyria 3, 30 s)
+if os.path.exists(LYRIA):
+    # 30 s não cobrem o vídeo: emenda a trilha nela mesma (a partir de 6 s) com fusão de 2 s
+    run(ff+['-i',LYRIA,'-ss','6','-i',LYRIA,'-filter_complex','[0:a][1:a]acrossfade=d=2:c1=tri:c2=tri,aresample=48000',
+            '-t',str(tot),f'{T}/musica.wav'])
+else:
+    run(['python3',os.path.join(AQUI,'musica.py'),f'{T}/musica.wav',str(tot)])
 # legenda pequena: branca, contorno fino vermelho do Itamar (#FF291E)
 est=("FontName=Baloo 2 ExtraBold,FontSize=11,PrimaryColour=&H00FFFFFF,OutlineColour=&H001E29FF,"
      "BackColour=&H80000000,BorderStyle=1,Outline=1,Shadow=0.6,MarginV=55")
 leg=os.path.join(AQUI,'legenda.srt'); fontes=os.path.join(RAIZ,'ferramentas/fontes/ttf')
 F=(f"[0:v]subtitles='{leg}':fontsdir='{fontes}':force_style='{est}'[v];"
    "[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,asplit[voz][sc];"
-   f"[2:a]volume=0.32,afade=t=out:st={tot-1.5}:d=1.5[mus];"
+   f"[2:a]volume=0.30,afade=t=out:st={tot-1.5}:d=1.5[mus];"
    "[mus][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[musd];"
    "[voz][musd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]")
 run(ff+['-f','concat','-safe','0','-i',f'{T}/v.txt','-f','concat','-safe','0','-i',f'{T}/a.txt','-i',f'{T}/musica.wav',

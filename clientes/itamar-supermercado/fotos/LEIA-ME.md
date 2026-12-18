@@ -9,6 +9,6 @@ Produto reaproveitado entre semanas: não precisa mandar a foto de novo.
 
 ## produtos/acougue/
 Cortes de carne recortados no Magnific (PNG sem fundo); fotos originais enviadas pelo dono em `originais/`.
-acem-com-osso, peito-com-osso, costela, musculo, cruz-machado-com-osso (na tábua, refeita no Magnific; a versão sem tábua é cruz-machado-com-osso-sem-tabua), contra-file.
+carne-suina (gerada no Magnific), acem-com-osso, peito-com-osso, costela, musculo, cruz-machado-com-osso (na tábua, refeita no Magnific; a versão sem tábua é cruz-machado-com-osso-sem-tabua), contra-file.
 Eletro: `*-angulo-podio.png` (fogão, cadeira, air fryer) são versões refeitas no Magnific com outro ângulo de câmera; ficaram vistas de cima e não estão em uso no card de eletro.
 Mercearia: `file-peito-cancao-1kg-bandeja.png` (bandeja, recortada no Magnific; original em `mercearia/originais/`) substitui o saco no card de Natal.

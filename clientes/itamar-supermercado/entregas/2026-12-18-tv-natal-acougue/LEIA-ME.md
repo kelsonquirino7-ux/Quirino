@@ -9,7 +9,7 @@ galhos de pinheiro, boi mascote de gorro e etiqueta vermelha com borda dourada.
 - `render-video.js` — `node render-video.js` refaz o mp4 (extrai os quadros de `clipes/` em `quadros/`).
 - `clipes/` — cenas animadas no Magnific (Kling 2.5, 1080p): abertura com o boi 10 s + 6 carnes de 5 s.
 - `img/titulo-natal.png` — lettering recortado do card e ampliado (EDSR x4, sem custo).
-- Recortes (carnes e boi): `../../fotos/produtos/acougue/`.
+- Recortes (carnes e boi): `../../fotos/produtos/acougue/*-natal.png` e `boi-mascote-natal.png`.
 
 Roteiro: abertura (lettering + logo à esquerda, boi animado à direita, 6 s) → 6 carnes × 5 s
 (sobre mesa de madeira, etiqueta com nome e preço por kg) → fechamento igual à abertura (6 s).

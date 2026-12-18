@@ -7,4 +7,4 @@
 - `img/` — lettering recortado da arte do cliente e Papai Noel (base do clipe, completado no Magnific).
 - `arte-original-card.png` — arte enviada pelo dono (fonte dos dados). Preços conferidos item a item.
 - Fotos dos produtos ampliadas no Magnific: `../../fotos/produtos/mercearia/hd/`.
-- Créditos Magnific gastos (aprovados pelo dono): ~6.710.
+- Créditos Magnific gastos (aprovados pelo dono): 6.410 (saldo final 39.265).

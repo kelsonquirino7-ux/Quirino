@@ -52,7 +52,8 @@ est=("FontName=Baloo 2 ExtraBold,FontSize=11,PrimaryColour=&H00FFFFFF,OutlineCol
 leg=os.path.join(AQUI,'legenda.srt'); fontes=os.path.join(RAIZ,'ferramentas/fontes/ttf')
 F=(f"[0:v]subtitles='{leg}':fontsdir='{fontes}':force_style='{est}'[v];"
    "[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,asplit[voz][sc];"
-   f"[2:a]volume=0.55,afade=t=out:st={tot-1.5}:d=1.5[mus];"
+   f"[2:a]volume='0.55*(1-0.6*clip((t-11.4)/0.4,0,1)*clip((25.4-t)/0.4,0,1))':eval=frame,"   # fala da promotora (11,8–25,1 s): música mais baixa
+   f"afade=t=out:st={tot-1.5}:d=1.5[mus];"
    "[mus][sc]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[musd];"
    "[voz][musd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]")
 run(ff+['-f','concat','-safe','0','-i',f'{T}/v.txt','-f','concat','-safe','0','-i',f'{T}/a.txt','-i',f'{T}/musica.wav',

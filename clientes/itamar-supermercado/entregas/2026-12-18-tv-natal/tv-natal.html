@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Itamar · TV Ofertas de Natal</title>
+<link rel="stylesheet" href="../../../../ferramentas/fontes.css">
+<!--
+  Vídeo para TV 65" na horizontal, 1920x1080, um produto por vez.
+  Produtos e Papai Noel animados no Magnific (clipes em clipes/, extraídos em quadros/ pelo render-video.js).
+  Nomes e preços são texto deste arquivo (lista PRODUTOS), conferidos com a arte enviada pelo dono em 18/12/2026.
+  window.setT(segundos) desenha o quadro daquele instante.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#3E0702;color:#fff;font-family:"Montserrat",sans-serif}
+#palco{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 32% 52%,#A3140A 0%,#7E0B05 45%,#3E0702 100%)}
+.cheio{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#clipA,#clipB{transform-origin:0 50%;transform:translateX(-30px) scale(.78);
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+#neve i{position:absolute;border-radius:50%;background:#fff}
+#fio{position:absolute;left:0;top:0;width:1920px;height:110px}
+/* abertura e fechamento */
+#abre{position:absolute;inset:0}
+#papai{position:absolute;right:0;top:0;width:700px;height:1080px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
+#sombra{position:absolute;left:1000px;top:0;width:920px;height:1080px;background:linear-gradient(90deg,rgba(88,0,0,0) 0,rgba(88,0,0,.95) 26%,#580000 100%)}
+#papai img{width:700px;height:1244px;display:block}
+/* lettering, logo e aviso centralizados entre a borda esquerda e o Papai Noel */
+#esq{position:absolute;left:0;top:0;width:1240px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:40px}
+#tituloG{position:relative;width:1060px;filter:drop-shadow(0 14px 10px rgba(40,4,0,.6))}
+#tituloG img,#tituloP img{width:100%;display:block}
+.brilho{position:absolute;left:0;top:0;width:100%;filter:brightness(1.7) saturate(.8)}
+#logoG{position:relative;margin-top:20px;height:230px;filter:drop-shadow(0 10px 10px rgba(30,2,0,.55))}
+#validoG{position:relative;margin-top:16px;text-align:center;font-weight:600;font-size:34px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+/* produto */
+#prod{position:absolute;inset:0}
+#tituloP{position:absolute;left:44px;top:34px;width:360px;filter:drop-shadow(0 6px 6px rgba(40,4,0,.6))}
+#logoP{position:absolute;right:44px;top:30px;height:150px;filter:drop-shadow(0 8px 8px rgba(30,2,0,.55))}
+#painel{position:absolute;left:1180px;top:250px;width:680px;height:640px}
+#nome{position:absolute;left:0;top:0;width:680px;height:250px;display:flex;align-items:flex-end;font-weight:800;font-size:66px;line-height:1.06;text-transform:uppercase;text-shadow:0 4px 12px rgba(30,2,0,.7)}
+#preco{position:absolute;left:0;top:270px;display:flex;align-items:flex-start;color:#FFD302;font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1;text-shadow:0 8px 0 rgba(40,4,0,.55);transform-origin:left center}
+#preco .rs{font-size:84px;margin-top:150px;margin-right:12px}
+#preco .i{font-size:300px;letter-spacing:-8px}
+#preco .d{font-size:140px;margin-top:22px;display:flex;flex-direction:column}
+#preco .u{font-family:"Montserrat";font-size:58px;color:#fff;font-weight:800;margin-top:6px;text-shadow:0 4px 10px rgba(30,2,0,.7)}
+#barra{position:absolute;left:1180px;top:900px;width:560px;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+#barra i{display:block;height:100%;width:0;background:#FFD302}
+#pontos{position:absolute;left:1180px;top:930px;display:flex;gap:12px}
+#pontos i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.3)}
+#validoP{position:absolute;left:44px;bottom:30px;font-weight:600;font-size:30px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+#aviso{position:absolute;right:44px;bottom:30px;font-size:22px;font-weight:600;color:rgba(255,255,255,.85);text-shadow:0 2px 6px rgba(0,0,0,.7)}
+#tampa{position:absolute;inset:0;background:#3E0702;opacity:0}
+</style>
+<body>
+<div id="palco">
+  <div id="abre">
+    <div id="sombra"></div><div id="papai"><img id="papaiImg" alt=""></div>
+    <div id="esq">
+    <div id="tituloG"><img src="img/titulo-natal.png" alt="Ofertas especiais de Natal"><img class="brilho" src="img/titulo-natal.png" alt=""></div>
+    <img id="logoG" src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
+    <div id="validoG">Ofertas válidas enquanto durarem os estoques.</div>
+    </div>
+  </div>
+  <div id="prod">
+    <img id="clipA" class="cheio" alt=""><img id="clipB" class="cheio" alt="">
+    <div id="tituloP"><img src="img/titulo-natal.png" alt=""><img class="brilho" src="img/titulo-natal.png" alt=""></div>
+    <img id="logoP" src="../../identidade/logo-itamar-3d-transparente.png" alt="">
+    <div id="painel"><div id="nome"></div><div id="preco"><span class="rs">R$</span><span class="i"></span><span class="d"><span class="c"></span><span class="u"></span></span></div></div>
+    <div id="barra"><i></i></div><div id="pontos"></div>
+    <div id="validoP">Ofertas válidas enquanto durarem os estoques.</div>
+  </div>
+  <svg id="fio" viewBox="0 0 1920 110"><defs><radialGradient id="glow"><stop offset="0" stop-color="#FFD76A" stop-opacity=".9"/><stop offset="1" stop-color="#FFB030" stop-opacity="0"/></radialGradient></defs><path id="fiop" d="M-10 14 Q 960 64 1930 6" fill="none" stroke="#2A0A04" stroke-width="3"/><g id="lamp"></g></svg>
+  <div id="neve"></div>
+  <div id="aviso">Imagem meramente ilustrativa.</div>
+  <div id="tampa"></div>
+</div>
+<script>
+// [nome, preço, unidade, pasta dos quadros]  — exatamente como na arte enviada pelo dono em 18/12/2026
+const PRODUTOS = [
+ ['Filé de peito Canção 1 kg','19,89','UND','file-peito-cancao'],
+ ['Queijo mussarela da Fazenda','44,90','KG','queijo-mussarela-da-fazenda'],
+ ['Charque GMA traseiro','39,90','KG','charque-gma'],
+ ['Hambúrguer Jundiaí 36 und','23,90','UND','hamburguer-jundiai'],
+ ['Molho de tomate Pomodoro','1,09','UND','molho-tomate-pomodoro'],
+ ['Macarrão espaguete Lili','1,99','UND','macarrao-lili'],
+ ['Bombom Garoto','9,99','UND','bombom-garoto'],
+ ['Café a vácuo União','10,89','UND','cafe-uniao'],
+ ['Flocão de milho Gota','1,19','UND','flocao-gota'],
+ ['Biscoito cream cracker Pilar','4,79','UND','biscoito-pilar'],
+ ['Ovos extra grande 30 und','16,89','UND','ovos-30'],
+ ['Água sanitária Clorito 1 L','1,79','UND','agua-sanitaria-clorito'],
+];
+const FPS=30, ABRE=5, PASSO=4, FECHA=5, N=PRODUTOS.length, DUR=ABRE+N*PASSO+FECHA, CLIPQ=150, PAPAIQ=300, X=0.4;
+const Q = (pasta,n) => `quadros/${pasta}/${String(n).padStart(4,'0')}.jpg`;
+const $=s=>document.querySelector(s);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const suave=x=>{x=cl(x);return x*x*(3-2*x)};
+const fora=x=>{x=cl(x);const c=1.70158*1.3;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let semente=11; const rnd=()=>(semente=(semente*16807)%2147483647)/2147483647;
+const lamp=[]; { const p=$('#fiop'), L=p.getTotalLength(); for(let k=0;k<22;k++){ const pt=p.getPointAtLength(L*(k+.5)/22);
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g'); g.innerHTML=`<circle cx="${pt.x}" cy="${pt.y+14}" r="26" fill="url(#glow)"/><rect x="${pt.x-5}" y="${pt.y-2}" width="10" height="9" fill="#3a2a10"/><ellipse cx="${pt.x}" cy="${pt.y+15}" rx="8" ry="11" fill="#FFE9A0"/>`;
+  $('#lamp').appendChild(g); lamp.push({g,f:rnd()*6.28,v:1.5+rnd()*2}); } }
+const neve=[...Array(60)].map(()=>{const i=document.createElement('i'); const s=3+rnd()*6; Object.assign(i.style,{width:s+'px',height:s+'px',opacity:.3+rnd()*.45}); $('#neve').appendChild(i); return {i,x:rnd()*1920,y0:rnd()*1100,v:35+s*10,f:rnd()*6.28};});
+PRODUTOS.forEach(()=>$('#pontos').appendChild(document.createElement('i')));
+const carrega = src => new Promise(ok=>{ const i=new Image(); i.onload=i.onerror=()=>ok(); i.src=src; });
+const poe = async (el,src) => { if (el.getAttribute('src')!==src){ el.src=src; await el.decode().catch(()=>{}); } };
+let atual=-1;
+window.setT = async t => {
+  neve.forEach(n=>{ const y=(n.y0+t*n.v)%1140-30; n.i.style.transform=`translate(${n.x+Math.sin(t*.9+n.f)*18}px,${y}px)`; });
+  lamp.forEach(l=>{ l.g.style.opacity=.55+.45*Math.sin(t*l.v+l.f); });
+  { const x=-20+cl(((t+3.2)%4)/1.1)*140; document.querySelectorAll('.brilho').forEach(b=>b.style.clipPath=`polygon(${x}% 0,${x+10}% 0,${x+4}% 100%,${x-6}% 100%)`); }
+  const fimP = ABRE+N*PASSO;
+  // abertura / fechamento
+  const emAbre = t<ABRE, emFecha = t>=fimP;  // cenas em sequência, sem sobrepor
+  $('#abre').style.display = emAbre||emFecha ? 'block':'none';
+  $('#abre').style.opacity = emAbre ? 1-suave((t-(ABRE-0.3))/0.3) : suave((t-fimP)/0.3);
+  if (emAbre||emFecha){
+    const tl = emAbre ? t : t-fimP;  // tempo local da cena
+    await poe($('#papaiImg'), Q('papai-noel', 1+Math.floor(t*FPS)%PAPAIQ));
+    $('#papai').style.transform=`translateX(${740*(1-suave((tl-0.2)/0.9))}px)`; $('#sombra').style.transform=$('#papai').style.transform;
+    $('#tituloG').style.transform=`translateY(${-700*(1-fora((tl-0.1)/0.8))}px) scale(${1+0.01*Math.sin(t*2)})`;
+    $('#logoG').style.transform=`scale(${fora((tl-0.9)/0.6)*(1+0.02*Math.sin(t*2.2))})`;
+    $('#validoG').style.opacity=cl((tl-1.4)/0.4);
+  }
+  // produtos
+  const k = Math.floor((t-ABRE)/PASSO), u = t-ABRE-k*PASSO;
+  $('#prod').style.display = t>=ABRE && t<fimP ? 'block':'none';
+  if (t>=ABRE && t<fimP){
+    const it=PRODUTOS[k];
+    await poe($('#clipA'), Q(it[3], 1+Math.min(CLIPQ-1,Math.floor(u*FPS))));
+    // troca: o produto sai e o próximo entra (sem sobrepor dois produtos)
+    const ent = suave(u/0.3), sa = 1-suave((u-(PASSO-0.25))/0.25);
+    $('#clipA').style.opacity = ent*sa;
+    $('#clipA').style.transform = `translateX(${-30-60*(1-ent)}px) scale(${.78*(0.94+0.06*ent)})`;
+    $('#clipB').style.opacity=0;
+    if (k!==atual){ atual=k;
+      $('#nome').textContent=it[0];
+      const [pi,pd]=it[1].split(','); $('#preco .i').textContent=pi; $('#preco .c').textContent=','+pd; $('#preco .u').textContent=it[2];
+      document.querySelectorAll('#pontos i').forEach((p,j)=>p.style.background=j===k?'#FFD302':j<k?'rgba(255,211,2,.55)':'rgba(255,255,255,.3)');
+    }
+    const sai = 1-suave((u-(PASSO-0.35))/0.3);
+    $('#nome').style.transform=`translateX(${120*(1-suave((u-0.15)/0.35))}px)`; $('#nome').style.opacity=cl((u-0.15)/0.25)*sai;
+    $('#preco').style.transform=`scale(${fora((u-0.35)/0.45)*(1+0.03*Math.sin(Math.max(0,u-0.8)*3.5))})`; $('#preco').style.opacity=cl((u-0.35)/0.1)*sai;
+    $('#barra i').style.width=(cl(u/PASSO)*100)+'%';
+    const entra = (t<ABRE+0.6 ? suave((t-ABRE)/0.6) : 1) * (1-suave((t-(fimP-0.3))/0.3));
+    ['#tituloP','#logoP','#barra','#pontos','#validoP'].forEach(s=>$(s).style.opacity=entra);
+  }
+  // fim do loop escurece e o começo volta claro
+  $('#tampa').style.opacity = Math.max(1-suave(t/0.5), suave((t-(DUR-0.5))/0.5));
+};
+window.pronto = (async()=>{ await document.fonts.ready; await Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))); })();
+window.DUR = DUR;
+if (location.search) window.pronto.then(()=>setT(new URLSearchParams(location.search).get('t')*1 || 0));
+</script>
+</body>
+</html>

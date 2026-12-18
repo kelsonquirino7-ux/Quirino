@@ -21,7 +21,9 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#3E0702;color:#f
 /* abertura e fechamento */
 #abre{position:absolute;inset:0}
 #papai{position:absolute;right:0;top:0;width:700px;height:1080px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
-#sombra{position:absolute;left:1000px;top:0;width:920px;height:1080px;background:linear-gradient(90deg,rgba(88,0,0,0) 0,rgba(88,0,0,.95) 26%,#580000 100%)}
+/* fundo da abertura igual ao fundo do Papai Noel (cores medidas no clipe) */
+#abreFundo{position:absolute;inset:0;background:linear-gradient(180deg,rgb(153,30,11) 0,rgb(132,11,3) 100px,rgb(113,5,2) 200px,rgb(99,1,0) 300px,rgb(81,0,0) 500px,rgb(85,2,0) 700px,rgb(112,6,2) 800px,rgb(117,7,6) 1080px)}
+#abreFundo i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,196,96,.75),rgba(255,170,60,0) 70%)}
 #papai img{width:700px;height:1244px;display:block}
 /* lettering, logo e aviso centralizados entre a borda esquerda e o Papai Noel */
 #esq{position:absolute;left:0;top:0;width:1240px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:40px}
@@ -52,7 +54,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#3E0702;color:#f
 <body>
 <div id="palco">
   <div id="abre">
-    <div id="sombra"></div><div id="papai"><img id="papaiImg" alt=""></div>
+    <div id="abreFundo"></div><div id="papai"><img id="papaiImg" alt=""></div>
     <div id="esq">
     <div id="tituloG"><img src="img/titulo-natal.png" alt="Ofertas especiais de Natal"><img class="brilho" src="img/titulo-natal.png" alt=""></div>
     <img id="logoG" src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
@@ -78,7 +80,7 @@ const PRODUTOS = [
  ['Filé de peito Canção 1 kg','19,89','UND','file-peito-cancao'],
  ['Queijo mussarela da Fazenda','44,90','KG','queijo-mussarela-da-fazenda'],
  ['Charque GMA traseiro','39,90','KG','charque-gma'],
- ['Hambúrguer Jundiaí 36 und','23,90','UND','hamburguer-jundiai'],
+ ['Hambúrguer Jundiaí','23,90','UND','hamburguer-jundiai'],
  ['Molho de tomate Pomodoro','1,09','UND','molho-tomate-pomodoro'],
  ['Macarrão espaguete Lili','1,99','UND','macarrao-lili'],
  ['Bombom Garoto','9,99','UND','bombom-garoto'],
@@ -100,6 +102,7 @@ const lamp=[]; { const p=$('#fiop'), L=p.getTotalLength(); for(let k=0;k<22;k++)
   $('#lamp').appendChild(g); lamp.push({g,f:rnd()*6.28,v:1.5+rnd()*2}); } }
 const neve=[...Array(60)].map(()=>{const i=document.createElement('i'); const s=3+rnd()*6; Object.assign(i.style,{width:s+'px',height:s+'px',opacity:.3+rnd()*.45}); $('#neve').appendChild(i); return {i,x:rnd()*1920,y0:rnd()*1100,v:35+s*10,f:rnd()*6.28};});
 PRODUTOS.forEach(()=>$('#pontos').appendChild(document.createElement('i')));
+const bokA=[...Array(16)].map(()=>{const i=document.createElement('i'); const r=10+rnd()*34; Object.assign(i.style,{width:r+'px',height:r+'px',left:(rnd()*1240)+'px',top:(60+rnd()*900)+'px'}); $('#abreFundo').appendChild(i); return {i,f:rnd()*6.28,v:.6+rnd()};});
 const carrega = src => new Promise(ok=>{ const i=new Image(); i.onload=i.onerror=()=>ok(); i.src=src; });
 const poe = async (el,src) => { if (el.getAttribute('src')!==src){ el.src=src; await el.decode().catch(()=>{}); } };
 let atual=-1;
@@ -115,10 +118,11 @@ window.setT = async t => {
   if (emAbre||emFecha){
     const tl = emAbre ? t : t-fimP;  // tempo local da cena
     await poe($('#papaiImg'), Q('papai-noel', 1+Math.floor(t*FPS)%PAPAIQ));
-    $('#papai').style.transform=`translateX(${740*(1-suave((tl-0.2)/0.9))}px)`; $('#sombra').style.transform=$('#papai').style.transform;
+    $('#papai').style.transform=`translateX(${740*(1-suave((tl-0.2)/0.9))}px)`;
     $('#tituloG').style.transform=`translateY(${-700*(1-fora((tl-0.1)/0.8))}px) scale(${1+0.01*Math.sin(t*2)})`;
     $('#logoG').style.transform=`scale(${fora((tl-0.9)/0.6)*(1+0.02*Math.sin(t*2.2))})`;
     $('#validoG').style.opacity=cl((tl-1.4)/0.4);
+    bokA.forEach(o=>o.i.style.opacity=.45+.4*Math.sin(t*o.v+o.f));
   }
   // produtos
   const k = Math.floor((t-ABRE)/PASSO), u = t-ABRE-k*PASSO;

@@ -6,5 +6,6 @@
   Projeto no Magnific: "Itamar · TV Natal 2026".
 - `img/` — lettering recortado da arte do cliente e Papai Noel (base do clipe, completado no Magnific).
 - `arte-original-card.png` — arte enviada pelo dono (fonte dos dados). Preços conferidos item a item.
+- 18/12: a pedido do dono, "36 und" saiu do nome do hambúrguer e o fundo da abertura passou a ser igual ao do Papai Noel.
 - Fotos dos produtos ampliadas no Magnific: `../../fotos/produtos/mercearia/hd/`.
 - Créditos Magnific gastos (aprovados pelo dono): 6.410 (saldo final 39.265).

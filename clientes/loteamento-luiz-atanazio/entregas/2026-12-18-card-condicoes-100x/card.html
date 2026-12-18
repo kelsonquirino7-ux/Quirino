@@ -4,7 +4,7 @@
 :root{--verde:#1F6B45;--verde-esc:#123F29;--terra:#C4522A;--creme:#EBD5AE;--papel:#FBF6EC}
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1080px;overflow:hidden;position:relative;font-family:"Montserrat",sans-serif;background:var(--verde-esc)}
-.foto{position:absolute;inset:0 0 auto 0;height:870px;background:url(fundo.jpg) 100% 30%/auto 1000px}
+.foto{position:absolute;inset:0 0 auto 0;height:870px;background:url(fundo.jpg) 38% 100%/auto 1100px}
 .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,0) 30%,rgba(10,30,18,.55) 100%)}
 .faixa{position:absolute;left:228px;top:205px;width:56px;height:560px;background:var(--terra);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .faixa span{writing-mode:vertical-rl;transform:rotate(180deg);font:900 26px "Montserrat";color:#fff;letter-spacing:3px;white-space:nowrap}
@@ -32,8 +32,10 @@ h1 em{font-style:normal;color:var(--terra)}
 .rod img{height:150px}
 .it{display:flex;align-items:center;gap:14px;color:var(--verde-esc)}
 .it span{display:block;font:600 18px "Montserrat";color:#4a4a3a}.it b{display:block;font:800 25px/1.2 "Montserrat"}
+.grupo{position:absolute;inset:0}
 </style>
 <div class="foto"></div>
+<div class="grupo">
 <div class="faixa"><span>LOTEAMENTO LUIZ ATANÁZIO</span></div>
 
 <div class="painel">
@@ -49,6 +51,7 @@ h1 em{font-style:normal;color:var(--terra)}
 
 <div class="cta"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 13l5 5L20 7" stroke="#1F6B45" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Aqui você tem o <b>total controle</b><br><b>das suas finanças.</b></p></div>
 
+</div>
 <div class="rod">
   <img src="../../identidade/logo-sobre-creme.png" alt="Loteamento Luiz Atanázio">
   <div class="it"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 22s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z" stroke="#1F6B45" stroke-width="2.2" fill="none"/><circle cx="12" cy="10" r="2.6" stroke="#1F6B45" stroke-width="2.2" fill="none"/></svg><div><span>Localização</span><b>Povoado Mucambo<br>Santanópolis-BA</b></div></div>

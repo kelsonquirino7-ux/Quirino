@@ -1,23 +1,22 @@
 # Faixa 4 m × 1 m — Loteamento Luiz Atanázio
 
-## Opção 1 (recomendada — para colocar no próprio terreno)
+## Opção 1 (recomendada — no próprio terreno)
 **LOTES À VENDA** · LOTEAMENTO LUIZ ATANÁZIO
-Lotes do tamanho do seu sonho
+Lotes de **10x25** em até **60x**
 📲 (75) 98157-5021 · Venha conferir as condições!
 
-## Opção 2 (para colocar na cidade / estrada)
+## Opção 2 (na cidade / estrada)
 **LOTEAMENTO LUIZ ATANÁZIO**
-Lotes a 10 minutos do centro de Santanópolis
-Venha conferir as condições
+Lotes de 10x25 em até 60x · a 10 min do centro de Santanópolis
 📲 (75) 98157-5021
 
 ## Opção 3 (curta, máxima leitura de longe)
-**LOTES À VENDA**
+**LOTES 10x25 EM ATÉ 60x**
 📲 (75) 98157-5021
 
 ## Hierarquia sugerida (opção 1)
-- Logo à esquerda, ocupando a altura toda (~80 cm).
-- "LOTES À VENDA": letra ~30 cm, verde escuro sobre fundo claro (ou branco sobre verde).
-- Telefone: letra ~22 cm, a 2ª coisa mais forte da faixa.
-- Frase "Lotes do tamanho do seu sonho": ~10 cm.
-- No máximo 3 linhas: quem passa de carro lê em 3 a 5 segundos.
+- Logo à esquerda, ~80 cm de altura.
+- "LOTES À VENDA": letra ~28 cm.
+- "10x25" e "60x": letra ~22 cm, em destaque (terracota ou dentro de selo).
+- Telefone: letra ~20 cm.
+- Máximo 3 linhas: quem passa de carro lê em 3 a 5 segundos.

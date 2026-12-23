@@ -1,0 +1,69 @@
+<!doctype html><meta charset="utf-8"><meta name="tamanho" content="1080x1350"><link rel="stylesheet" href="../../../../ferramentas/fontes.css">
+<!-- Card animado de Natal (1080x1350, 12,5 s). window.setT(segundos) desenha qualquer instante. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#6d040b;color:#fff;font-family:"Baloo 2"}
+body>*{position:absolute}
+#bg{inset:-60px;background:radial-gradient(620px 760px at 22% 52%,#e3161b 0,rgba(200,14,20,.75) 45%,transparent 100%),radial-gradient(520px 520px at 96% 20%,#a90d16 0,transparent 100%),linear-gradient(#3d0207,#7d060e 45%,#2c0105)}
+canvas{left:0;top:0}
+#fes{left:-80px;top:-95px;width:1240px;transform-origin:50% 0}
+#gui{left:-80px;top:425px;width:1240px;transform-origin:620px 925px}
+#sm{left:255px;top:0;width:130px;height:300px;transform-origin:50% 0}
+#sm i{position:absolute;left:64px;top:0;width:2px;height:190px;background:#c98a5a}#sm img{position:absolute;left:0;top:165px;width:130px}
+#gz{left:735px;top:0;width:110px;height:560px;transform-origin:50% 0}
+#gz i{position:absolute;left:51px;top:0;width:2.5px;height:414px;background:#c4373a}#gz i+i{left:57px}#gz img{position:absolute;left:0;top:399px;width:110px}
+.e{width:760px}#e1{left:-350px;top:-250px}#e2{left:670px;top:790px;width:720px}
+.t{left:0;width:1080px;text-align:center;font:400 190px/1 "Abril Fatface";letter-spacing:-1px}
+.t span{display:inline-block;padding:0 20px 30px;-webkit-background-clip:text;background-clip:text;color:transparent;background-repeat:no-repeat}
+.s{filter:drop-shadow(0 8px 16px rgba(40,0,2,.5))}
+#t1{top:296px;left:-40px}#t2{top:456px;font-size:232px}
+#t1 span{background-image:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%),linear-gradient(#fff 15%,#d5d3da 50%,#a9a6b2 62%,#f4f3f7 85%)}
+#t2 span{background-image:linear-gradient(105deg,transparent 42%,#fffbe0 50%,transparent 58%),linear-gradient(#ffe27a 15%,#ffc22e 48%,#ee9416 66%,#ffd75e 88%)}
+#p{left:0;width:1080px;top:700px;text-align:center;font:600 33px/1.25 "Baloo 2";text-shadow:0 2px 10px rgba(50,0,4,.8)}
+#logo{left:350px;top:1130px;width:380px;filter:drop-shadow(0 12px 20px rgba(20,0,2,.7))}
+#vin{inset:0;background:radial-gradient(circle at 50% 48%,transparent 55%,rgba(20,0,3,.5) 100%)}
+</style>
+<div id="bg"></div><canvas id="c1" width="1080" height="1350"></canvas>
+<div id="sm"><i></i><img src="elementos/estrela.png"></div>
+<img id="fes" src="elementos/festao.png">
+<img id="gui" src="elementos/guirlanda.png"><canvas id="cl" width="1080" height="1350" style="mix-blend-mode:screen"></canvas>
+<div class="t s" id="t1"><span>Feliz</span></div><div class="t s" id="t2"><span>Natal</span></div>
+<div id="gz"><i></i><i></i><img src="elementos/guizo.png"></div>
+<div id="p">Que não falte amor, união e mesa farta<br>na casa de cada família.</div>
+<img id="logo" src="../../identidade/logo-itamar-3d-transparente.png">
+<div id="vin"></div>
+<img class="e" id="e1" src="elementos/estrela-desfocada.png"><img class="e" id="e2" src="elementos/estrela-desfocada.png">
+<canvas id="c2" width="1080" height="1350" style="mix-blend-mode:screen"></canvas>
+<script>
+const $=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ent=(t,a,d)=>1-Math.pow(1-cl((t-a)/d),4);
+const mola=(t,a,d)=>{const x=cl((t-a)/d);return x<=0?0:x>=1?1:1-Math.exp(-6*x)*Math.cos(9*x)};
+let sd=9;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const po=[...Array(150)].map(()=>({x:R()*1080,y:R()*1400,r:.8+R()*2.4,v:14+R()*34,f:R()*6.3,k:.8+R()*2})),bk=[...Array(20)].map(()=>({x:R()*1080,y:R()*1350,r:9+R()*26,v:6+R()*14,f:R()*6.3}));
+const lz=[...Array(44)].map(()=>{const a=-.05+R()*3.24,r=352+R()*135;return{a,r,f:R()*6.3,k:1.4+R()*1.8,s:.7+R()*.6}});
+function brilho(c,x,y,r,o,cor){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,250,225,${o})`);g.addColorStop(.16,`rgba(${cor},${o*.75})`);g.addColorStop(1,`rgba(${cor},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+function flare(c,x,y,s,o){if(o<=0)return;brilho(c,x,y,46*s,o,'255,190,110');for(const[w,h]of[[230*s,2.6],[2.6,85*s]]){c.save();c.translate(x,y);c.scale(w,h);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(255,240,210,${o})`);g.addColorStop(1,'rgba(255,180,100,0)');c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()}}
+window.setT=t=>{const s=Math.sin;
+ $('bg').style.transform=`translate(${18*s(t*.5)}px,${14*s(t*.4+1)}px)`;
+ let e=ent(t,0,1.5);$('fes').style.transform=`translateY(${-330*(1-e)}px) rotate(${.55*s(t*1.1)}deg)`;
+ e=ent(t,.15,1.7);const rot=1.1*s(t*.8)-14*(1-e),dy=520*(1-e);$('gui').style.transform=`translateY(${dy}px) rotate(${rot}deg)`;
+ e=ent(t,.6,1.4);$('sm').style.transform=`translateY(${-330*(1-e)}px) rotate(${3.2*s(t*1.35)}deg)`;$('sm').lastElementChild.style.transform=`scaleX(${.72+.28*Math.cos(t*1.5)})`;
+ e=ent(t,1.1,1.4);const am=5+13*Math.exp(-Math.max(0,t-1.1)*.55),bal=am*s((t-1.1)*2.5);$('gz').style.transform=`translateY(${-600*(1-e)}px) rotate(${bal*.45}deg)`;
+ e=ent(t,0,2);$('e1').style.transform=`translate(${-260*(1-e)+10*s(t*.7)}px,${-200*(1-e)+12*s(t*.6)}px) rotate(${-14+t*2.6}deg)`;
+ $('e2').style.transform=`translate(${300*(1-e)+12*s(t*.6+2)}px,${200*(1-e)+12*s(t*.75)}px) rotate(${16-t*2.4}deg)`;
+ for(const[i,a,sx]of[['t1',.9,-1],['t2',1.3,1]]){e=ent(t,a,1.2);const el=$(i);el.style.opacity=cl((t-a)/.5);el.style.transform=`translate(${sx*90*(1-e)}px,0) scale(${1.12-.12*e})`;
+  el.style.filter=`blur(${14*(1-e)}px) drop-shadow(0 8px 16px rgba(40,0,2,.5))`;
+  let b=-60;for(const q of[2.4,6.2,10]){const u=(t-q-(sx>0?.25:0))/1.1;if(u>0&&u<1)b=u}
+  el.firstElementChild.style.backgroundSize='300% 100%,100% 100%';el.firstElementChild.style.backgroundPosition=(b<0?'-50% 0':`${100-100*b}% 0`)+',0 0'}
+ e=ent(t,2,1);$('p').style.opacity=cl((t-2)/.7);$('p').style.transform=`translateY(${34*(1-e)}px)`;
+ e=mola(t,2.6,1.3);$('logo').style.opacity=cl((t-2.6)/.2);$('logo').style.transform=`scale(${(.3+.7*e)*(1+.012*s(t*2))})`;
+ let c=$('c1').getContext('2d');c.clearRect(0,0,1080,1350);
+ for(const b of bk){const y=((b.y-b.v*t)%1450+1450)%1450-50;brilhoB(c,b.x+20*s(t*.5+b.f),y,b.r,.10+.07*s(t+b.f))}
+ for(const q of po){const y=((q.y+q.v*t)%1400+1400)%1400-20,o=.35+.45*s(t*q.k+q.f);if(o>0){c.fillStyle=`rgba(255,214,150,${o})`;c.beginPath();c.arc(q.x+16*s(t*.6+q.f),y,q.r,0,7);c.fill()}}
+ c=$('cl').getContext('2d');c.clearRect(0,0,1080,1350);const on=cl((t-1.2)/1);
+ for(const l of lz){const a=l.a-rot*Math.PI/180,x=540+l.r*Math.cos(a),y=1350+dy-l.r*s(a);brilho(c,x,y,24*l.s,on*(.42+.52*s(t*l.k*1.6+l.f)>0?on*(.42+.52*s(t*l.k*1.6+l.f)):0),'255,176,70')}
+ c=$('c2').getContext('2d');c.clearRect(0,0,1080,1350);const pu=(q,d)=>Math.max(0,1-Math.abs(t-q)/d);
+ flare(c,357,330,1.1,Math.max(pu(2.3,.6),pu(6.1,.6),pu(9.9,.6))*.95+.22*cl((t-2)/1)*(1+s(t*2)));
+ const an=bal*.45*Math.PI/180;if(t>2)flare(c,790-459*s(an),479,1.15,cl((t-2)/.8)*(.45+.3*s(t*2.3)))};
+function brilhoB(c,x,y,r,o){c.fillStyle=`rgba(255,150,100,${Math.max(0,o)})`;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+window.pronto=Promise.all([document.fonts.load('190px "Abril Fatface"'),document.fonts.load('600 33px "Baloo 2"'),...[...document.images].map(i=>i.decode())]).then(()=>setT(8));
+</script>

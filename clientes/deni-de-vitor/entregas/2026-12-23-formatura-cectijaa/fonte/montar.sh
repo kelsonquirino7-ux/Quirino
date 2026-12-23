@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Monta o Reels: bash montar.sh <pasta com IMG_2176.mov, IMG_2177.mov e IMG_2178.mp4 (nome pode ter prefixo)> <pasta temporária> <saida.mp4>
 set -euo pipefail
-U=$1; S=$2; O=$3; A="$(cd "$(dirname "$0")" && pwd)"; VIN="$A/../../../modelos/vinheta-9x16.png"
+U=$1; S=$2; O=$3; A="$(cd "$(dirname "$0")" && pwd)"; VIN="$A/vinheta-sem-arroba.png"
 mkdir -p "$S/q"   # apague q/ se mudar o lettering
 a=$(ls "$U"/*2176.mov); b=$(ls "$U"/*2177.mov); c=$(ls "$U"/*2178.mp4)
 # rosto do personagem principal no IMG_2177 (x,y em px do 4K ao longo do tempo)

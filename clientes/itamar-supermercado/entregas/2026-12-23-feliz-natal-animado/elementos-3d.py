@@ -1,11 +1,11 @@
-# Elementos 3D do video de Natal (Blender/Cycles). uso: python natal.py guirlanda|festao|estrela|guizo saida.png [escala%] [angulo]
+# Elementos 3D do video de Natal (Blender/Cycles). uso: python natal.py guirlanda|coroa|festao|estrela|guizo saida.png [escala%] [angulo]
 import bpy,sys,math,numpy as np
 from mathutils import Vector
 modo,out=sys.argv[1:3];pct=int(sys.argv[3]) if len(sys.argv)>3 else 100
 rng=np.random.default_rng(11)
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;r=sc.render
 r.engine='CYCLES';sc.cycles.samples=40 if pct>=100 else 16;sc.cycles.use_denoising=True;r.film_transparent=True;r.threads_mode='FIXED';r.threads=2
-RES={'guirlanda':(1240,1000),'festao':(1240,420),'estrela':(500,500),'guizo':(260,300)}[modo]
+RES={'coroa':(1240,1240),'guirlanda':(1240,1000),'festao':(1240,420),'estrela':(500,500),'guizo':(260,300)}[modo]
 r.resolution_x,r.resolution_y=RES;r.resolution_percentage=pct;sc.view_settings.view_transform='Standard'
 cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.ortho_scale=max(RES)/100
 co=bpy.data.objects.new('c',cam);co.location=(0,-40,0);co.rotation_euler=(math.pi/2,0,0);sc.collection.objects.link(co);sc.camera=co
@@ -54,29 +54,29 @@ def cipreste(p,ang,L,m):
                 for sg in(-1,1):ram(o+d*l*s,a+sg*.75,l*(.42 if n==2 else .34)*(1.08-s),n-1)
     ram(np.array(p,float),ang,L,2);curvas(np.array(Q),.017,m)
 OURO=mat('ouro',(1,.60,.20),.20,1);VERM=mat('verm',(.62,.008,.012),.16,.25,Coat_Weight=1.);AMAR=mat('amar',(1,.55,.03),.22,.6,Coat_Weight=.8)
-if modo=='guirlanda':
-    C0=np.array([0,0,-4.25]);R=4.15;tb=.62       # centro: px (620, 925) da camada
+if modo in('guirlanda','coroa'):
+    CO=modo=='coroa';C0=np.array([0,0,0 if CO else -4.25]);R=4.15;tb=.62       # centro: px (620, 925) da camada
     def toro(a,u,k=1.):
         rd=np.stack([np.cos(a),0*a,np.sin(a)],-1);n=rd*np.cos(u)[...,None]+np.array([0,-1,0])*np.sin(u)[...,None]
         return C0+rd*R+n*tb*k,n,np.stack([np.sin(a),0*a,-np.cos(a)],-1)
-    n=900;a=rng.uniform(-.12,np.pi+.12,n);u=rng.uniform(-np.pi*.35,np.pi*1.35,n);P,Nn,T=toro(a,u,.5)
+    n=1750 if CO else 900;a=rng.uniform(-np.pi,np.pi,n) if CO else rng.uniform(-.12,np.pi+.12,n);u=rng.uniform(-np.pi*.35,np.pi*1.35,n);P,Nn,T=toro(a,u,.5)
     ramos(P,Nn*.85+T*.8+rng.normal(size=(n,3))*.25,.85,VD,95)
-    malha(*(lambda A,U:(toro(A.ravel(),U.ravel(),.62)[0],[(i*24+j,(i+1)*24+j,(i+1)*24+(j+1)%24,i*24+(j+1)%24) for i in range(79) for j in range(24)]))(*np.meshgrid(np.linspace(-.2,np.pi+.2,80),np.linspace(0,2*np.pi,24,endpoint=False),indexing='ij')),mat('nucleo',(.008,.02,.008),.9))
+    malha(*(lambda A,U:(toro(A.ravel(),U.ravel(),.62)[0],[(i*24+j,(i+1)*24+j,(i+1)*24+(j+1)%24,i*24+(j+1)%24) for i in range(79) for j in range(24)]))(*np.meshgrid(np.linspace(-.2,(2*np.pi if CO else np.pi)+.2,80),np.linspace(0,2*np.pi,24,endpoint=False),indexing='ij')),mat('nucleo',(.008,.02,.008),.9))
     fita=mat('fita',(.50,.006,.012),.42,0,Sheen_Weight=.2)
-    for a0,sg in((.98,1),(2.35,-1)):
+    for a0,sg in((.98,1),(2.35,-1))+(((-.75,-1),(-2.3,1)) if CO else ()):
         s=np.linspace(-.6,np.pi+.6,140);A=a0+sg*(s-np.pi/2)*.20;V=[]
         for o in np.linspace(-.5,.5,14):
             p,nn,_=toro(A+o*.115+.012*np.sin(s*5+o*2),s,1.62+.07*math.cos(o*6)+0);V.append(p)
         V=np.stack(V,1).reshape(-1,3);malha(V,[(i*14+j,(i+1)*14+j,(i+1)*14+j+1,i*14+j+1) for i in range(139) for j in range(13)],fita)
     s=np.linspace(-.5,np.pi+.5,30)
-    for a0,sg in((1.42,-1),(.55,1),(1.98,1),(2.85,-1)):
+    for a0,sg in((1.42,-1),(.55,1),(1.98,1),(2.85,-1))+(((-1.25,1),(-.35,-1),(-1.85,-1),(-2.75,1)) if CO else ()):
         p,_,_=toro(a0+sg*(s-np.pi/2)*.13,s,1.70)
         for q in p:esfera(q,.052,VERM,20)
-    for a0,u0,rd,m in((1.18,1.75,.30,OURO),(2.12,1.2,.31,VERM),(.62,1.5,.31,AMAR),(2.72,1.9,.33,VERM),(1.66,2.1,.24,AMAR),(.22,1.3,.30,VERM),(2.98,.9,.25,OURO)):
+    for a0,u0,rd,m in((1.18,1.75,.30,OURO),(2.12,1.2,.31,VERM),(.62,1.5,.31,AMAR),(2.72,1.9,.33,VERM),(1.66,2.1,.24,AMAR),(.22,1.3,.30,VERM),(2.98,.9,.25,OURO))+(((-.55,1.4,.32,AMAR),(-1.05,1.9,.29,VERM),(-1.5,1.3,.31,OURO),(-2.02,1.7,.30,VERM),(-2.6,1.4,.32,AMAR)) if CO else ()):
         p,nn,_=toro(np.array([a0]),np.array([u0]),1.62);esfera(p[0],rd,m,64)
         bpy.ops.mesh.primitive_cylinder_add(radius=rd*.24,depth=rd*.3,location=tuple(p[0]+np.array([0,-.1,rd*1.02])));bpy.context.object.data.materials.append(OURO)
     cp=mat('cip',(.50,.30,.10),.4,.5)
-    for a0,da in((2.42,.5),(1.86,-.4),(1.02,.55),(1.30,-.5),(2.62,-.6),(.44,.4),(.80,-.7)):
+    for a0,da in((2.42,.5),(1.86,-.4),(1.02,.55),(1.30,-.5),(2.62,-.6),(.44,.4),(.80,-.7))+(((-.3,.5),(-.95,-.5),(-1.3,.5),(-1.75,-.5),(-2.15,.6),(-2.85,-.5)) if CO else ()):
         p,_,_=toro(np.array([a0]),np.array([1.2]),1.45);cipreste(p[0],a0+da,.95,cp)
 elif modo=='festao':
     P=[];D=[]

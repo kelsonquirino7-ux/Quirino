@@ -1,0 +1,2 @@
+- `lettering.html`: textos, tempos e emojis. `montar.sh`: cortes e render final (precisa dos brutos IMG_2176, 2177 e 2178, que não ficam no repositório).
+- Emojis animados: Noto Emoji Animation (Google, CC BY 4.0). `lottie.min.js`: lottie-web 5.13.0 (MIT).

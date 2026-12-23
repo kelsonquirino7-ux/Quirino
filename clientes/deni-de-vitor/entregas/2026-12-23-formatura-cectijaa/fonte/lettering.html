@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(../../../../../ferramentas/fontes/ttf/montserrat-latin-900-normal.ttf)}
+*{margin:0;box-sizing:border-box}html,body{background:transparent}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M}
+.sombra{position:absolute;inset:0 0 auto 0;height:1050px;background:linear-gradient(#001a0aa0,#001a0a70 60%,transparent)}
+.cena{position:absolute;inset:0;display:none}
+.txt{position:absolute;left:50%;top:365px;width:1000px;margin-left:-500px;text-align:center;color:#fff;line-height:1.02;text-transform:uppercase}
+.l{display:block;white-space:nowrap;margin-bottom:14px}
+.w{display:inline-block;text-shadow:0 6px 0 #004E1C,0 0 26px #000b;-webkit-text-stroke:14px #00330f;paint-order:stroke fill}
+.cx{background:#00802B;border-radius:22px;padding:.06em .24em .1em;-webkit-text-stroke:0;text-shadow:none;box-shadow:0 12px 30px #0008}
+.em{position:absolute;transform-origin:50% 60%}
+#conf{position:absolute;inset:0}
+</style>
+<div class="sombra"></div><canvas id="conf" width="1080" height="1920"></canvas><div id="r"></div>
+<script src="lottie.min.js"></script>
+<script>
+// tempo em segundos; linha: [texto, tamanho px, caixa?]; emoji: [código, x centro, y centro, tamanho, atraso]
+const CENAS=[
+ {a:0,b:2.25,l:[["Formatura",164],["2026",230,1]],e:[["1f393",540,285,300,.1],["2728",925,700,170,.4],["2728",155,700,170,.5]],conf:1},
+ {a:2.25,b:5.2,l:[["Colégio Estadual do Campo",56],["de Tempo Integral",56],["José Antônio",112,1],["de Almeida",108]],e:[["1f31f",540,285,260,.1]]},
+ {a:5.2,b:8.6,l:[["3º ano",220],["concluído!",142,1]],e:[["1f4da",540,285,270,.1]]},
+ {a:8.6,b:12.05,l:[["Cada passo",150],["valeu a pena",124,1]],e:[["1f49a",540,285,250,.1]]},
+ {a:12.05,b:15.2,l:[["Entrega de",138],["certificados",134,1]],e:[["1f393",540,285,280,.1],["2728",915,300,170,.4],["2728",165,300,170,.5]]},
+ {a:15.2,b:17.8,l:[["Parabéns,",164],["formandos!",146,1]],e:[["1f44f",540,280,270,.05],["1f389",165,300,230,.2],["1f389",915,300,230,.3,-1]],conf:1}];
+const r=document.getElementById('r'),pr=[];
+const c1=1.9,back=p=>p<=0?0:p>=1?1:1+(c1+1)*(p-1)**3+c1*(p-1)**2;
+for(const c of CENAS){const d=c.el=document.createElement('div');d.className='cena';c.ws=[];
+ const t=document.createElement('div');t.className='txt';d.append(t);
+ for(const[tx,sz,cx]of c.l){const l=document.createElement('span');l.className='l';l.style.fontSize=sz+'px';
+  for(const p of(cx?[tx]:tx.split(' '))){const w=document.createElement('span');w.className='w'+(cx?' cx':'');w.textContent=p;if(sz<80)w.style.webkitTextStrokeWidth='8px';l.append(w,' ');c.ws.push(w)}t.append(l)}
+ c.an=c.e.map(([k,x,y,s,at,fx])=>{const m=document.createElement('div');m.className='em';m.style.cssText=`left:${x-s/2}px;top:${y-55-s/2}px;width:${s}px;height:${s}px`;d.append(m);
+  const an=lottie.loadAnimation({container:m,renderer:'svg',autoplay:false,path:`emoji/${k}.json`});pr.push(new Promise(o=>an.addEventListener('DOMLoaded',o)));return{m,an,at,fx:fx||1}});
+ r.append(d)}
+const rnd=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
+const g=document.getElementById('conf').getContext('2d'),CO=['#00802B','#EB1C24','#fff','#FFD43B','#7ed957'];
+function quadro(t){g.clearRect(0,0,1080,1920);
+ for(const c of CENAS){const on=t>=c.a&&t<c.b;c.el.style.display=on?'block':'none';if(!on)continue;const u=t-c.a,sai=c.b>17?1:Math.min(1,(c.b-t)/.12);
+  c.el.style.opacity=sai;
+  c.ws.forEach((w,i)=>{const p=back((u-i*.09+.05)/.26);w.style.transform=`scale(${Math.max(0,p)*(1+.012*Math.sin(u*5))}) rotate(${(1-Math.min(1,p))*-8}deg)`});
+  for(const e of c.an){const p=back((u-e.at)/.3);e.m.style.transform=`translateY(${Math.sin(u*4+e.at*9)*10}px) scale(${Math.max(0,p)*e.fx},${Math.max(0,p)}) rotate(${Math.sin(u*3.2+e.at*5)*7}deg)`;
+   e.an.goToAndStop(Math.max(0,(u-e.at)*e.an.frameRate)%Math.max(1,e.an.totalFrames-1),true)}
+  if(c.conf)for(let i=0;i<80;i++){const v=520+rnd(i)*620,y=-60-rnd(i+99)*700+u*v,x=rnd(i+7)*1080+Math.sin(u*3+i)*40;g.save();g.translate(x,y);g.rotate(u*4*(rnd(i+3)-.5)*3+i);g.scale(1,Math.cos(u*7+i));g.fillStyle=CO[i%5];g.globalAlpha=.95;g.fillRect(-11,-17,22,34);g.restore()}
+ }}
+window.pronto=Promise.all([...pr,document.fonts.load('100px M')]).then(()=>{ // encolhe linhas que passariam de 940 px
+ for(const c of CENAS){c.el.style.display='block';for(const l of c.el.querySelectorAll('.l')){l.style.width='max-content';const w=l.offsetWidth;l.style.width='';if(w>940)l.style.fontSize=parseFloat(l.style.fontSize)*940/w+'px'}c.el.style.display='none'}});
+</script>

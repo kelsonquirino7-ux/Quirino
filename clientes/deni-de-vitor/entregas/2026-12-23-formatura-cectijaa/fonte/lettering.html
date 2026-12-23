@@ -3,7 +3,7 @@
 @font-face{font-family:M;src:url(../../../../../ferramentas/fontes/ttf/montserrat-latin-900-normal.ttf)}
 *{margin:0;box-sizing:border-box}html,body{background:transparent}
 body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M}
-.sombra{position:absolute;inset:0 0 auto 0;height:1050px;background:linear-gradient(#001a0aa0,#001a0a70 60%,transparent)}
+.sombra{position:absolute;inset:0 0 auto 0;height:850px;background:linear-gradient(#001a0a80,#001a0a55 60%,transparent)}
 .cena{position:absolute;inset:0;display:none}
 .txt{position:absolute;left:50%;top:365px;width:1000px;margin-left:-500px;text-align:center;color:#fff;line-height:1.02;text-transform:uppercase}
 .l{display:block;white-space:nowrap;margin-bottom:14px}
@@ -17,12 +17,12 @@ body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M}
 <script>
 // tempo em segundos; linha: [texto, tamanho px, caixa?]; emoji: [código, x centro, y centro, tamanho, atraso]
 const CENAS=[
- {a:0,b:2.25,l:[["Formatura",164],["2026",230,1]],e:[["1f393",540,285,300,.1],["2728",925,700,170,.4],["2728",155,700,170,.5]],conf:1},
- {a:2.25,b:5.2,l:[["Colégio Estadual do Campo",56],["de Tempo Integral",56],["José Antônio",112,1],["de Almeida",108]],e:[["1f31f",540,285,260,.1]]},
- {a:5.2,b:8.6,l:[["3º ano",220],["concluído!",142,1]],e:[["1f4da",540,285,270,.1]]},
- {a:8.6,b:12.05,l:[["Cada passo",150],["valeu a pena",124,1]],e:[["1f49a",540,285,250,.1]]},
- {a:12.05,b:15.2,l:[["Entrega de",138],["certificados",134,1]],e:[["1f393",540,285,280,.1],["2728",915,300,170,.4],["2728",165,300,170,.5]]},
- {a:15.2,b:17.8,l:[["Parabéns,",164],["formandos!",146,1]],e:[["1f44f",540,280,270,.05],["1f389",165,300,230,.2],["1f389",915,300,230,.3,-1]],conf:1}];
+ {a:0,b:2.3,l:[["Formatura",164],["2026",230,1]],e:[["1f393",540,285,300,.1],["2728",925,700,170,.4],["2728",155,700,170,.5]],conf:1},
+ {a:2.3,b:4.7,l:[["Colégio Estadual do Campo",56],["de Tempo Integral",56],["José Antônio",112,1],["de Almeida",108]],e:[["1f31f",540,285,260,.1]]},
+ {a:7.0333,b:9.3333,l:[["3º ano",220],["concluído!",142,1]],e:[["1f4da",540,285,270,.1]]},
+ {a:9.3333,b:12.0333,l:[["Cada passo",150],["valeu a pena",124,1]],e:[["1f49a",540,285,250,.1]]},
+ {a:4.7,b:7.0333,l:[["Entrega de",138],["certificados",134,1]],e:[["1f393",540,285,280,.1],["2728",915,300,170,.4],["2728",165,300,170,.5]]},
+ {a:12.0333,b:14.65,l:[["Parabéns,",164],["formandos!",146,1]],e:[["1f44f",540,280,270,.05],["1f389",165,300,230,.2],["1f389",915,300,230,.3,-1]],conf:1}];
 const r=document.getElementById('r'),pr=[];
 const c1=1.9,back=p=>p<=0?0:p>=1?1:1+(c1+1)*(p-1)**3+c1*(p-1)**2;
 for(const c of CENAS){const d=c.el=document.createElement('div');d.className='cena';c.ws=[];
@@ -35,7 +35,7 @@ for(const c of CENAS){const d=c.el=document.createElement('div');d.className='ce
 const rnd=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
 const g=document.getElementById('conf').getContext('2d'),CO=['#00802B','#EB1C24','#fff','#FFD43B','#7ed957'];
 function quadro(t){g.clearRect(0,0,1080,1920);
- for(const c of CENAS){const on=t>=c.a&&t<c.b;c.el.style.display=on?'block':'none';if(!on)continue;const u=t-c.a,sai=c.b>17?1:Math.min(1,(c.b-t)/.12);
+ for(const c of CENAS){const on=t>=c.a&&t<c.b;c.el.style.display=on?'block':'none';if(!on)continue;const u=t-c.a,sai=c.b>14?1:Math.min(1,(c.b-t)/.12);
   c.el.style.opacity=sai;
   c.ws.forEach((w,i)=>{const p=back((u-i*.09+.05)/.26);w.style.transform=`scale(${Math.max(0,p)*(1+.012*Math.sin(u*5))}) rotate(${(1-Math.min(1,p))*-8}deg)`});
   for(const e of c.an){const p=back((u-e.at)/.3);e.m.style.transform=`translateY(${Math.sin(u*4+e.at*9)*10}px) scale(${Math.max(0,p)*e.fx},${Math.max(0,p)}) rotate(${Math.sin(u*3.2+e.at*5)*7}deg)`;

@@ -63,7 +63,7 @@ def pl(x,y,dz=0):return(PC[0]+x*math.cos(ROT)-y*math.sin(ROT),PC[1]+x*math.sin(R
 paper,N,L,b=mat('papel',(.86,.84,.79),.7);bump(N,L,b,60,.12,.01)
 grid('papel',lambda a,c:pl((a-.5)*PW,(c-.5)*PH),30,30,paper,lambda a,c:(a,c),.035)
 IW=5.3;IH=IW/1.157;IY=.27
-ph,N,L,b=mat('foto',r=.38,tex=foto);L.new(b.inputs['Base Color'].links[0].from_socket,b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.28
+ph,N,L,b=mat('foto',r=.38,tex=foto);L.new(b.inputs['Base Color'].links[0].from_socket,b.inputs['Emission Color']);b.inputs["Emission Strength"].default_value=.28
 grid('foto',lambda a,c:pl((a-.5)*IW,(c-.5)*IH+IY,.021),30,30,ph,lambda a,c:(a,c))
 # ---- fitas
 fm,N,L,b=mat('fita',r=.42,tex=TMP+'-fita.png');b.inputs['Sheen Weight'].default_value=.04;b.inputs['Specular IOR Level'].default_value=.45

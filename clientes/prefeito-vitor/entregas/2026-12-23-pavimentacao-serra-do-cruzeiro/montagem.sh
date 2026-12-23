@@ -15,7 +15,7 @@ for c in "${CENAS[@]}"; do read -r arq ini t d <<<"$c"
   IN+=(-ss "$ini" -t "$d" -i "$RAW/$arq.mov")
   G+="[$i:v]$N,format=yuva420p,fade=t=in:st=0:d=$F:alpha=1,fade=t=out:st=$(echo "$d-$F-0.04"|bc):d=$F:alpha=1,setpts=PTS-STARTPTS+$t/TB[c$i];"
   G+="[b$((i-1))][c$i]overlay=eof_action=pass[b$i];"; i=$((i+1)); done
-IN+=(-loop 1 -t 3.6 -i "$RAIZ/clientes/prefeito-vitor/modelos/vinheta-9x16.png")
+IN+=(-loop 1 -t 3.6 -i "$AQUI/vinheta-sem-arroba.png")
 G+="[b$((i-1))]ass='$AQUI/video-efeitos.ass':fontsdir='$RAIZ/ferramentas/fontes/ttf',trim=0:48,setpts=PTS-STARTPTS,settb=1/30[p];"
 G+="[$i:v]$N,format=yuv420p,settb=1/30[vf];[p][vf]xfade=transition=fade:duration=0.6:offset=$FIM,format=yuv420p[v];"
 G+="[0:a:0]highpass=f=80,afftdn=nr=8,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo,atrim=0:48,afade=t=in:d=0.05,afade=t=out:st=47.2:d=0.7,apad=whole_dur=51[a]"

@@ -8,7 +8,7 @@ F=0.5   # duração da fusão (s)
 CENAS=("8213 7.7 2.6 3.4" "8207 1.0 7.6 3.9" "8213 3.5 14.9 3.3" "8211 1.6 17.7 4.4" "8208 1.0 25.2 4.0"
        "8224 0.0 30.4 4.6" "8212 1.0 36.2 3.7" "8225 0.5 39.4 3.5")
 FIM=47.4  # começa a fusão para a vinheta
-python3 "$RAIZ/ferramentas/efeitos.py" -c prefeito-vitor -f 9x16 -l "$AQUI/legenda.srt" -o "$AQUI/video-efeitos.ass"
+python3 "$RAIZ/ferramentas/efeitos.py" -c prefeito-vitor -f 9x16 -y 0.78 -l "$AQUI/legenda.srt" -o "$AQUI/video-efeitos.ass"
 N="scale=1080:1920:flags=bicubic,fps=30,setsar=1"
 IN=(-i "$RAW/8244.mov"); G="[0:v]$N,format=yuv420p[b0];"; i=1
 for c in "${CENAS[@]}"; do read -r arq ini t d <<<"$c"

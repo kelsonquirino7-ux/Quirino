@@ -78,11 +78,11 @@ def caixa_arredondada(w, h, r):
             f"l 0 {r:.0f} b 0 {k:.0f} {k:.0f} 0 {r:.0f} 0")
 
 
-def legenda_animada(cues, cfg, W, H, vertical, medir, S):
+def legenda_animada(cues, cfg, W, H, vertical, medir, S, altura=None):
     caixa, tcaixa = cor_ass(cfg["caixa"]), cor_ass(cfg["texto_caixa"])
     maxw = W * (0.80 if vertical else 0.70)
     maxp = 3 if vertical else 5
-    cy = H * (0.68 if vertical else 0.84)
+    cy = H * (altura or (0.68 if vertical else 0.84))
     esp = medir(" ") * 2  # espaço duplo ("\h ") para respirar entre as palavras
     ev = []
     for ini, fim, texto in cues:
@@ -148,6 +148,7 @@ def main():
     ap.add_argument("-l")
     ap.add_argument("-d")
     ap.add_argument("-o", required=True)
+    ap.add_argument("-y", type=float, help="altura da legenda, de 0 (topo) a 1 (base); padrão 0.68 no 9x16")
     a = ap.parse_args()
     cfg = json.loads((RAIZ / "clientes" / a.c / "video.json").read_text(encoding="utf-8"))
     vertical = a.f == "9x16"
@@ -159,7 +160,7 @@ def main():
     caixa, tcaixa = cor_ass(cfg["caixa"]), cor_ass(cfg["texto_caixa"])
     ev = []
     if a.l:
-        ev += legenda_animada(ler_srt(a.l), cfg, W, H, vertical, medir, S)
+        ev += legenda_animada(ler_srt(a.l), cfg, W, H, vertical, medir, S, a.y)
     if a.d:
         ev += destaques(a.d, W, H, vertical)
     cab = f"""[Script Info]

@@ -125,7 +125,7 @@ def pin(x,y,s):
     n=48;t=np.arange(n)*2*math.pi/n;v=np.concatenate([np.c_[x+r*s*np.cos(t),y+r*s*np.sin(t),np.full(n,z0+h*s)] for r,h in pr]);i=np.arange(len(v)).reshape(-1,n);j=np.roll(i,-1,1)
     o=mesh('pino',v,np.stack([i[:-1],j[:-1],j[1:],i[1:]],-1).reshape(-1,4),mat('pino',(.78,.13,.03),.25,.12),True)
     q=o.modifiers.new('s','SUBSURF');q.levels=q.render_levels=2
-    az,el=math.radians(-113),math.radians(35);d=np.array([math.cos(az)*math.cos(el),math.sin(az)*math.cos(el),math.sin(el)])
+    az,el=math.radians(-113),math.radians(45);d=np.array([math.cos(az)*math.cos(el),math.sin(az)*math.cos(el),math.sin(el)])
     bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=.5*s,location=tuple(np.array([x,y,z0+2.45*s])+d*.68*s));bpy.context.object.data.materials.append(white);bpy.ops.object.shade_smooth()
 pin(19.0,-5.2,1.25)
 # ---- ceu, sol, camera
@@ -139,8 +139,8 @@ mx=N.new('ShaderNodeMix');mx.data_type='RGBA';L.new(c2.outputs[0],mx.inputs[0]);
 lp=N.new('ShaderNodeLightPath');m2=N.new('ShaderNodeMix');m2.data_type='RGBA';L.new(lp.outputs['Is Camera Ray'],m2.inputs[0]);m2.inputs[6].default_value=(.45,.55,.68,1);L.new(mx.outputs[2],m2.inputs[7]);L.new(m2.outputs[2],bg.inputs[0]);bg.inputs[1].default_value=.8
 sl=bpy.data.lights.new('sol','SUN');sl.energy=5.4;sl.angle=.02;sl.color=(1,.80,.58);so=bpy.data.objects.new('sol',sl);sc.collection.objects.link(so);so.rotation_euler=(math.radians(52),0,math.radians(-58))
 cd=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cd);sc.collection.objects.link(co);sc.camera=co;cd.lens=62
-T=Vector((18.5,-11.5,-1.0));az=math.radians(-113);el=math.radians(35);co.location=T+Vector((math.cos(az)*math.cos(el),math.sin(az)*math.cos(el),math.sin(el)))*71
-co.rotation_euler=(T-co.location).to_track_quat('-Z','Y').to_euler();cd.shift_y=.115;cd.shift_x=.0
+T=Vector((18.5,-11.5,-1.0));az=math.radians(-113);el=math.radians(45);co.location=T+Vector((math.cos(az)*math.cos(el),math.sin(az)*math.cos(el),math.sin(el)))*70
+co.rotation_euler=(T-co.location).to_track_quat('-Z','Y').to_euler();cd.shift_y=.072;cd.shift_x=.012
 sc.render.engine='CYCLES';sc.cycles.samples=SPP;sc.cycles.use_denoising=True;sc.cycles.max_bounces=5
 sc.render.resolution_x=W;sc.render.resolution_y=int(W/1.157);sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.5
 sc.render.filepath=out;bpy.ops.render.render(write_still=True)

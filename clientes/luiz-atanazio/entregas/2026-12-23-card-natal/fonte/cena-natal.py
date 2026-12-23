@@ -57,12 +57,12 @@ def grid(n_,fn,nu,nv,m,uvf,thick=0):
     me.polygons.foreach_set('use_smooth',[True]*len(fs));o=bpy.data.objects.new(n_,me);sc.collection.objects.link(o);me.materials.append(m)
     if thick:s=o.modifiers.new('s','SOLIDIFY');s.thickness=thick;s.offset=0
     return o
-ROT=math.radians(-4);PC=(-1.12,.70);PW,PH=5.0,4.85
+ROT=math.radians(-4);PC=(-.85,.62);PW,PH=5.75,5.4
 def lift(x,y):return .06+.05*((x/2.5)**2)+.05*max(0,-x/2.5)*max(0,y/2.4)
 def pl(x,y,dz=0):return(PC[0]+x*math.cos(ROT)-y*math.sin(ROT),PC[1]+x*math.sin(ROT)+y*math.cos(ROT),lift(x,y)+dz)
 paper,N,L,b=mat('papel',(.86,.84,.79),.7);bump(N,L,b,60,.12,.01)
 grid('papel',lambda a,c:pl((a-.5)*PW,(c-.5)*PH),30,30,paper,lambda a,c:(a,c),.035)
-IW=4.56;IH=IW/1.157;IY=.27
+IW=5.3;IH=IW/1.157;IY=.27
 ph,N,L,b=mat('foto',r=.38,tex=foto);L.new(b.inputs['Base Color'].links[0].from_socket,b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.28
 grid('foto',lambda a,c:pl((a-.5)*IW,(c-.5)*IH+IY,.021),30,30,ph,lambda a,c:(a,c))
 # ---- fitas
@@ -90,17 +90,17 @@ def perp(f):
         e=1e-3;d=f(min(1,t+e))-f(max(0,t-e));return(-d[1],d[0],0)
     return w
 sm=lambda x:(lambda x:x*x*(3-2*x))(min(1,max(0,x)))
-K=np.array([2.13,-.93,.42])
+K=np.array([2.52,-1.28,.42])
 pinch=lambda a,q,A=.07:A*q*math.cos(a*math.pi*5)      # franzido perto do no
-f1=bez((1.05,5.5,.22),(1.45,3.0,.30),(1.75,1.0,.42),K);ribbon('vert',f1,lambda t:1.22-.62*sm((t-.45)/.55),perp(f1),fold=lambda a,t:pinch(a,sm((t-.7)/.3)))
-f2=bez((-4.5,-1.80,.20),(-2.0,-1.45,.26),(.6,-1.25,.40),K);ribbon('horiz',f2,lambda t:1.08-.5*sm((t-.5)/.5),perp(f2),fold=lambda a,t:pinch(a,sm((t-.75)/.25)),off=.15)
+f1=bez((1.62,5.5,.22),(1.98,3.0,.30),(2.2,.8,.42),K);ribbon('vert',f1,lambda t:1.22-.62*sm((t-.45)/.55),perp(f1),fold=lambda a,t:pinch(a,sm((t-.7)/.3)))
+f2=bez((-4.5,-2.05,.20),(-2.0,-1.75,.26),(.9,-1.58,.40),K);ribbon('horiz',f2,lambda t:1.08-.5*sm((t-.5)/.5),perp(f2),fold=lambda a,t:pinch(a,sm((t-.75)/.25)),off=.15)
 def tail(n_,*p,w0=.42,w1=1.12,cut=.0,off=0,am=.06,ph_=0):
     f=bez(K-np.array([0,.1,.12]),*p)
     c=lambda t:f(t)+np.array([0,0,am*math.sin(t*7+ph_)*sm(t*2)])
     ribbon(n_,c,lambda t:w0+(w1-w0)*sm(t/.55),perp(f),cut=cut,fold=lambda a,t:pinch(a,1-sm(t/.45),.09),off=off)
-tail('p2',(2.3,-2.6,.35),(2.6,-4.2,.2),(2.75,-5.8,.15),off=.3,w1=1.15,ph_=1)
-tail('p1',(1.85,-1.9,.55),(1.35,-2.9,.35),(.72,-4.05,.26),cut=.42,off=.1)
-tail('p3',(2.75,-1.6,.6),(3.5,-2.6,.4),(4.35,-3.9,.3),cut=.42,off=.55,ph_=2)
+tail('p2',(2.6,-2.8,.35),(2.75,-4.3,.2),(2.8,-5.8,.15),off=.3,w1=1.15,ph_=1)
+tail('p1',(2.25,-2.2,.55),(1.75,-3.1,.35),(1.15,-4.25,.26),cut=.42,off=.1)
+tail('p3',(3.1,-1.95,.6),(3.8,-2.9,.4),(4.6,-4.2,.3),cut=.42,off=.55,ph_=2)
 def loop(n_,ang,ln,tilt,off,wmax=1.12,hgt=.62):
     o=np.array([math.cos(ang),math.sin(ang),0]);s=np.array([-o[1],o[0],0]);up=np.array([0,0,1.])
     sg=1 if o[0]>0 else -1;s=s*sg                       # s aponta para cima na tela
@@ -109,7 +109,7 @@ def loop(n_,ang,ln,tilt,off,wmax=1.12,hgt=.62):
         a=2*math.pi*t;r=ln*(1-math.cos(a))/2;h=-hgt*math.sin(a)*(math.sin(a/2)**1.1)
         return K+np.array([0,0,.12+.30*math.sin(a/2)])+o*r+nn*h
     ribbon(n_,c,lambda t:.40+(wmax-.40)*sm(math.sin(math.pi*t)*1.25),lambda t:ax,n=220,fold=lambda a,t:pinch(a,1-sm(math.sin(math.pi*t)*1.6),.06),off=off)
-loop('l1',math.radians(180),1.86,math.radians(38),.0);loop('l2',math.radians(24),1.95,math.radians(38),.45)
+loop('l1',math.radians(184),1.62,math.radians(38),.0);loop('l2',math.radians(28),1.72,math.radians(38),.45)
 # no
 kn,N,L,b=mat('no',(.60,.008,.006),.28);b.inputs['Sheen Weight'].default_value=.3;tc=N.new('ShaderNodeTexCoord')
 def kf(a,c):

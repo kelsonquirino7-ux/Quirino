@@ -12,13 +12,13 @@ def nit(n,x,y,w):
     return f'<img class="prod" src="capa/{n}.png" style="left:{x}px;top:{y}px;width:{w}px">'
 PB,PC,PT,Q,V='panettone-bauducco-frutas-400g','chocottone-bauducco-908g','panettone-tommy-frutas-400g','queijo-reino-tina','vinho-pergola-tinto-suave-750ml'
 def so(*l): return ''.join(f'<i class="sombra" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"></i>' for x,y,w,h in l)
-sombra={'01-capa':so((60,885,400,55),(630,885,400,55),(40,1140,380,55),(440,1155,200,50),(660,1145,370,55)),
+sombra={'01-capa':so((110,960,410,60),(570,960,410,60),(100,1140,350,55),(440,1155,200,50),(630,1140,340,55)),
 '02-panettone-bauducco':so((245,1085,600,65)),'03-chocottone-bauducco':so((245,1085,600,65)),
 '04-panettone-tommy':so((235,1095,610,65)),'05-queijo-reino-tina':so((240,1115,340,50),(470,1000,380,60)),
 '06-vinho-pergola':so((410,1115,260,55))}
 cards=[
 ('01-capa','Feliz','Natal','Que não falte amor, união e mesa farta<br>na casa de cada família.',
- nit(PC,72,528,368)+nit(PB,642,528,368)+nit(V,450,512,180)+nit(PT,42,800,376)+nit(Q,650,790,392),''),
+ nit(PC,122,598,380)+nit(PB,582,598,380)+nit(V,449,508,180)+nit(PT,104,830,346)+nit(Q,624,828,350),''),
 ('02-panettone-bauducco','Panettone','Bauducco','Com frutas · 400 g',img(PB,265,555,550),''),
 ('03-chocottone-bauducco','Chocottone','Bauducco','Com gotas de chocolate · 908 g',img(PC,265,555,550),''),
 ('04-panettone-tommy','Panettone','Tommy','Com frutas · 400 g',img(PT,250,560,580),''),

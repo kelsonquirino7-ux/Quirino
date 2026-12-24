@@ -4,7 +4,7 @@
 .brilho{top:330px;height:860px;background:radial-gradient(closest-side,rgba(255,190,80,.5),rgba(255,120,40,.22) 50%,transparent)}
 .sombra{border-radius:50%;background:rgba(18,0,0,.8);filter:blur(16px)}
 /* Capa: produtos maiores e fundo mais suave */
-.c01 .fundo{inset:-30px;filter:blur(9px) brightness(1.12)}
+.c01 .fundo{inset:-16px;filter:blur(5px) brightness(1.16)}
 .c01 .prod{filter:drop-shadow(0 0 2px rgba(40,0,0,.55)) drop-shadow(0 12px 14px rgba(25,0,0,.6))}
-.c01 .logo{width:280px;left:400px;top:1196px}
+.c01 .logo{width:300px;left:390px;top:1182px}
 .c01 .t{top:150px}.c01 .s{top:400px}

@@ -1,0 +1,5 @@
+/* Mesmo layout do carrossel, com a mesa de ceia (cenário gerado no Magnific) no lugar da guirlanda */
+@import url(../2026-12-24-carrossel-natal/estilo.css);
+.fundo{inset:-12px;background:url(../../identidade/natal/mesa-ceia.jpg) center/cover;filter:blur(3px) brightness(1.22) saturate(1.05)}
+.brilho{top:330px;height:860px;background:radial-gradient(closest-side,rgba(255,190,80,.5),rgba(255,120,40,.22) 50%,transparent)}
+.sombra{border-radius:50%;background:rgba(18,0,0,.8);filter:blur(16px)}

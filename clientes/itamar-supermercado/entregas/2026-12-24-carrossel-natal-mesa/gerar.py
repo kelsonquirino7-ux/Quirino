@@ -17,8 +17,8 @@ sombra={'01-capa':so((110,960,410,60),(570,960,410,60),(100,1140,350,55),(440,11
 '04-panettone-tommy':so((235,1095,610,65)),'05-queijo-reino-tina':so((240,1115,340,50),(470,1000,380,60)),
 '06-vinho-pergola':so((410,1115,260,55))}
 cards=[
-('01-capa','Feliz','Natal','Tudo para a sua ceia ficar completa você encontra aqui no Itamar.',
- nit(PC,122,598,380)+nit(PB,582,598,380)+nit(V,449,508,180)+nit(PT,104,830,346)+nit(Q,624,828,350),'<div class="chamada"><b>Antecipe suas compras!</b></div>'),
+('01-capa','Feliz','Natal','Tudo para a sua ceia ficar completa<br>você encontra aqui no Itamar.<br>Antecipe suas compras!',
+ nit(PC,122,598,380)+nit(PB,582,598,380)+nit(V,449,508,180)+nit(PT,104,830,346)+nit(Q,624,828,350),''),
 ('02-panettone-bauducco','Panettone','Bauducco','Com frutas · 400 g',img(PB,265,555,550),''),
 ('03-chocottone-bauducco','Chocottone','Bauducco','Com gotas de chocolate · 908 g',img(PC,265,555,550),''),
 ('04-panettone-tommy','Panettone','Tommy','Com frutas · 400 g',img(PT,250,560,580),''),

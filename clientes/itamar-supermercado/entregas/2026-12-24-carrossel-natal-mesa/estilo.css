@@ -8,6 +8,4 @@
 .c01 .prod{filter:drop-shadow(0 0 2px rgba(40,0,0,.55)) drop-shadow(0 12px 14px rgba(25,0,0,.6))}
 .c01 .logo{width:300px;left:390px;top:1182px}
 .c01 .t{top:150px}.c01 .s{top:400px}
-.c01 .t{top:136px}.c01 .s{top:372px;font-size:32px}
-.chamada{left:0;width:1080px;top:425px;text-align:center}
-.chamada b{display:inline-block;background:#FFD302;color:#280E01;font:800 42px/1 "Baloo 2";padding:16px 36px 10px;border-radius:40px;box-shadow:0 8px 18px rgba(40,0,0,.5)}
+.c01 .t{top:126px}.c01 .s{top:366px}

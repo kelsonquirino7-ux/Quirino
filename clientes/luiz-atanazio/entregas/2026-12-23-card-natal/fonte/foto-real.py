@@ -1,4 +1,5 @@
 # Limpa a foto aerea real e redesenha a divisao dos lotes. Uso: python foto-real.py saida.jpg foto-limpa.jpg
+import sys;VERDE='--natural' not in sys.argv   # --natural mantem a cor original do chao
 import cv2,json,sys,os,numpy as np
 H=os.path.dirname(os.path.abspath(__file__));im=cv2.imread(H+'/foto-aerea-marcada.jpg').astype(np.float32);g=json.load(open(H+'/lotes-geometria.json'))
 g['contorno'][14]=[3227,2195]   # canto conferido na foto
@@ -26,6 +27,22 @@ im=np.clip(im,0,255);lab=cv2.cvtColor(im.astype(np.uint8),cv2.COLOR_BGR2LAB).ast
 lab[...,0]=lab[...,0]+cv2.createCLAHE(1.6,(6,6)).apply(lab[...,0].astype(np.uint8))*.35-lab[...,0]*.35
 lab[...,1]=128+(lab[...,1]-128)*1.6+2.5;lab[...,2]=128+(lab[...,2]-128)*1.6+6;lab[...,0]=128+(lab[...,0]-128)*1.2-9
 im=cv2.cvtColor(np.clip(lab,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR);cv2.imwrite(sys.argv[2],im,[1,95])
+# 4b) paisagem verde: tinge o chao de grama mantendo a textura real; estradas, casas e patio ficam como sao
+def poly(p,blur):
+    m=np.zeros((h,w),np.uint8);cv2.fillPoly(m,[np.array(p,np.int32)],255);return cv2.GaussianBlur(m,(0,0),blur)/255.
+road=poly([(236,-9),(480,-9),(860,34),(1060,72),(1290,86),(1400,52),(1440,-9),(1890,-9),(1820,45),(1640,122),(1545,150),(1562,330),(1602,560),(1652,900),(1692,1140),(1632,1140),(1592,860),(1562,640),(1502,330),(1466,180),(1350,170),(1100,146),(740,101),(400,60),(262,56),(236,40)],5)
+yard=np.maximum(poly([(-9,-9),(262,-9),(262,60),(240,350),(262,560),(290,640),(60,645),(-9,650)],8),poly([(205,662),(275,662),(275,840),(205,840)],5))
+keep=np.clip(1-road-yard,0,1);r=np.random.default_rng(5)
+def nz(s_):
+    q=cv2.resize(r.random((max(3,int(h/s_)),max(3,int(w/s_)))).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC);return q
+var=.5*nz(170)+.3*nz(60)+.2*nz(18)
+lab=cv2.cvtColor(im,cv2.COLOR_BGR2LAB).astype(np.float32);L0=lab[...,0];low=cv2.GaussianBlur(L0,(0,0),45)
+Lg=127+(low-low[keep>.5].mean())*.35+(L0-low)*1.05+(var-.5)*30
+already=np.clip((126-cv2.GaussianBlur(lab[...,1],(0,0),4))/6,0,1)*np.clip((150-cv2.GaussianBlur(L0,(0,0),4))/40,0,1)   # copas que ja sao verdes
+solo=np.clip((low-150)/55,0,1)   # onde o chao real e mais claro/arenoso, aparece mais terra
+falha=np.clip((var-.38)/.22,0,1)
+k=VERDE*keep*np.clip(.74-.26*solo-.16*(1-falha)-.55*already,0,1);tg=np.dstack([Lg,128-24+(var-.5)*10,128+39+(var-.5)*14]);lab=lab*(1-k[...,None])+tg*k[...,None]
+im=cv2.cvtColor(np.clip(lab,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)
 # 5) divisao dos lotes
 def draw(im,segs,closed,col,t):
     sh=np.zeros((h,w),np.uint8);ln=sh.copy()

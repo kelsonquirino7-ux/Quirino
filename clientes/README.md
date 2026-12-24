@@ -10,6 +10,7 @@ quando o cliente permitir.
 | `prefeito-vitor/` | Prefeito Vitor | Perfil pessoal / político |
 | `deni-de-vitor/` | Deni de Vitor | Perfil pessoal |
 | `itamar-supermercado/` | Itamar Supermercado | Comércio |
+| `sos-construtora/` | S.O.S Construtora (Henrique Machado) | Construtora |
 
 Em cada pasta:
 - `brief.md` — quem é, cores, fontes, contatos, o que pode e não pode.

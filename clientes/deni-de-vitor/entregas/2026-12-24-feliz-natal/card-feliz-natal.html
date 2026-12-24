@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><meta name="tamanho" content="1080x1920"><link rel="stylesheet" href="../../../../ferramentas/fontes.css">
+<!-- Story de Natal (1080x1920). Fundo, galhos e estrelas são desenhados por código (arte própria). -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:#A90C10;color:#fff}
+canvas{position:absolute;inset:0}
+.pol{position:absolute;background:linear-gradient(160deg,#fff,#ECE9E4);box-shadow:0 34px 60px #3a0000a6,0 6px 14px #3a000080}
+.pol .foto{background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #0002}
+.pol::before{content:"";position:absolute;top:17px;right:28px;width:54px;height:8px;background:radial-gradient(circle 4px,#aaa 96%,#0000) 0 0/18px 8px}
+.ic{position:absolute;display:flex;gap:20px;color:#3c3c3c}
+.ic svg{width:40px;height:40px;fill:currentColor}
+#p1{left:52px;top:590px;width:910px;height:710px;transform:rotate(-4deg);z-index:3}
+#p1 .foto{position:absolute;left:36px;top:42px;width:838px;height:540px;background-image:url(../../fotos/agenda/2026-12-natal-equipe-panetones.jpg);background-size:1347px auto;background-position:-299px -314px;filter:brightness(1.06) saturate(1.05)}
+#p1 .ic{left:40px;bottom:42px}
+#p2{left:520px;top:225px;width:480px;height:500px;transform:rotate(8deg);z-index:2}
+#p2 .foto{position:absolute;left:26px;top:40px;width:428px;height:358px;background-image:url(../../fotos/agenda/2026-12-natal-panetones-mesa.jpg);background-size:917px auto;background-position:-184px -331px;filter:brightness(1.06)}
+.nota{position:absolute;left:596px;top:1125px;width:424px;z-index:5;transform:rotate(6deg);filter:drop-shadow(0 16px 18px #3a0000a0)}
+.nota p{font:400 37px/1.28 Delius;color:#2E2723;padding:44px 34px 44px 44px;background:linear-gradient(115deg,#FBF7EF,#E9E2D5 45%,#F8F3EA 47%,#EEE7DB);
+clip-path:polygon(1% 4%,12% 1%,27% 4%,44% 1%,61% 3%,80% 0,99% 3%,97% 24%,100% 45%,97% 68%,99% 96%,83% 99%,66% 96%,48% 100%,30% 97%,14% 100%,2% 96%,4% 71%,0 48%,3% 25%)}
+.tit{position:absolute;left:176px;top:1445px;z-index:6}
+.feliz{position:absolute;left:225px;top:-88px;font:400 138px/1 "Mr Dafoe";z-index:2;text-shadow:0 5px 12px #5a0000}
+.natal{margin-left:148px;font:400 212px/1 "Paytone One";letter-spacing:-.03em;color:#FFCB52;text-shadow:0 8px 18px #5a0000b0}
+.cal{position:absolute;left:0;top:78px;width:124px;height:144px;border-radius:14px;background:#fff;color:#B40F13;text-align:center;box-shadow:0 10px 22px #4a0000a0;padding-top:36px}
+.cal::before{content:"";position:absolute;inset:0 0 auto;height:26px;border-radius:14px 14px 0 0;background:#00802B}
+.cal b{display:block;font:900 62px/1 Montserrat}.cal i{font:800 27px/1 Montserrat;font-style:normal;color:#2E2723}
+.rod{position:absolute;left:0;right:0;top:1702px;display:flex;justify-content:center;align-items:center;gap:36px;z-index:6}
+.rod img{height:112px}.rod s{width:3px;height:78px;background:#ffffff80}
+.rod span{font:800 34px Montserrat}
+</style>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div class="pol" id="p2"><div class="foto"></div><div class="ic" style="left:28px;bottom:28px"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg></div></div>
+<div class="pol" id="p1"><div class="foto"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 4 17l5 1-1-5A9 9 0 0 0 12 3z"/></svg><svg viewBox="0 0 24 24"><path d="M2 4h20L12 21l-2-9z"/></svg><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-6-7 6z"/></svg></div></div>
+<div class="nota"><p>Que a luz do Natal leve paz, saúde e união a cada lar da nossa gente!</p></div>
+<div class="tit"><div class="feliz">feliz</div><div class="cal"><b>25</b><i>DEZ</i></div><div class="natal">natal</div></div>
+<div class="rod"><img src="../../identidade/logo-deni-de-vitor-branco.png" alt="Deni de Vitor"><s></s><span>@denidevitorofc</span></div>
+<canvas id="fg" width="1080" height="1920" style="z-index:7"></canvas>
+<script>
+let s=11;const R=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296},r=(a,b)=>a+(b-a)*R();
+const g=bg.getContext('2d'),f=fg.getContext('2d');
+let q=g.createRadialGradient(540,820,80,540,900,1250);q.addColorStop(0,'#D5181B');q.addColorStop(.55,'#B00E12');q.addColorStop(1,'#700407');g.fillStyle=q;g.fillRect(0,0,1080,1920);
+// trama de tecido
+for(let y=0;y<1920;y+=9)for(let x=(y/9%2)*6;x<1080;x+=12){g.fillStyle=`rgba(${R()<.5?'60,0,0':'255,90,80'},${r(.04,.15)})`;g.beginPath();g.ellipse(x,y,5,2.4,-.5,0,7);g.fill()}
+function bokeh(c,n,a,b,al){for(let i=0;i<n;i++){const x=r(0,1080),y=r(0,1920),d=r(a,b),o=c.createRadialGradient(x,y,0,x,y,d);const k=r(.3,1)*al;o.addColorStop(0,`rgba(255,226,170,${k})`);o.addColorStop(.8,`rgba(255,205,130,${k*.6})`);o.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=o;c.beginPath();c.arc(x,y,d,0,7);c.fill()}}
+bokeh(g,26,14,48,.38);
+// galho de pinheiro: haste curva + agulhas em camadas
+function ramo(x,y,a,L,w,t){const n=L/2.1|0,bend=r(-.5,.5);let px=x,py=y,pts=[];for(let i=0;i<n;i++){const k=i/n,an=a+bend*k;px+=Math.cos(an)*2.1;py+=Math.sin(an)*2.1;pts.push([px,py,an,k])}
+ g.lineCap='round';g.strokeStyle='#3B2614';g.lineWidth=6*t;g.beginPath();pts.forEach(p=>g.lineTo(p[0],p[1]));g.stroke();
+ for(let c=0;c<3;c++)for(const [X,Y,A,k] of pts)for(const sd of [-1,1]){if(R()<.25)continue;const l=w*(1-.5*k)*r(.7,1.1)*(1-c*.14),an=A+sd*r(.35,1.05)*(1-.35*k),ex=X+Math.cos(an)*l,ey=Y+Math.sin(an)*l;
+  const h=r(126,142),li=[12,24,36][c]+r(-5,7);g.strokeStyle=`hsl(${h},${r(58,76)}%,${li*t}%)`;g.lineWidth=r(1.6,2.9);g.beginPath();g.moveTo(X,Y);g.quadraticCurveTo((X+ex)/2+Math.cos(A)*5,(Y+ey)/2+Math.sin(A)*5,ex,ey);g.stroke()}}
+function galho(x,y,a,L,w,t){g.save();g.shadowColor='rgba(40,0,0,.35)';g.shadowBlur=5;g.shadowOffsetY=5;
+ for(let i=1;i<6;i++){const k=i/6.2;for(const sd of [-1,1])ramo(x+Math.cos(a)*L*k,y+Math.sin(a)*L*k,a+sd*r(.55,.8),L*.5*(1.1-k),w*.85,t)}ramo(x,y,a,L,w,t);g.restore()}
+[[-60,560,-.15,430,.7],[1140,620,3.3,420,.7],[-60,330,.25,560,.8],[1140,300,2.9,480,.8],[-40,60,.62,600,.95],[1120,40,2.5,560,.95],[200,-60,1.25,430,1],[880,-60,1.85,390,1],[-60,820,-.3,330,.8]].forEach(p=>galho(p[0],p[1],p[2],p[3],62,p[4]));
+// estrela dourada facetada
+function estrela(c,x,y,d,a){c.save();c.translate(x,y);c.rotate(a);const P=[];for(let i=0;i<10;i++){const k=i%2?d*.45:d,t=-Math.PI/2+i*Math.PI/5;P.push([Math.cos(t)*k,Math.sin(t)*k])}
+ c.shadowColor='rgba(50,0,0,.6)';c.shadowBlur=d*.25;c.shadowOffsetY=d*.12;c.fillStyle='#C98A1B';c.beginPath();P.forEach(p=>c.lineTo(...p));c.fill();c.shadowColor='transparent';
+ for(let i=0;i<10;i++){const p=P[i],n=P[(i+1)%10],o=c.createLinearGradient(0,0,(p[0]+n[0])/1.6,(p[1]+n[1])/1.6);const m=(i*Math.PI/5-1.25+a),l=Math.cos(m+.9)*.5+.5,z=i%2?-9:9;o.addColorStop(0,`hsl(46,96%,${52+l*30+z}%)`);o.addColorStop(1,`hsl(37,86%,${30+l*28+z}%)`);c.fillStyle=o;c.strokeStyle=o;c.lineWidth=.8;c.beginPath();c.moveTo(0,0);c.lineTo(...p);c.lineTo(...n);c.closePath();c.fill();c.stroke()}
+ c.restore()}
+estrela(f,70,400,62,-.25);estrela(f,985,215,58,.3);estrela(f,960,1130,66,.25);estrela(f,410,215,38,.2);estrela(f,25,1880,150,.3);estrela(f,1062,1880,105,-.3);
+for(let i=0;i<150;i++){const x=r(0,1080),y=r(0,1920);if(x>40&&x<990&&y>560&&y<1480)continue;f.fillStyle=`rgba(255,${r(215,250)|0},${r(170,235)|0},${r(.35,.95)})`;f.beginPath();f.arc(x,y,r(1.2,4.2),0,7);f.fill()}
+</script>

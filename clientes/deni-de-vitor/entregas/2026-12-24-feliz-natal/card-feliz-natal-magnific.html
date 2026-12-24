@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><meta name="tamanho" content="1080x1920"><link rel="stylesheet" href="../../../../ferramentas/fontes.css">
+<!-- Story de Natal (1080x1920). Cenário gerado no Magnific (cenario-magnific.jpg); fotos, textos e logo originais por cima. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:#8A0A0E url(cenario-magnific.jpg) center/cover;color:#fff}
+canvas{position:absolute;inset:0}
+.pol{position:absolute;background:linear-gradient(160deg,#fff,#ECE9E4);box-shadow:0 34px 60px #3a0000a6,0 6px 14px #3a000080}
+.pol .foto{background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #0002}
+.pol::before{content:"";position:absolute;top:17px;right:28px;width:54px;height:8px;background:radial-gradient(circle 4px,#aaa 96%,#0000) 0 0/18px 8px}
+.ic{position:absolute;display:flex;gap:20px;color:#3c3c3c}
+.ic svg{width:40px;height:40px;fill:currentColor}
+#p1{left:52px;top:590px;width:910px;height:710px;transform:rotate(-4deg);z-index:3}
+#p1 .foto{position:absolute;left:36px;top:42px;width:838px;height:540px;background-image:url(../../fotos/agenda/2026-12-natal-equipe-panetones.jpg);background-size:1347px auto;background-position:-299px -314px;filter:brightness(1.06) saturate(1.05)}
+#p1 .ic{left:40px;bottom:42px}
+#p2{left:345px;top:235px;width:480px;height:500px;transform:rotate(5deg);z-index:2}
+#p2 .foto{position:absolute;left:26px;top:40px;width:428px;height:358px;background-image:url(../../fotos/agenda/2026-12-natal-panetones-mesa.jpg);background-size:917px auto;background-position:-184px -331px;filter:brightness(1.06)}
+.nota{position:absolute;left:596px;top:1125px;width:424px;z-index:5;transform:rotate(6deg);filter:drop-shadow(0 16px 18px #3a0000a0)}
+.nota p{font:400 37px/1.28 Delius;color:#2E2723;padding:44px 34px 44px 44px;background:linear-gradient(115deg,#FBF7EF,#E9E2D5 45%,#F8F3EA 47%,#EEE7DB);
+clip-path:polygon(1% 4%,12% 1%,27% 4%,44% 1%,61% 3%,80% 0,99% 3%,97% 24%,100% 45%,97% 68%,99% 96%,83% 99%,66% 96%,48% 100%,30% 97%,14% 100%,2% 96%,4% 71%,0 48%,3% 25%)}
+.tit{position:absolute;left:176px;top:1445px;z-index:6}
+.feliz{position:absolute;left:225px;top:-88px;font:400 138px/1 "Mr Dafoe";z-index:2;text-shadow:0 5px 12px #5a0000}
+.natal{margin-left:148px;font:400 212px/1 "Paytone One";letter-spacing:-.03em;color:#FFCB52;text-shadow:0 8px 18px #5a0000b0}
+.cal{position:absolute;left:0;top:78px;width:124px;height:144px;border-radius:14px;background:#fff;color:#B40F13;text-align:center;box-shadow:0 10px 22px #4a0000a0;padding-top:36px}
+.cal::before{content:"";position:absolute;inset:0 0 auto;height:26px;border-radius:14px 14px 0 0;background:#00802B}
+.cal b{display:block;font:900 62px/1 Montserrat}.cal i{font:800 27px/1 Montserrat;font-style:normal;color:#2E2723}
+.rod{position:absolute;left:0;right:0;top:1702px;display:flex;justify-content:center;align-items:center;gap:36px;z-index:6}
+.rod img{height:112px}.rod s{width:3px;height:78px;background:#ffffff80}
+.rod span{font:800 34px Montserrat}
+</style>
+<div class="pol" id="p2"><div class="foto"></div><div class="ic" style="left:28px;bottom:28px"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg></div></div>
+<div class="pol" id="p1"><div class="foto"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 4 17l5 1-1-5A9 9 0 0 0 12 3z"/></svg><svg viewBox="0 0 24 24"><path d="M2 4h20L12 21l-2-9z"/></svg><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-6-7 6z"/></svg></div></div>
+<div class="nota"><p>Que a luz do Natal leve paz, saúde e união a cada lar da nossa gente!</p></div>
+<div class="tit"><div class="feliz">feliz</div><div class="cal"><b>25</b><i>DEZ</i></div><div class="natal">natal</div></div>
+<div class="rod"><img src="../../identidade/logo-deni-de-vitor-branco.png" alt="Deni de Vitor"><s></s><span>@denidevitorofc</span></div>
+<canvas id="fg" width="1080" height="1920" style="z-index:7"></canvas>
+<script>
+let s=11;const R=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296},r=(a,b)=>a+(b-a)*R();
+const f=fg.getContext('2d');
+// estrela dourada facetada
+function estrela(c,x,y,d,a){c.save();c.translate(x,y);c.rotate(a);const P=[];for(let i=0;i<10;i++){const k=i%2?d*.45:d,t=-Math.PI/2+i*Math.PI/5;P.push([Math.cos(t)*k,Math.sin(t)*k])}
+ c.shadowColor='rgba(50,0,0,.6)';c.shadowBlur=d*.25;c.shadowOffsetY=d*.12;c.fillStyle='#C98A1B';c.beginPath();P.forEach(p=>c.lineTo(...p));c.fill();c.shadowColor='transparent';
+ for(let i=0;i<10;i++){const p=P[i],n=P[(i+1)%10],o=c.createLinearGradient(0,0,(p[0]+n[0])/1.6,(p[1]+n[1])/1.6);const m=(i*Math.PI/5-1.25+a),l=Math.cos(m+.9)*.5+.5,z=i%2?-9:9;o.addColorStop(0,`hsl(46,96%,${52+l*30+z}%)`);o.addColorStop(1,`hsl(37,86%,${30+l*28+z}%)`);c.fillStyle=o;c.strokeStyle=o;c.lineWidth=.8;c.beginPath();c.moveTo(0,0);c.lineTo(...p);c.lineTo(...n);c.closePath();c.fill();c.stroke()}
+ c.restore()}
+estrela(f,960,1130,66,.25);
+</script>

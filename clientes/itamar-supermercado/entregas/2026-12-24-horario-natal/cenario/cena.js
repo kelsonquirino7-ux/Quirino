@@ -4,12 +4,13 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 let sd=7;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};const rr=(a,b)=>a+(b-a)*R();
 const V=(x,y,z=0)=>new T.Vector3((x-540)/100,(720-y)/100,z);
-const S=2,W=1080,H=1440;
+const ST=location.search.includes('story'); // story: 1080x1920, 240 px a mais em cima e embaixo
+const S=2,W=1080,H=ST?1920:1440;
 const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(S);r.setSize(W,H);document.body.append(r.domElement);
 r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.92;
 const sc=new T.Scene();const pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.03).texture;sc.environmentIntensity=.42;
-const cam=new T.OrthographicCamera(-5.4,5.4,7.2,-7.2,.1,60);cam.position.z=30;
-const sun=new T.DirectionalLight(0xfff0d8,3.1);sun.position.set(-6,9,13);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-8,right:8,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;sc.add(sun);
+const cam=new T.OrthographicCamera(-5.4,5.4,H/200,-H/200,.1,60);cam.position.z=30;
+const sun=new T.DirectionalLight(0xfff0d8,3.1);sun.position.set(-6,9,13);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-8,right:8,top:ST?12:9,bottom:ST?-12:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;sc.add(sun);
 const M=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.5,side:T.DoubleSide,...o});
 const gold=M(0xd9952f,{metalness:.85,roughness:.32}),satin=M(0x9c060d,{roughness:.36,sheen:1,sheenColor:new T.Color(0xff5a4a),sheenRoughness:.4,clearcoat:.15}),
  gsatin=M(0xc47a1c,{roughness:.33,metalness:.35,sheen:1,sheenColor:new T.Color(0xffe0a0)}),red=M(0x8a0509,{roughness:.75,specularIntensity:.3});
@@ -17,7 +18,7 @@ const add=(g,m,p=sc)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true
 // fundo de feltro
 {const c=document.createElement('canvas');c.width=1024;c.height=1024;const x=c.getContext('2d');x.fillStyle='#07301a';x.fillRect(0,0,1024,1024);
 for(let i=0;i<90000;i++){x.strokeStyle=R()<.5?'rgba(0,20,6,.25)':'rgba(60,130,70,.16)';const a=rr(0,1024),b=rr(0,1024);x.beginPath();x.moveTo(a,b);x.lineTo(a+rr(-5,5),b+rr(-5,5));x.stroke()}
-const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;add(new T.PlaneGeometry(14,17),M(0xffffff,{map:t,roughness:1}))}
+const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;add(new T.PlaneGeometry(14,ST?22:17),M(0xffffff,{map:t,roughness:1}))}
 // fita genérica: linha central + direção da largura
 function fita(pts,wid,dir,{n=140,k=14,mat=satin,edge=gold,notch=0,off=null,ew=.07,parent=sc}={}){
  const cv=new T.CatmullRomCurve3(pts);
@@ -87,16 +88,16 @@ const placa=(m)=>{const l=95+m,t=202+m,rg=986-m,b=1330-m,s=new T.Shape();const X
  const f=new T.Shape();f.moveTo(0,-.32);f.bezierCurveTo(.24,-.25,.16,.05,.02,.38);f.bezierCurveTo(-.06,.1,-.24,-.15,0,-.32);const fm=new T.Mesh(new T.ShapeGeometry(f,24),new T.MeshBasicMaterial({color:0xfff3c0,toneMapped:false,depthTest:false,transparent:true}));fm.renderOrder=10;fm.position.set(0,.02,.2);g.add(fm);
  const pl=new T.PointLight(0xff9a3c,9,5,1.8);pl.position.copy(V(1000,230,2.4));sc.add(pl)}
 // composição
-[[250,-20,205,2.3],[60,30,-25,2.2],[-30,70,8,2.2],[180,70,-5,1.6],[640,-30,-25,1.9],[720,-40,215,1.4],[930,60,200,1.8],[880,-20,-60,1.8],[-40,260,-18,1.4],[-40,350,12,1.4],[-30,400,-30,1.2],[-50,860,-8,1.7],[-40,960,20,1.6],[-40,900,-35,1.5],[-40,1210,10,1.6],[-50,1190,-28,1.5],[-30,1330,-12,1.9],[20,1460,28,1.7],[1130,640,165,1.6],[1120,600,205,1.5],[1130,700,185,1.4],[1130,1170,160,1.6],[1130,1230,185,1.6],[1130,1160,205,1.4],[860,1470,140,1.9],[760,1470,165,1.7],[700,1480,115,1.1],[1110,330,190,1.2]].forEach(a=>galho(...a,rr(.15,.4)));
+[[250,-20,205,2.3],[60,30,-25,2.2],[-30,70,8,2.2],[180,70,-5,1.6],[640,-30,-25,1.9],[720,-40,215,1.4],[930,60,200,1.8],[880,-20,-60,1.8],[-40,260,-18,1.4],[-40,350,12,1.4],[-30,400,-30,1.2],[-50,860,-8,1.7],[-40,960,20,1.6],[-40,900,-35,1.5],[-40,1210,10,1.6],[-50,1190,-28,1.5],[-30,1330,-12,1.9],[20,1460,28,1.7],[1130,640,165,1.6],[1120,600,205,1.5],[1130,700,185,1.4],[1130,1170,160,1.6],[1130,1230,185,1.6],[1130,1160,205,1.4],[860,1470,140,1.9],[760,1470,165,1.7],[700,1480,115,1.1],[1110,330,190,1.2],...(ST?[[-40,-60,5,2.4],[-40,-170,-12,2.5],[120,-270,-50,2.2],[330,-280,-70,2.1],[520,-290,-105,2],[1120,-60,178,2.3],[1120,-170,195,2.5],[960,-280,235,2.2],[760,-280,250,2.1],[-40,1500,-8,2.3],[-40,1610,15,2.5],[140,1710,55,2.2],[340,1720,75,2.1],[560,1720,100,2],[1120,1560,185,2.4],[1120,1640,165,2.3],[960,1710,125,2.2],[760,1720,105,2.1]]:[])].forEach(a=>galho(...a,rr(.15,.4)));
 {const im=new T.InstancedMesh(agG,agM,ag.length);im.castShadow=im.receiveShadow=true;ag.forEach(([m,c],i)=>{im.setMatrixAt(i,m);im.setColorAt(i,c)});sc.add(im)}
 bola(78,178,.77);
 frutas(810,80,[[-30,-28,17],[5,-14,16],[-28,10,17],[2,32,16],[32,26,16]]);frutas(85,32,[[0,0,17]]);frutas(25,430,[[-32,-14,18],[0,-16,17],[-2,32,18],[34,14,17],[-30,28,15]]);frutas(35,1375,[[-18,-6,18],[24,-20,18],[14,24,17],[-28,34,17]]);
 pinha(1062,498,.92,-.5,.35);pinha(32,1062,.95,-.5,-.25);
 presente(-42,650,2.5,3.1,.42,-.15,.35,.62);presente(985,1400,3.0,2.2,.33,.2,.15,.72);
-const z1=new T.Vector3(0,0,1);
+if(ST){bola(300,-95,.62);bola(880,-120,.5);frutas(560,-110,[[-30,-14,18],[8,-26,17],[30,8,18],[-8,22,17]]);pinha(90,-90,.85,-.5,.5);bola(190,1590,.72);pinha(480,1585,.9,-.5,-.4);frutas(700,1580,[[-30,-14,18],[8,-26,17],[30,8,18],[-8,24,17]]);bola(930,1610,.55)}
 const solta=(p,w=.55,a0=.6,a1=1.8)=>fita(p,()=>w,s=>{const a=a0+(a1-a0)*s;return new T.Vector3(.5*Math.cos(a),Math.cos(a),Math.sin(a))},{n:200});
 solta([V(400,190,.5),V(320,175,.6),V(240,185,.6),V(170,235,.45)],.5,.2,.5);solta([V(680,190,.5),V(770,175,.6),V(850,185,.6),V(910,235,.45)],.5,.2,.5);
 fita([V(1120,770,.5),V(1050,800,.7),V(1015,860,.8),V(1035,930,.6),V(1068,1000,.5),V(1040,1075,.7),V(960,1120,.4)],()=>.62,s=>new T.Vector3(1,.55-.4*s,.45+.5*Math.sin(s*6)),{n:220});
-fita([V(150,1480,.4),V(210,1405,.7),V(300,1375,.8),V(380,1405,.6),V(430,1480,.4)],()=>.6,s=>new T.Vector3(.7*(s-.5)*2,1,.5),{n:200});
+fita([...(ST?[V(-60,1530,.4),V(60,1520,.5)]:[]),V(150,1480,.4),V(210,1405,.7),V(300,1375,.8),V(380,1405,.6),V(430,1480,.4),...(ST?[V(520,1490,.5),V(640,1440,.6),V(780,1440,.4),V(930,1450,.3)]:[])],()=>.6,s=>new T.Vector3(.7*(s-.5)*2,1,.5),{n:200});
 laco(540,157,.95,.97,0,satin,gold);
 r.render(sc,cam);window.pronto=1;

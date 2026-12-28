@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Serifa;src:url(../../../../ferramentas/fontes/source-serif-4-latin-600-normal.woff2)}
+@font-face{font-family:Script;src:url(../../../../ferramentas/fontes/great-vibes-latin-400-normal.woff2)}
+@font-face{font-family:Sans;src:url(../../../../ferramentas/fontes/montserrat-latin-300-normal.woff2)}
+@font-face{font-family:Sans;font-style:italic;src:url(../../../../ferramentas/fontes/montserrat-latin-300-italic.woff2)}
+*{margin:0}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;color:#fff}
+#som{position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(12,10,8,.62) 60%,rgba(12,10,8,.66) 82%,rgba(12,10,8,.5))}
+#esc{position:absolute;inset:0;background:rgba(12,10,8,.62);opacity:0}
+.g{position:absolute;left:50%;top:1320px;transform:translate(-50%,-50%);display:none;white-space:nowrap}
+.l{display:flex;align-items:baseline;gap:26px}
+.w{display:inline-block;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.i{font:italic 300 66px/1.1 Sans;letter-spacing:-.02em}.s{font:300 66px/1.1 Sans}
+.b{font:600 168px/.92 Serifa;letter-spacing:-.045em;color:#dcdad7}
+.c{font:400 172px/.9 Script;padding:0 34px 40px 14px;margin:0 -34px -40px -14px}
+</style><div id=som></div><div id=esc></div><script>
+// tipo|texto (i = sans itálica, s = sans, b = serifada grande, c = manuscrita). [início, fim, linhas[recuo,tamanho?,palavras]]
+const G=[
+[0.00,1.80,[[70,'i|já i|pensou i|em'],[0,'b|conseguir'],[20,'s|seu s|próprio c|espaço?']]],
+[1.80,3.77,[[60,'i|comece i|a'],[0,'b|pensar s|no s|seu'],[70,'c|futuro c|agora']]],
+[3.77,5.47,[[60,'i|no'],[0,'b|Loteamento'],[90,'c|Luiz c|Atanásio']]],
+[5.47,7.17,[[50,'i|aqui i|no i|povoado i|do'],[0,'b|Mucambo']]],
+[7.17,8.79,[[50,'i|você i|possui i|essa'],[0,'c|oportunidade']]],
+[8.79,11.33,[[60,'i|a i|apenas'],[0,'b|10 b|minutos'],[0,'s|do s|centro s|de'],[60,'c|Santanópolis',null,34]]],
+[11.33,13.27,[[50,'i|com i|terreno i|de'],[0,'b|10 s|por b|25'],[190,'c|metros']]],
+[13.27,14.91,[[60,'i|você i|pode'],[0,'b|construir'],[90,'s|do s|seu c|jeito']]],
+[14.91,16.41,[[60,'i|além i|da'],[0,'b|facilidade'],[90,'s|de c|pagamento']]],
+[16.41,18.03,[[40,'i|em i|até'],[0,'B|60 c|vezes']]],
+[18.03,19.71,[[60,'i|seu'],[0,'b|sonho'],[20,'s|não s|precisa c|esperar']]],
+[19.71,21.13,[[60,'i|dê i|o'],[0,'b|primeiro'],[110,'c|passo c|hoje']]],
+[21.13,22.51,[[0,'b|Loteamento'],[90,'c|Luiz c|Atanásio']]],
+[22.51,24.13,[[60,'i|o i|começo i|de i|uma'],[0,'b|grande'],[80,'c|conquista']]],
+];
+const FIM=[24.13,99,[[60,'i|conheça i|o',24.23],[0,'b|Loteamento',24.33],[90,'c|Luiz c|Atanásio',24.53],[0,'t|Povoado t|do t|Mucambo t|· t|Santanópolis t|– t|BA',25.13]]];
+document.head.insertAdjacentHTML('beforeend','<style>.B{font:600 300px/.85 Serifa;letter-spacing:-.05em;color:#dcdad7}.t{font:300 42px/1 Sans;padding-top:52px;margin-right:-8px}</style>');
+let els=[],n=0;
+function monta(P){[...G,FIM].forEach((g,gi)=>{const d=document.createElement('div');d.className='g';d._t=[g[0],g[1]];if(g===FIM)d.style.top='960px';
+ g[2].forEach(([rec,ws,t0,mt])=>{const l=document.createElement('div');l.className='l';l.style.marginLeft=rec+'px';if(mt)l.style.marginTop=mt+'px';
+  ws.split(' ').forEach((x,k)=>{const[c,tx]=x.split('|');const e=document.createElement('span');e.className='w '+c;e.textContent=tx;
+   e._t=t0!=null?t0+k*.06:P[n++][1];e._c=c;l.append(e);els.push(e)});d.append(l)});document.body.append(d)});
+ if(n!==P.length)throw Error('palavras '+n+' != '+P.length)}
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-Math.pow(1-cl(x),3);
+function seek(t){document.querySelectorAll('.g').forEach(d=>{const on=t>=d._t[0]-1e-6&&t<d._t[1]-1e-6;d.style.display=on?'block':'none';
+  d.style.opacity=d._t[1]>90?1:cl((d._t[1]-t)/.12)});
+ esc.style.opacity=ez((t-24.03)/.5);
+ els.forEach(e=>{const u=(t-e._t+.06),sc=e._c==='c';const p=ez(u/(sc?.5:.3));
+  e.style.opacity=sc?cl(u/.08):p;
+  if(sc)e.style.clipPath=p>=1?'none':`inset(-60px ${100-p*100}% -60px -20px)`;
+  else{e.style.transform=`translateY(${(1-p)*26}px)`;e.style.filter=p<1?`blur(${(1-p)*8}px)`:'none'}})}
+</script>

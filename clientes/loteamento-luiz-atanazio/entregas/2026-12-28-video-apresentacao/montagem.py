@@ -55,8 +55,20 @@ run("ffmpeg","-v","error","-y",*e,"-filter_complex",MIX,T/"m0.wav")
 r=sp.run(["ffmpeg","-hide_banner","-i",T/"m0.wav","-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr
 j=json.loads(r[r.rindex("{"):r.rindex("}")+1])
 run("ffmpeg","-v","error","-y","-i",T/"m0.wav","-af",f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}","-ar","48000","-ac","2",T/"fala.wav")
+# trilha (Magnific): música com dois compassos repetidos para o acorde final cair na tela do logo; pássaros sem o zumbido grave.
+# bem baixa durante a fala, sobe devagar quando ela termina
+fv=ini[-1]-.25;sobe=lambda a,b:f"volume='pow(10,({a}+{b-a}*clip((t-{fv:.2f})/1.2,0,1))/20)':eval=frame"
+run("ffmpeg","-v","error","-y","-i",T/"fala.wav","-i",AQ/"trilha/musica.mp3","-i",AQ/"trilha/passaros.mp3","-filter_complex",
+ "[1:a]aresample=48000,asplit=3[a][b][c];[a]atrim=0:13.25,asetpts=PTS-STARTPTS[a1];[b]atrim=9.57:15.04,asetpts=PTS-STARTPTS[b1];[c]atrim=11.38,asetpts=PTS-STARTPTS[c1];"
+ f"[a1][b1]acrossfade=d=0.06:c1=qsin:c2=qsin[ab];[ab][c1]acrossfade=d=0.06:c1=qsin:c2=qsin,{sobe(-20,-10)},afade=t=in:d=1.2[mu];"
+ f"[2:a]aresample=48000,highpass=f=2500:p=2,highpass=f=2500:p=2,adelay=900:all=1,{sobe(9,14)}[pa];"
+ f"[mu][pa]amix=inputs=2:normalize=0:duration=longest,atrim=0:{TOT},afade=t=out:st={TOT-1.6:.2f}:d=1.6,asplit[t1][t2];"
+ "[0:a][t1]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.84:level=0[o]","-map","[o]","-ar","48000",T/"final.wav","-map","[t2]","-ar","48000",T/"trilha.wav")
+if "--so-audio" in sys.argv:  # troca só o som do video.mp4 já montado
+    run("ffmpeg","-v","error","-y","-i",AQ/"video.mp4","-i",T/"final.wav","-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",TOT,T/"novo.mp4")
+    shutil.copy(T/"novo.mp4",AQ/"video.mp4");sys.exit()
 nc=len(CENAS);F="";at="0:v"
 for k in range(1,nc): F+=f"[{at}][{k}:v]xfade=transition=fade:duration={0.07 if CENAS[k-1][3]==CENAS[k][3]=="rep" else X}:offset={ini[k]:.4f}[x{k}];";at=f"x{k}"
 F+=f"[{at}][{nc}:v]overlay=eof_action=repeat,format=yuv420p[v]"
-run("ffmpeg","-v","error","-y",*[x for k in range(nc) for x in("-i",T/f"c{k}.mp4")],"-framerate",FPS,"-i",T/"leg/%04d.png","-i",T/"fala.wav","-filter_complex",F,"-map","[v]","-map",f"{nc+1}:a",
+run("ffmpeg","-v","error","-y",*[x for k in range(nc) for x in("-i",T/f"c{k}.mp4")],"-framerate",FPS,"-i",T/"leg/%04d.png","-i",T/"final.wav","-filter_complex",F,"-map","[v]","-map",f"{nc+1}:a",
  "-c:v","libx264","-preset","medium","-crf","21","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",TOT,AQ/"video.mp4")

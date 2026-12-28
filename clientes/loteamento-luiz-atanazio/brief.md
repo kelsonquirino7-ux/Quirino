@@ -18,10 +18,11 @@ Loteamento no Povoado do Mucambo, Santanópolis (BA). Comércio imobiliário.
 
 ## Preferências do dono para os vídeos
 - Ritmo calmo: cenas longas, em velocidade real, com as falas inteiras e contínuas (não recortar nem inserir silêncio no meio da gravação).
-- Contato só na tela final, depois da fala, sem legenda da fala junto.
+- Sem zoom nas imagens. Vídeo horizontal em peça vertical: a imagem em cima e a mesma embaixo, espelhada
   (sentido oposto), as duas preenchendo a tela toda, sem faixa desfocada.
-- Logo e contato só na tela final, depois da fala, sem legenda nem outros textos junto; sem logo no canto.
+- Contato só na tela final, depois da fala, sem legenda da fala junto.
 - Áudio limpo, sem ruído de fundo.
+- Trilha: música instrumental bem suave (paz, tranquilidade) com pássaros cantando, bem abaixo da voz (`trilha/` na entrega de 2026-12-28).
 
 ## A confirmar
 - Instagram: [PREENCHER]

@@ -6,18 +6,19 @@ Loteamento no Povoado do Mucambo, Santanópolis (BA). Comércio imobiliário.
 - A 10 minutos do centro de Santanópolis
 - Terrenos de 10 x 25 m
 - Pagamento em até 60 vezes
+- Contato: 75 98157-5021 (enviado pelo dono)
 
 ## Identidade
 - Logo oficial: `identidade/logo-luiz-atanazio-fundo-verde.png` (casa com telhado terracota e "L" branco, fundo verde). Grafia: **Atanázio**, com Z.
 
 ## Preferências do dono para os vídeos
-- Ritmo calmo: cenas longas, em velocidade real, com pausas entre as frases.
+- Ritmo calmo: cenas longas, em velocidade real, com as falas inteiras e contínuas (não recortar nem inserir silêncio no meio da gravação).
 - Sem zoom nas imagens. Vídeo horizontal em peça vertical: a imagem em cima e a mesma embaixo, espelhada
   (sentido oposto), as duas preenchendo a tela toda, sem faixa desfocada.
 - Áudio limpo, sem ruído de fundo.
 
 ## A confirmar
-- WhatsApp / Instagram: [PREENCHER]
+- Instagram: [PREENCHER]
 - Registro do loteamento, se for constar nas peças: [PREENCHER]
 - Pode usar o crédito "PRODUÇÃO quirino"? [PREENCHER]
 

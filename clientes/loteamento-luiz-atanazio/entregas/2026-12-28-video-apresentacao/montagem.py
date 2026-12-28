@@ -8,26 +8,20 @@ AQ=Path(__file__).resolve().parent;W=Path(sys.argv[1]).resolve();T=Path(sys.argv
 R=0.94      # ritmo da fala (1 = original)
 FPS=30;X=0.27  # dissolvência entre cenas
 # cena: (arquivo, início no bruto, duração em s no vídeo, tipo)  rep=repórter  v=vertical inteiro  h=horizontal em cima + o mesmo espelhado embaixo, tela cheia  r=drone de cima girado
-CENAS=[("IMG_4033",.75,4.30,"rep"),("DJI_0333",4,4.90,"h"),("IMG_4037",3.98,1.85,"rep"),("IMG_3668",.2,3.60,"v"),
-("DJI_0344",.3,2.75,"h"),("DJI_0335",3,2.75,"r"),("IMG_4051",3.98,3.55,"rep"),("IMG_4055",1.0,3.30,"rep"),
-("DJI_0334",10,2.75,"h"),("IMG_4055",5.44,2.05,"rep")]
-FIM=4.2
-ini=[0]
-for c in CENAS: ini.append(round((ini[-1]+c[2])*FPS)/FPS)
-TOT=round((ini[-1]+FIM)*FPS)/FPS
-lab=lambda k,src:ini[k]+(src-CENAS[k][1])/R          # sincronia labial
-# fala: (arquivo, de, até, instante no vídeo)
-FALA=[("4033",.85,4.65,lab(0,.85)),("4037",.70,2.32,ini[1]+.30),("4037",2.33,3.99,ini[1]+2.75),("4037",4.01,5.68,lab(2,4.01)),
-("4037",5.69,8.30,ini[3]+.25),("4051",.50,3.98,ini[4]+.40),("4051",4.03,7.20,lab(6,4.03)),("4055",1.05,3.98,lab(7,1.05)),
-("4055",4.12,5.48,ini[8]+.40),("4055",5.49,7.20,lab(9,5.49))]
-PAL=[]
-for a,b,c,t in FALA:
-    for s in json.load(open(AQ/f"transcricao/IMG_{a}.json"))["segments"]:
-        for w in s["words"]:
-            m=(w["start"]+w["end"])/2
-            if b-.45<=m<c and not any(p[0]==(a,w["start"]) for p in PAL):
-                PAL.append(((a,w["start"]),w["word"].strip(),max(w["start"],b),w["end"],b,t))
-PAL=[[p[1],round(p[5]+(p[2]-p[4])/R,3),round(p[5]+(p[3]-p[4])/R,3)] for p in PAL]
+# tomadas da repórter: (arquivo, de, até, onde a voz começa). O áudio de cada uma toca INTEIRO, sem cortes no meio.
+TOM=[("4033",.55,5.10,.90),("4037",.45,8.55,.75),("4051",.25,7.60,.56),("4055",.75,7.50,1.10)]
+# cenas por cima da fala: (tomada, segundo do bruto da repórter em que entra, imagem ou None = repórter, início da imagem, tipo)
+MAPA=[(0,.55,None,0,"rep"),(1,.45,"DJI_0333",4,"h"),(1,4.02,None,0,"rep"),(1,5.70,"IMG_3668",.2,"v"),
+(2,.25,"DJI_0344",.3,"h"),(2,2.42,"DJI_0335",3,"r"),(2,5.55,None,0,"rep"),(3,.75,None,0,"rep"),(3,2.60,"DJI_0334",10,"h"),(3,5.50,None,0,"rep")]
+FIM=6.0
+q=lambda t:round(t*FPS)/FPS
+T0=[0]
+for a,b,c,_ in TOM: T0.append(q(T0[-1]+(c-b)/R))
+pos=lambda k,src:T0[k]+(src-TOM[k][1])/R
+ini=[q(pos(m[0],m[1])) for m in MAPA]+[T0[-1]];TOT=q(T0[-1]+FIM)
+CENAS=[(f or f"IMG_{TOM[k][0]}",ss if f else TOM[k][1]+(ini[n]-T0[k])*R,0,t) for n,(k,src,f,ss,t) in enumerate(MAPA)]
+PAL=[[w["word"].strip(),round(pos(k,max(w["start"],v)),3),round(pos(k,w["end"]),3)] for k,(a,b,c,v) in enumerate(TOM)
+     for g in json.load(open(AQ/f"transcricao/IMG_{a}.json"))["segments"] for w in g["words"]]
 (AQ/"tempos.json").write_text(json.dumps({"palavras":PAL,"fim":ini[-1],"total":TOT},ensure_ascii=False))
 print(len(PAL),"palavras; duração",TOT)
 run=lambda *a:sp.run([str(x) for x in a],check=True)
@@ -40,20 +34,20 @@ V={"rep":f"[0:v]setpts=(PTS-STARTPTS)/{R},fps=30,scale=1080:1920:flags=lanczos,{
 CX={"DJI_0333":260,"DJI_0344":300,"DJI_0334":400}  # recorte lateral do drone (0 a 627)
 def cena(k):
     f,s,d,t=CENAS[k];o=T/f"c{k}.mp4"
-    if o.exists() and t!="h": return  # cena pronta é reaproveitada; apague o .mp4 para refazer
+    if o.exists(): return  # cena pronta é reaproveitada; use outra pasta temporária para refazer
     n=round((ini[k+1]-ini[k]+(X if k<len(CENAS)-1 else FIM+.1))*FPS)
-    run("ffmpeg","-v","error","-y","-ss",s,"-i",W/f,"-an","-filter_complex",V[t].replace("CX",str(CX.get(f,313)))+",setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=6[o]","-map","[o]","-frames:v",n,"-c:v","libx264","-preset","veryfast","-threads","2","-crf","14",o)
+    run("ffmpeg","-v","error","-y","-ss",s,"-i",W/f,"-an","-filter_complex",V[t].replace("CX",str(CX.get(f,313)))+",setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=8[o]","-map","[o]","-frames:v",n,"-c:v","libx264","-preset","veryfast","-threads","2","-crf","14",o)
 def fala(k):
-    a,b,c,t=FALA[k];g,n0,n1={"4033":(18,.2,.8),"4037":(18,.1,.65),"4051":(17,.15,.5),"4055":(12,.15,.95)}[a]
-    # aprende o ruído do próprio local, remove, abaixa as pausas; depois recorta
+    a,b,c,_=TOM[k];t=T0[k];g,n0,n1={"4033":(18,.2,.8),"4037":(18,.1,.65),"4051":(17,.15,.5),"4055":(12,.15,.95)}[a]
+    # aprende o ruído do próprio local, remove; sem gate, para não comer final de palavra
     run("ffmpeg","-v","error","-y","-i",W/f"IMG_{a}","-map","0:a:0","-ac","1","-ar","48000","-af",
-     f"volume={g}dB,alimiter=limit=.95:level=0,highpass=f=90:p=2,asendcmd=c='{n0} afftdn sn start; {n1} afftdn sn stop',afftdn=nr=22:nf=-45:gs=6,afftdn=nr=10:nf=-55:tn=1,agate=threshold=0.022:ratio=2.5:range=0.12:attack=8:release=220:knee=6,"
-     f"atrim={b}:{c},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,areverse,afade=t=in:d=0.06,areverse,atempo={R},"
+     f"volume={g}dB,alimiter=limit=.95:level=0,highpass=f=90:p=2,asendcmd=c='{n0} afftdn sn start; {n1} afftdn sn stop',afftdn=nr=20:nf=-45:gs=8,afftdn=nr=6:nf=-55:tn=1,"
+     f"atrim={b}:{c},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,areverse,afade=t=in:d=0.15,areverse,rubberband=tempo={R}:formant=preserved:pitchq=quality,"
      f"equalizer=f=280:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=2,adelay={round(t*1000)}:all=1",T/f"f{k}.wav")
 with ThreadPoolExecutor(3) as ex:
     a=ex.submit(run,"node",AQ/"render-legenda.js",T/"leg") if "--sem-legenda" not in sys.argv and (shutil.rmtree(T/"leg",ignore_errors=True) or 1) else None
-    list(ex.map(cena,range(len(CENAS))));list(ex.map(fala,range(len(FALA))));a and a.result()
-n=len(FALA);e=[x for k in range(n) for x in("-i",T/f"f{k}.wav")]
+    list(ex.map(cena,range(len(CENAS))));list(ex.map(fala,range(len(TOM))));a and a.result()
+n=len(TOM);e=[x for k in range(n) for x in("-i",T/f"f{k}.wav")]
 MIX="".join(f"[{k}:a]" for k in range(n))+f"amix=inputs={n}:normalize=0:duration=longest,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=180,apad=whole_dur={TOT}"
 run("ffmpeg","-v","error","-y",*e,"-filter_complex",MIX,T/"m0.wav")
 r=sp.run(["ffmpeg","-hide_banner","-i",T/"m0.wav","-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr

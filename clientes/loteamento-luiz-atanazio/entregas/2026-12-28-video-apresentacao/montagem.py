@@ -5,8 +5,8 @@ import json,subprocess as sp,sys,shutil
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 AQ=Path(__file__).resolve().parent;W=Path(sys.argv[1]).resolve();T=Path(sys.argv[2]);T.mkdir(parents=True,exist_ok=True);T=T.resolve()
-R=0.94      # ritmo da fala (1 = original)
-FPS=30;X=0.27  # dissolvência entre cenas
+R=1.0       # ritmo da fala (1 = original; esticar a voz distorce)
+FPS=30;X=0.5  # dissolvência entre cenas
 # cena: (arquivo, início no bruto, duração em s no vídeo, tipo)  rep=repórter  v=vertical inteiro  h=horizontal em cima + o mesmo espelhado embaixo, tela cheia  r=drone de cima girado
 # tomadas da repórter: (arquivo, de, até, onde a voz começa). O áudio de cada uma toca INTEIRO, sem cortes no meio.
 TOM=[("4033",.55,5.10,.90),("4037",.45,8.55,.75),("4051",.25,7.60,.56),("4055",.75,7.50,1.10)]
@@ -40,15 +40,16 @@ def cena(k):
 def fala(k):
     a,b,c,_=TOM[k];t=T0[k];g,n0,n1={"4033":(18,.2,.8),"4037":(18,.1,.65),"4051":(17,.15,.5),"4055":(12,.15,.95)}[a]
     # aprende o ruído do próprio local, remove; sem gate, para não comer final de palavra
-    run("ffmpeg","-v","error","-y","-i",W/f"IMG_{a}","-map","0:a:0","-ac","1","-ar","48000","-af",
-     f"volume={g}dB,alimiter=limit=.95:level=0,highpass=f=90:p=2,asendcmd=c='{n0} afftdn sn start; {n1} afftdn sn stop',afftdn=nr=20:nf=-45:gs=8,afftdn=nr=6:nf=-55:tn=1,"
-     f"atrim={b}:{c},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,areverse,afade=t=in:d=0.15,areverse,rubberband=tempo={R}:formant=preserved:pitchq=quality,"
-     f"equalizer=f=280:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=2,adelay={round(t*1000)}:all=1",T/f"f{k}.wav")
+    run("ffmpeg","-v","error","-y","-i",W/f"IMG_{a}","-map","0:a:0","-ar","48000","-af",
+     # só o canal direito: somar os dois microfones do iPhone cancela agudos e distorce a voz
+     f"pan=mono|c0=c1,volume={g-3}dB,highpass=f=90:p=2,asendcmd=c='{n0} afftdn sn start; {n1} afftdn sn stop',afftdn=nr=12:nf=-48:gs=10,"
+     f"atrim={b}:{c},asetpts=PTS-STARTPTS,afade=t=in:d=0.12,areverse,afade=t=in:d=0.15,areverse,"
+     f"adelay={round(t*1000)}:all=1",T/f"f{k}.wav")
 with ThreadPoolExecutor(3) as ex:
     a=ex.submit(run,"node",AQ/"render-legenda.js",T/"leg") if "--sem-legenda" not in sys.argv and (shutil.rmtree(T/"leg",ignore_errors=True) or 1) else None
     list(ex.map(cena,range(len(CENAS))));list(ex.map(fala,range(len(TOM))));a and a.result()
 n=len(TOM);e=[x for k in range(n) for x in("-i",T/f"f{k}.wav")]
-MIX="".join(f"[{k}:a]" for k in range(n))+f"amix=inputs={n}:normalize=0:duration=longest,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=180,apad=whole_dur={TOT}"
+MIX="".join(f"[{k}:a]" for k in range(n))+f"amix=inputs={n}:normalize=0:duration=longest,acompressor=threshold=-18dB:ratio=1.8:attack=20:release=250,apad=whole_dur={TOT}"
 run("ffmpeg","-v","error","-y",*e,"-filter_complex",MIX,T/"m0.wav")
 r=sp.run(["ffmpeg","-hide_banner","-i",T/"m0.wav","-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr
 j=json.loads(r[r.rindex("{"):r.rindex("}")+1])

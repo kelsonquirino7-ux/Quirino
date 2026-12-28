@@ -4,15 +4,15 @@
 @font-face{font-family:Sans;src:url(../../../../ferramentas/fontes/montserrat-latin-300-normal.woff2)}
 @font-face{font-family:Sans;font-style:italic;src:url(../../../../ferramentas/fontes/montserrat-latin-300-italic.woff2)}
 *{margin:0}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;color:#fff}
-#som{position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(12,10,8,.62) 60%,rgba(12,10,8,.66) 82%,rgba(12,10,8,.5))}
+#som{position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(12,10,8,.36) 62%,rgba(12,10,8,.36) 80%,rgba(12,10,8,.12))}
 #fim{position:absolute;inset:0;opacity:0;text-align:center;background:radial-gradient(circle at 50% 780px,#28704a 0,#236741 480px,#1f5e3a 760px,#17492d 1150px,#123b25 1500px)}
 #lg{position:absolute;left:0;top:240px;width:1080px;-webkit-mask:radial-gradient(circle closest-side,#000 72%,transparent 99%)}
 #fim p{position:absolute;width:100%;font:300 54px/1 Sans;color:#fff}#l1{top:1260px;font:600 136px/1 Serifa!important;letter-spacing:-.03em}
 .g{position:absolute;left:50%;top:1320px;transform:translate(-50%,-50%);display:none;white-space:nowrap}
 .l{display:flex;align-items:baseline;gap:26px}
-.w{display:inline-block;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.w{display:inline-block;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 16px rgba(0,0,0,.6),0 0 40px rgba(0,0,0,.35)}
 .i{font:italic 300 66px/1.1 Sans;letter-spacing:-.02em}.s{font:300 66px/1.1 Sans}
-.b{font:600 168px/.92 Serifa;letter-spacing:-.045em;color:#dcdad7}
+.b{font:600 168px/.92 Serifa;letter-spacing:-.045em;color:#f1efec}
 .c{font:400 172px/.9 Script;padding:0 34px 40px 14px;margin:0 -34px -40px -14px}
 </style><div id=som></div><div id=fim><img id=lg src="../../identidade/logo-luiz-atanazio-fundo-verde.png"><p id=l1>75 98157-5021</p></div><script>
 // tipo|texto (i = sans itálica, s = sans, b = serifada grande, c = manuscrita). Uma linha por bloco; os tempos vêm de tempos.json
@@ -32,7 +32,7 @@ const G=[
 [[0,'b|Loteamento'],[90,'c|Luiz c|Atanázio']],
 [[60,'i|o i|começo i|de i|uma'],[0,'b|grande'],[80,'c|conquista']],
 ];
-document.head.insertAdjacentHTML('beforeend','<style>.B{font:600 300px/.85 Serifa;letter-spacing:-.05em;color:#dcdad7}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>.B{font:600 300px/.85 Serifa;letter-spacing:-.05em;color:#f1efec}</style>');
 let els=[],n=0,F0=0;
 function monta(D){const P=D.palavras;F0=D.fim;G.forEach(g=>{const d=document.createElement('div');d.className='g';const a=n;
  g.forEach(([rec,ws,_,mt])=>{const l=document.createElement('div');l.className='l';l.style.marginLeft=rec+'px';if(mt)l.style.marginTop=mt+'px';

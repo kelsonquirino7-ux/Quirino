@@ -12,7 +12,7 @@ FPS=30;X=0.5  # dissolvência entre cenas
 TOM=[("4033",.55,5.10,.90),("4037",.45,8.55,.75),("4051",.25,7.60,.56),("4055",.75,7.50,1.10)]
 # cenas por cima da fala: (tomada, segundo do bruto da repórter em que entra, imagem ou None = repórter, início da imagem, tipo)
 MAPA=[(0,.55,None,0,"rep"),(1,.45,"DJI_0333",4,"h"),(1,4.02,None,0,"rep"),(1,5.70,"IMG_3668",.2,"v"),
-(2,.25,"DJI_0344",.3,"h"),(2,2.42,"DJI_0335",3,"r"),(2,5.55,None,0,"rep"),(3,.75,None,0,"rep"),(3,2.60,"DJI_0334",10,"h"),(3,5.50,None,0,"rep")]
+(2,.25,"DJI_0344",.3,"h"),(2,2.42,"OBRA",0,"obra"),(3,.75,None,0,"rep"),(3,2.60,"DJI_0334",10,"h"),(3,5.50,None,0,"rep")]
 FIM=4.6
 q=lambda t:round(t*FPS)/FPS
 T0=[0]
@@ -22,21 +22,22 @@ ini=[q(pos(m[0],m[1])) for m in MAPA]+[T0[-1]];TOT=q(T0[-1]+FIM)
 CENAS=[(f or f"IMG_{TOM[k][0]}",ss if f else TOM[k][1]+(ini[n]-T0[k])*R,0,t) for n,(k,src,f,ss,t) in enumerate(MAPA)]
 PAL=[[w["word"].strip(),round(pos(k,max(w["start"],v)),3),round(pos(k,w["end"]),3)] for k,(a,b,c,v) in enumerate(TOM)
      for g in json.load(open(AQ/f"transcricao/IMG_{a}.json"))["segments"] for w in g["words"]]
-(AQ/"tempos.json").write_text(json.dumps({"palavras":PAL,"fim":ini[-1],"total":TOT},ensure_ascii=False))
+(AQ/"tempos.json").write_text(json.dumps({"palavras":PAL,"fim":ini[-1],"total":TOT,"aviso":[ini[5],ini[6]]},ensure_ascii=False))
 print(len(PAL),"palavras; duração",TOT)
 run=lambda *a:sp.run([str(x) for x in a],check=True)
 HDR="zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=gamma=1.12:saturation=1.04"
 DRO="eq=contrast=1.04:saturation=1.2"
-V={"rep":f"[0:v]setpts=(PTS-STARTPTS)/{R},fps=30,scale=1080:1920:flags=lanczos,{HDR}",
+V={"obra":"[0:v]fps=30,eq=contrast=1.04:saturation=1.12",  # feito por obra/obra.py sobre o DJI_0335
+"rep":f"[0:v]setpts=(PTS-STARTPTS)/{R},fps=30,scale=1080:1920:flags=lanczos,{HDR}",
 "v":"[0:v]fps=30,scale=1080:1920:flags=lanczos,eq=contrast=1.03:saturation=1.1",
 "r":f"[0:v]fps=30,transpose=1,scale=1080:1920:flags=lanczos,{DRO}",
 "h":f"[0:v]fps=30,{DRO},scale=-2:960:flags=lanczos,crop=1080:960:CX:0,split[n][m];[m]hflip[e];[n][e]vstack"}
 CX={"DJI_0333":260,"DJI_0344":300,"DJI_0334":400}  # recorte lateral do drone (0 a 627)
 def cena(k):
-    f,s,d,t=CENAS[k];o=T/f"c{k}.mp4"
+    f,s,d,t=CENAS[k];bruto=AQ/"obra/obra-ilustrativa.mp4" if f=="OBRA" else W/f;o=T/f"c{k}.mp4"
     if o.exists(): return  # cena pronta é reaproveitada; use outra pasta temporária para refazer
     n=round((ini[k+1]-ini[k]+(X if k<len(CENAS)-1 else FIM+.1))*FPS)
-    run("ffmpeg","-v","error","-y","-ss",s,"-i",W/f,"-an","-filter_complex",V[t].replace("CX",str(CX.get(f,313)))+",setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=8[o]","-map","[o]","-frames:v",n,"-c:v","libx264","-preset","veryfast","-threads","2","-crf","14",o)
+    run("ffmpeg","-v","error","-y","-ss",s,"-i",bruto,"-an","-filter_complex",V[t].replace("CX",str(CX.get(f,313)))+",setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=8[o]","-map","[o]","-frames:v",n,"-c:v","libx264","-preset","veryfast","-threads","2","-crf","14",o)
 def fala(k):
     a,b,c,_=TOM[k];t=T0[k];g,n0,n1={"4033":(18,.2,.8),"4037":(18,.1,.65),"4051":(17,.15,.5),"4055":(12,.15,.95)}[a]
     # aprende o ruído do próprio local, remove; sem gate, para não comer final de palavra

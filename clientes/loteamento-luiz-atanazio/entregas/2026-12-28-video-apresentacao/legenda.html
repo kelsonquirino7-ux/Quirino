@@ -3,8 +3,10 @@
 @font-face{font-family:Script;src:url(../../../../ferramentas/fontes/great-vibes-latin-400-normal.woff2)}
 @font-face{font-family:Sans;src:url(../../../../ferramentas/fontes/montserrat-latin-300-normal.woff2)}
 @font-face{font-family:Sans;font-style:italic;src:url(../../../../ferramentas/fontes/montserrat-latin-300-italic.woff2)}
+@font-face{font-family:Aviso;src:url(../../../../ferramentas/fontes/montserrat-latin-600-normal.woff2)}
 *{margin:0}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;color:#fff}
 #som{position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(12,10,8,.36) 62%,rgba(12,10,8,.36) 80%,rgba(12,10,8,.12))}
+#aviso{position:absolute;right:48px;top:150px;font:600 32px/1 Aviso;color:#fff;background:rgba(12,10,8,.62);padding:14px 20px;border-radius:10px;opacity:0}
 #fim{position:absolute;inset:0;opacity:0;text-align:center;background:radial-gradient(circle at 50% 780px,#28704a 0,#236741 480px,#1f5e3a 760px,#17492d 1150px,#123b25 1500px)}
 #lg{position:absolute;left:0;top:240px;width:1080px;-webkit-mask:radial-gradient(circle closest-side,#000 72%,transparent 99%)}
 #fim p{position:absolute;width:100%;font:300 54px/1 Sans;color:#fff}#l1{top:1260px;font:600 136px/1 Serifa!important;letter-spacing:-.03em}
@@ -14,7 +16,7 @@
 .i{font:italic 300 66px/1.1 Sans;letter-spacing:-.02em}.s{font:300 66px/1.1 Sans}
 .b{font:600 168px/.92 Serifa;letter-spacing:-.045em;color:#f1efec}
 .c{font:400 172px/.9 Script;padding:0 34px 40px 14px;margin:0 -34px -40px -14px}
-</style><div id=som></div><div id=fim><img id=lg src="../../identidade/logo-luiz-atanazio-fundo-verde.png"><p id=l1>75 98157-5021</p></div><script>
+</style><div id=som></div><div id=aviso>Imagem ilustrativa</div><div id=fim><img id=lg src="../../identidade/logo-luiz-atanazio-fundo-verde.png"><p id=l1>75 98157-5021</p></div><script>
 // tipo|texto (i = sans itálica, s = sans, b = serifada grande, c = manuscrita). Uma linha por bloco; os tempos vêm de tempos.json
 const G=[
 [[70,'i|já i|pensou i|em'],[0,'b|conseguir'],[20,'s|seu s|próprio c|espaço?']],
@@ -33,17 +35,17 @@ const G=[
 [[60,'i|o i|começo i|de i|uma'],[0,'b|grande'],[80,'c|conquista']],
 ];
 document.head.insertAdjacentHTML('beforeend','<style>.B{font:600 300px/.85 Serifa;letter-spacing:-.05em;color:#f1efec}</style>');
-let els=[],n=0,F0=0;
-function monta(D){const P=D.palavras;F0=D.fim;G.forEach(g=>{const d=document.createElement('div');d.className='g';const a=n;
+let els=[],n=0,F0=0,AV=[0,0];
+function monta(D){const P=D.palavras;F0=D.fim;AV=D.aviso;G.forEach(g=>{const d=document.createElement('div');d.className='g';const a=n;
  g.forEach(([rec,ws,_,mt])=>{const l=document.createElement('div');l.className='l';l.style.marginLeft=rec+'px';if(mt)l.style.marginTop=mt+'px';
   ws.split(' ').forEach(x=>{const[c,tx]=x.split('|');const e=document.createElement('span');e.className='w '+c;e.textContent=tx;
    e._t=P[n++][1];e._c=c;l.append(e);els.push(e)});d.append(l)});
- const prox=n<P.length?P[n][1]-.08:1e9;d._t=[P[a][1]-.1,Math.min(prox,P[n-1][2]+.75,F0-.05)];document.body.append(d)});
+ const prox=n<P.length?P[n][1]-.08:1e9;d._t=[P[a][1]-.1,Math.min(prox,P[n-1][2]+.75,F0-.05)];if(d._t[0]>AV[0]-.4&&d._t[0]<AV[1]-.3)d.style.top='1530px';document.body.append(d)});
  if(n!==P.length)throw Error('palavras '+n+' != '+P.length)}
 const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-Math.pow(1-cl(x),3);
 function seek(t){document.querySelectorAll('.g').forEach(d=>{const on=t>=d._t[0]-1e-6&&t<d._t[1]-1e-6;d.style.display=on?'block':'none';
   d.style.opacity=cl((d._t[1]-t)/.2)});
- const f=ez((t-F0)/.7);fim.style.opacity=f;som.style.opacity=1-f;
+ aviso.style.opacity=cl((t-AV[0]-.2)/.3)*cl((AV[1]+.3-t)/.3);const f=ez((t-F0)/.7);fim.style.opacity=f;som.style.opacity=1-f;
  [lg,l1].forEach((e,k)=>{const p=ez((t-F0-.25-k*.25)/.7);e.style.opacity=p;if(k)e.style.transform=`translateY(${(1-p)*20}px)`});
  els.forEach(e=>{const u=(t-e._t+.06),sc=e._c==='c';const p=ez(u/(sc?.5:.3));
   e.style.opacity=sc?cl(u/.08):p;

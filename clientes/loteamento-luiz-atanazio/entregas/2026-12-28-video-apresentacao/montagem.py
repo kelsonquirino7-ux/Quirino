@@ -13,7 +13,7 @@ TOM=[("4033",.55,5.10,.90),("4037",.45,8.55,.75),("4051",.25,7.60,.56),("4055",.
 # cenas por cima da fala: (tomada, segundo do bruto da repórter em que entra, imagem ou None = repórter, início da imagem, tipo)
 MAPA=[(0,.55,None,0,"rep"),(1,.45,"DJI_0333",4,"h"),(1,4.02,None,0,"rep"),(1,5.70,"IMG_3668",.2,"v"),
 (2,.25,"DJI_0344",.3,"h"),(2,2.42,"DJI_0335",3,"r"),(2,5.55,None,0,"rep"),(3,.75,None,0,"rep"),(3,2.60,"DJI_0334",10,"h"),(3,5.50,None,0,"rep")]
-FIM=6.0
+FIM=4.6
 q=lambda t:round(t*FPS)/FPS
 T0=[0]
 for a,b,c,_ in TOM: T0.append(q(T0[-1]+(c-b)/R))

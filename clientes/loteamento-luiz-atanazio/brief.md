@@ -18,7 +18,7 @@ Loteamento no Povoado do Mucambo, Santanópolis (BA). Comércio imobiliário.
 
 ## Preferências do dono para os vídeos
 - Ritmo calmo: cenas longas, em velocidade real, com as falas inteiras e contínuas (não recortar nem inserir silêncio no meio da gravação).
-- Sem zoom nas imagens. Vídeo horizontal em peça vertical: a imagem em cima e a mesma embaixo, espelhada
+- Contato só na tela final, depois da fala, sem legenda da fala junto.
   (sentido oposto), as duas preenchendo a tela toda, sem faixa desfocada.
 - Logo e contato só na tela final, depois da fala, sem legenda nem outros textos junto; sem logo no canto.
 - Áudio limpo, sem ruído de fundo.

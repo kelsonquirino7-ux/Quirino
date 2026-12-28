@@ -3,7 +3,7 @@
 Uso: python3 obra.py <DJI_0335> <saida.mp4> [--quadro t saida.png]
 Os cantos dos lotes foram marcados nos marcos brancos visíveis no vídeo (quadro em 3 s, girado) e conferem com
 identidade/planta-lotes-card.png: lotes 1-9 junto à estrada, 10-17 no meio, 18-25 à esquerda, uma rua só."""
-import cv2,numpy as np,subprocess as sp,sys
+import cv2,numpy as np,subprocess as sp,sys,multiprocessing as mp
 from pathlib import Path
 AQ=Path(__file__).resolve().parent
 W,H,FPS,DUR,SS=1080,1920,30,5.8,3
@@ -27,6 +27,11 @@ for l,r in((C1l,C1r),(C2l,C2r)):
     for i in range(4):
         q=np.float32([k(l[i]+14,ye[i]+24),k(r[i]-12,ye[i]+24),k(r[i+1]-14,ye[i+1]-6),k(l[i+1]+16,ye[i+1]-6)])
         SPR.append(cv2.warpPerspective(G,cv2.getPerspectiveTransform(q,np.float32([[0,0],[300,0],[300,200],[0,200]])),(300,200),flags=cv2.INTER_CUBIC))
+ARV=[]  # copas de árvore da própria foto aérea
+for x,y,q in((427,377,58),(767,141,56),(817,494,36),(1009,471,68)):
+    a=G[y-q:y+q,x-q:x+q].copy();g=a[...,1]-(a[...,2]*.5+a[...,0]*.5);yq,xq=np.mgrid[-q:q,-q:q]/q
+    ang=np.arctan2(yq,xq);rr=np.hypot(yq,xq)+.05*np.sin(7*ang)+.04*np.sin(11*ang+1)
+    ARV.append(cv2.resize(np.dstack([a*1.12,np.clip((.86-rr)/.12,0,1)]).astype(np.float32),(120,120),interpolation=cv2.INTER_AREA))
 yy,xx=np.mgrid[0:200,0:420].astype(np.float32)
 rng=np.random.default_rng(7)
 Z=lambda n=1:np.zeros((H,W,n),np.float32) if n>1 else np.zeros((H,W),np.float32)
@@ -34,8 +39,15 @@ FIN,FA,ROOF,SLAB,BRI,U,V=Z(3),Z(),Z(),Z(),Z(),Z(),Z();IDX=np.full((H,W),-1,np.in
 def caixa(a,b,u0,u1,v0,v1): return ((a>=u0)&(a<=u1)&(b>=v0)&(b<=v1)).astype(np.float32)
 for n,(num,q,fr) in enumerate(lotes):
     s=SPR[(num*5+num//8)%8].copy();q=np.float32(q)
-    # lote de 25 m: casa na frente (300 px) e quintal real no fundo (120 px)
-    pic=np.zeros((200,420,3),np.float32);pic[:,120:]=np.clip(s*1.16+6,0,255);al=np.clip((xx-120)/45,0,1)*np.clip(np.minimum(yy,199-yy)/5,0,1)
+    # lote de 25 m: casa na frente (300 px) e quintal no fundo com gramado, árvores e plantas, até o muro
+    gr=cv2.GaussianBlur(rng.normal(0,1,(200,420)).astype(np.float32),(0,0),1.3)*26+cv2.GaussianBlur(rng.normal(0,1,(200,420)).astype(np.float32),(0,0),14)*190
+    pic=np.float32([66,122,112])*rng.uniform(.92,1.08)+gr[...,None]*np.float32([.55,.8,.75])
+    e=np.clip((xx-120)/26+gr/40,0,1)[...,None];frente=np.zeros_like(pic);frente[:,120:]=np.clip(s*1.16+6,0,255);pic=pic*(1-e)+frente*e
+    for px,py,d in ((rng.integers(34,50),rng.integers(42,60),rng.integers(66,84)),(rng.integers(36,86),rng.integers(140,158),rng.integers(56,76)),(rng.integers(96,112),rng.integers(84,112),rng.integers(34,46))):
+        a=ARV[rng.integers(len(ARV))];a=cv2.resize(np.rot90(a,rng.integers(4)).copy(),(int(d),int(d)),interpolation=cv2.INTER_AREA);x0,y0=max(3,int(px-d//2)),min(max(3,int(py-d//2)),197-int(d));px,py=x0+d//2,y0+d//2
+        sh=np.zeros((200,420),np.float32);cv2.circle(sh,(int(px+6),int(py+9)),int(d*.42),1,-1);pic*=1-.42*cv2.GaussianBlur(sh,(0,0),4)[...,None]
+        k_=a[...,3:];pic[y0:y0+int(d),x0:x0+int(d)]=pic[y0:y0+int(d),x0:x0+int(d)]*(1-k_)+a[...,:3]*k_
+    pic=np.clip(pic,0,255);al=np.ones((200,420),np.float32)
     u=(xx-120)/300;v=yy/200
     hsv=cv2.cvtColor(pic.astype(np.uint8),cv2.COLOR_BGR2HSV)
     casa=caixa(u,v,.20,.87,.10,.76);miolo=caixa(u,v,.29,.84,.15,.70)
@@ -77,11 +89,12 @@ def camada(t,limpo,lm):
         nonlocal C,A
         n=a+A*(1-a);C[:]=np.where(n[...,None]>1e-4,(cor*a[...,None]+C*(A*(1-a))[...,None])/np.maximum(n,1e-4)[...,None],C);A=n
     poe(RC,.8*RUA*sm((t*1.5-(np.mgrid[0:H,0:W][0]-480)/950)*2.5))
-    poe(np.float32([40,46,52])*np.ones_like(C),.5*MS*sm((t-.35)/.6));poe(np.float32([226,232,236])*np.ones_like(C),.92*MU*sm((t-.35)/.6))
+    poe(np.float32([40,46,52])*np.ones_like(C),.5*MS*sm((t-.35)/.6))
     poe(np.float32([168,172,174])+ru[...,None],D*SLAB*sm(T/.3)*.95)
     sb=np.roll(BRI,(4,2),(0,1));poe(np.float32([50,55,60])*np.ones_like(C),D*.45*sb*sm((T-.3)/.35))
     poe(np.float32([78,110,176])+2*ru[...,None],D*BRI*sm((T-.3)/.35)*.97)
     poe(FIN,D*FA*(ROOF*sm((T-.75-.4*U)/.12)+(1-ROOF)*sm((T-1.05)/.5)))
+    poe(np.float32([226,232,236])*np.ones_like(C),.92*MU*sm((t-.35)/.6))
     return C,A
 def quadros(src):
     p=sp.Popen(["ffmpeg","-v","error","-ss",str(SS),"-i",src,"-vf",f"fps={FPS},transpose=1,scale={W}:{H}:flags=lanczos","-t",str(DUR),"-f","rawvideo","-pix_fmt","bgr24","-"],stdout=sp.PIPE)
@@ -101,17 +114,16 @@ def main():
     limpo,lm=limpa(f0)
     um=float(sys.argv[4]) if len(sys.argv)>4 else None
     if um is None: enc=sp.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","veryfast","-crf","15","-pix_fmt","yuv420p",out],stdin=sp.PIPE)
-    fixo=None
-    for i,f in enumerate(fr):
-        t=i/FPS
-        if um is not None and i!=round(um*FPS): continue
-        if t>T0.max()+1.7:
-            fixo=fixo or camada(9,limpo,lm);C,A=fixo
-        else: C,A=camada(t,limpo,lm)
-        h=np.array([np.polyval(p,i) for p in co]).reshape(3,3)if i else np.eye(3)
+    fim=camada(9,limpo,lm)
+    global faz
+    def faz(i):
+        t=i/FPS;C,A=fim if t>T0.max()+1.7 else camada(t,limpo,lm)
+        h=np.array([np.polyval(p,i) for p in co]).reshape(3,3) if i else np.eye(3)
         C=cv2.warpPerspective(C,h,(W,H));A=cv2.warpPerspective(A,h,(W,H))[...,None]
-        o=np.clip(f*(1-A)+C*A,0,255).astype(np.uint8)
-        if um is not None: cv2.imwrite(sys.argv[5],o);return
-        enc.stdin.write(o.tobytes())
+        return np.clip(fr[i]*(1-A)+C*A,0,255).astype(np.uint8)
+    if um is not None: cv2.imwrite(sys.argv[5],faz(round(um*FPS)));return
+    cv2.setNumThreads(1)
+    with mp.get_context("fork").Pool(min(4,mp.cpu_count())) as pool:
+        for o in pool.imap(faz,range(len(fr)),2): enc.stdin.write(o.tobytes())
     enc.stdin.close();enc.wait()
 if __name__=="__main__": main()

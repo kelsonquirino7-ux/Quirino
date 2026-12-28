@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Remonta o vídeo: python3 montagem.py <pasta com os brutos> <pasta temporária>
-Brutos sem extensão (IMG_4033, DJI_0333...) + IMG_xxxx.json (transcrição whisper com tempo por palavra)."""
+Brutos sem extensão (IMG_4033, DJI_0333...). Tempo de cada palavra em transcricao/."""
 import json,subprocess as sp,sys,shutil
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 AQ=Path(__file__).resolve().parent;W=Path(sys.argv[1]).resolve();T=Path(sys.argv[2]);T.mkdir(parents=True,exist_ok=True);T=T.resolve()
 R=0.94      # ritmo da fala (1 = original)
 FPS=30;X=0.27  # dissolvência entre cenas
-# cena: (arquivo, início no bruto, duração em s no vídeo, tipo)  rep=repórter  v=vertical inteiro  h=horizontal inteiro em cima + o mesmo espelhado embaixo  r=drone de cima girado
+# cena: (arquivo, início no bruto, duração em s no vídeo, tipo)  rep=repórter  v=vertical inteiro  h=horizontal em cima + o mesmo espelhado embaixo, tela cheia  r=drone de cima girado
 CENAS=[("IMG_4033",.75,4.30,"rep"),("DJI_0333",4,4.90,"h"),("IMG_4037",3.98,1.85,"rep"),("IMG_3668",.2,3.60,"v"),
 ("DJI_0344",.3,2.75,"h"),("DJI_0335",3,2.75,"r"),("IMG_4051",3.98,3.55,"rep"),("IMG_4055",1.0,3.30,"rep"),
 ("DJI_0334",10,2.75,"h"),("IMG_4055",5.44,2.05,"rep")]
@@ -22,7 +22,7 @@ FALA=[("4033",.85,4.65,lab(0,.85)),("4037",.70,2.32,ini[1]+.30),("4037",2.33,3.9
 ("4055",4.12,5.48,ini[8]+.40),("4055",5.49,7.20,lab(9,5.49))]
 PAL=[]
 for a,b,c,t in FALA:
-    for s in json.load(open(W/f"IMG_{a}.json"))["segments"]:
+    for s in json.load(open(AQ/f"transcricao/IMG_{a}.json"))["segments"]:
         for w in s["words"]:
             m=(w["start"]+w["end"])/2
             if b-.45<=m<c and not any(p[0]==(a,w["start"]) for p in PAL):
@@ -36,12 +36,13 @@ DRO="eq=contrast=1.04:saturation=1.2"
 V={"rep":f"[0:v]setpts=(PTS-STARTPTS)/{R},fps=30,scale=1080:1920:flags=lanczos,{HDR}",
 "v":"[0:v]fps=30,scale=1080:1920:flags=lanczos,eq=contrast=1.03:saturation=1.1",
 "r":f"[0:v]fps=30,transpose=1,scale=1080:1920:flags=lanczos,{DRO}",
-"h":f"[0:v]fps=30,{DRO},split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,gblur=sigma=14,scale=1080:1920,eq=brightness=-0.10[f];[b]scale=1080:-2:flags=lanczos,split[n][m];[m]hflip[e];[n][e]vstack[p];[f][p]overlay=0:(H-h)/2"}
+"h":f"[0:v]fps=30,{DRO},scale=-2:960:flags=lanczos,crop=1080:960:CX:0,split[n][m];[m]hflip[e];[n][e]vstack"}
+CX={"DJI_0333":260,"DJI_0344":300,"DJI_0334":400}  # recorte lateral do drone (0 a 627)
 def cena(k):
     f,s,d,t=CENAS[k];o=T/f"c{k}.mp4"
-    if o.exists(): return  # cena pronta é reaproveitada; apague o .mp4 para refazer
+    if o.exists() and t!="h": return  # cena pronta é reaproveitada; apague o .mp4 para refazer
     n=round((ini[k+1]-ini[k]+(X if k<len(CENAS)-1 else FIM+.1))*FPS)
-    run("ffmpeg","-v","error","-y","-ss",s,"-i",W/f,"-an","-filter_complex",V[t]+",setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=6[o]","-map","[o]","-frames:v",n,"-c:v","libx264","-preset","veryfast","-threads","2","-crf","14",o)
+    run("ffmpeg","-v","error","-y","-ss",s,"-i",W/f,"-an","-filter_complex",V[t].replace("CX",str(CX.get(f,313)))+",setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=6[o]","-map","[o]","-frames:v",n,"-c:v","libx264","-preset","veryfast","-threads","2","-crf","14",o)
 def fala(k):
     a,b,c,t=FALA[k];g,n0,n1={"4033":(18,.2,.8),"4037":(18,.1,.65),"4051":(17,.15,.5),"4055":(12,.15,.95)}[a]
     # aprende o ruído do próprio local, remove, abaixa as pausas; depois recorta

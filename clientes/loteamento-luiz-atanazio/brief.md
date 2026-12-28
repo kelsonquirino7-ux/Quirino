@@ -1,4 +1,4 @@
-# Loteamento Luiz Atanásio
+# Loteamento Luiz Atanázio
 
 Loteamento no Povoado do Mucambo, Santanópolis (BA). Comércio imobiliário.
 
@@ -7,14 +7,21 @@ Loteamento no Povoado do Mucambo, Santanópolis (BA). Comércio imobiliário.
 - Terrenos de 10 x 25 m
 - Pagamento em até 60 vezes
 
+## Identidade
+- Logo oficial: `identidade/logo-luiz-atanazio-fundo-verde.png` (casa com telhado terracota e "L" branco, fundo verde). Grafia: **Atanázio**, com Z.
+
+## Preferências do dono para os vídeos
+- Ritmo calmo: cenas longas, em velocidade real, com pausas entre as frases.
+- Sem zoom nas imagens. Vídeo horizontal em peça vertical: a imagem em cima e a mesma embaixo, espelhada
+  (sentido oposto), as duas preenchendo a tela toda, sem faixa desfocada.
+- Áudio limpo, sem ruído de fundo.
+
 ## A confirmar
-- Grafia do nome (transcrito do áudio): [PREENCHER]
 - WhatsApp / Instagram: [PREENCHER]
-- Logo oficial: [PREENCHER]
 - Registro do loteamento, se for constar nas peças: [PREENCHER]
 - Pode usar o crédito "PRODUÇÃO quirino"? [PREENCHER]
 
 ## Estilo de legenda aprovado como referência pelo dono
 Composição elegante misturando três letras, em branco e cinza-claro: Montserrat Light (palavras de apoio),
 Source Serif 4 SemiBold (palavra forte) e Great Vibes (palavra manuscrita). Fonte editável em
-`entregas/2026-12-28-video-apresentacao/legenda.html` (textos) e `palavras.json` (tempo de cada palavra).
+`entregas/2026-12-28-video-apresentacao/legenda.html` (textos) e `tempos.json` (tempo de cada palavra).

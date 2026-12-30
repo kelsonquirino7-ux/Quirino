@@ -6,8 +6,8 @@ A="$(cd "$(dirname "$0")" && pwd)"
 INI=189.62; DUR=238.4   # 3:09,6 a 7:08,0 do bruto
 RAIZ="$A/../../../.."
 VIN="$A/vinheta.png"    # sem o @ (node ferramentas/render.js vinheta.html)
-# legenda animada nas áreas livres: plano aberto entre logo e cabeças; plano fechado acima da cabeça
-python3 "$RAIZ/ferramentas/efeitos.py" -c prefeito-vitor -f 9x16 -w "$A/palavras.tsv" -s 68 -z "0:605:520,108.9:235:800" -o "$A/legenda-animada.ass"
+# legenda embaixo, logo acima da faixa OBRAS (acompanha a altura dela), abaixo da tarja da pergunta e das mãos
+python3 "$RAIZ/ferramentas/efeitos.py" -c prefeito-vitor -f 9x16 -w "$A/palavras.tsv" -s 64 -z "0:1566:860,108.75:1768:860,121.9:1668:860,128:1716:860,145.6:1768:860" -o "$A/legenda-animada.ass"
 # voz: tira grave/chiado, comprime de leve e leva a -14 LUFS (o bruto está em -36)
 AUD="highpass=f=80,afftdn=nr=8:nf=-60,volume=16dB,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=180,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.08,afade=t=out:st=$(echo "$DUR-0.5"|bc):d=0.5"
 ffmpeg -hide_banner -loglevel error -y -ss $INI -t $DUR -i "$1" -loop 1 -t 3 -i "$VIN" -f lavfi -t 3 -i anullsrc=r=48000:cl=stereo \

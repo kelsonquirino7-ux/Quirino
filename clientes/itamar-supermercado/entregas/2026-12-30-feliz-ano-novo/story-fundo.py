@@ -29,10 +29,8 @@ for n,br,some in ((3,[(945,880,1100,945),(966,940,1100,1000),(945,985,1100,1400)
     fora=caixas((w,h),some,14); dentro=caixas((w,h),[(-200,45,1300,1300)],18)
     tela=(base(W,H)@k).astype(np.float32)
     cola(tela,res*((1-tl)*(1-bd)*(1-fora)*dentro)[...,None],1.05,-27,143)
-    E=1.25; DX,DY=W-1080*E,H-(h/S)*E
+    E=1.35; DX,DY=W-1080*E,H-(h/S)*E
     TL,BR=res*tl[...,None],res*bd[...,None]
     cola(tela,TL,E,0,0)                      # canto superior esquerdo
     cola(tela,BR,E,DX,DY)                    # canto inferior direito
-    cola(tela,BR[::-1],E,DX,0)               # canto superior direito (espelhado)
-    cola(tela,TL[::-1],E,0,DY)               # canto inferior esquerdo (espelhado)
     Image.fromarray(tela.clip(0,255).astype(np.uint8)).save(f'story-fundo-{n}.jpg',quality=94)

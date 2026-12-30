@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Camada animada (fundo transparente) por cima do vídeo. window.quadro(t) desenha o segundo t. Tempos em T. -->
+<link rel="stylesheet" href="../../../../ferramentas/fontes.css"><style>
+@font-face{font-family:"Oleo Script";font-weight:700;font-display:block;src:url("../../../../ferramentas/fontes/ttf/OleoScript-Bold.ttf")}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;position:relative;color:#280E01;background:transparent}
+#inicio{position:absolute;inset:0;width:1920px;height:1080px}
+#flash{position:absolute;left:-60px;top:-140px;width:1400px;height:1400px;background:radial-gradient(closest-side,rgba(255,250,232,1),rgba(255,226,150,.55) 35%,rgba(255,220,140,0))}
+.cam{position:absolute;opacity:0}.cam img{width:100%;height:100%;display:block;filter:drop-shadow(5px 10px 9px rgba(70,52,25,.42))}
+#faixa img{filter:drop-shadow(4px 12px 12px rgba(70,52,25,.30))}
+.cam i{position:absolute;inset:0;background:linear-gradient(105deg,transparent 46%,rgba(255,255,255,.75) 50%,transparent 54%) no-repeat;background-size:300% 100%}
+.ano{position:absolute;left:0;top:0}.ano text{font:700 82px "Oleo Script";letter-spacing:8px;text-anchor:middle;stroke-linejoin:round}.sombra{filter:drop-shadow(3px 7px 5px rgba(60,40,10,.35))}
+#ano27{opacity:0}.lado{position:absolute;left:1120px;width:660px;top:255px;text-align:center}
+.msg div{font:400 50px/68px Inter;opacity:0}#logo{width:400px;margin-top:58px;opacity:0;filter:drop-shadow(0 10px 16px rgba(40,14,1,.28))}
+</style></head><body>
+<img id="inicio" src="quadro-0.jpg"><div id="flash"></div>
+<svg id="luz" width="1920" height="1080" style="position:absolute;left:0;top:0"><defs>
+<filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="b2"><feGaussianBlur stdDeviation="3"/></filter>
+<radialGradient id="h"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFE29A" stop-opacity=".45"/><stop offset="1" stop-color="#FFE29A" stop-opacity="0"/></radialGradient>
+<linearGradient id="lz" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="170" y2="60"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="ce"><path d="M640.0 69.0 L767.8 377.8 L1093.6 406.5 L841.6 620.1 L924.4 964.8 L640.0 756.6 L357.4 964.8 L445.6 623.7 L186.4 406.5 L514.0 377.8 Z"/></clipPath></defs>
+<g clip-path="url(#ce)"><rect id="varre" x="0" y="-700" width="170" height="2600" fill="url(#lz)"/></g>
+<g id="corre" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="tr" d="M640.0 86.0 L763.3 384.0 L1077.7 411.7 L834.5 617.8 L914.4 950.5 L640.0 749.5 L367.3 950.5 L452.4 621.3 L202.3 411.7 L518.4 384.0 Z" pathLength="1000" stroke="#FFD976" stroke-width="34" filter="url(#b1)"/><path class="tr" d="M640.0 86.0 L763.3 384.0 L1077.7 411.7 L834.5 617.8 L914.4 950.5 L640.0 749.5 L367.3 950.5 L452.4 621.3 L202.3 411.7 L518.4 384.0 Z" pathLength="1000" stroke="#FFFBEA" stroke-width="9" filter="url(#b2)"/></g>
+<g class="pt" data-x="640.0" data-y="69.0"><circle r="95" fill="url(#h)"/><path class="fa" d="M0 -100 C5 -16 16 -5 100 0 C16 5 5 16 0 100 C-5 16 -16 5 -100 0 C-16 -5 -5 -16 0 -100Z" fill="#fff"/></g><g class="pt" data-x="1093.6" data-y="406.5"><circle r="95" fill="url(#h)"/><path class="fa" d="M0 -100 C5 -16 16 -5 100 0 C16 5 5 16 0 100 C-5 16 -16 5 -100 0 C-16 -5 -5 -16 0 -100Z" fill="#fff"/></g><g class="pt" data-x="924.4" data-y="964.8"><circle r="95" fill="url(#h)"/><path class="fa" d="M0 -100 C5 -16 16 -5 100 0 C16 5 5 16 0 100 C-5 16 -16 5 -100 0 C-16 -5 -5 -16 0 -100Z" fill="#fff"/></g><g class="pt" data-x="357.4" data-y="964.8"><circle r="95" fill="url(#h)"/><path class="fa" d="M0 -100 C5 -16 16 -5 100 0 C16 5 5 16 0 100 C-5 16 -16 5 -100 0 C-16 -5 -5 -16 0 -100Z" fill="#fff"/></g><g class="pt" data-x="186.4" data-y="406.5"><circle r="95" fill="url(#h)"/><path class="fa" d="M0 -100 C5 -16 16 -5 100 0 C16 5 5 16 0 100 C-5 16 -16 5 -100 0 C-16 -5 -5 -16 0 -100Z" fill="#fff"/></g><g class="pt" data-x="841.6" data-y="620.1"><circle r="95" fill="url(#h)"/><path class="fa" d="M0 -100 C5 -16 16 -5 100 0 C16 5 5 16 0 100 C-5 16 -16 5 -100 0 C-16 -5 -5 -16 0 -100Z" fill="#fff"/></g><g class="pt" data-x="445.6" data-y="623.7"><circle r="95" fill="url(#h)"/><path class="fa" d="M0 -100 C5 -16 16 -5 100 0 C16 5 5 16 0 100 C-5 16 -16 5 -100 0 C-16 -5 -5 -16 0 -100Z" fill="#fff"/></g></svg>
+<div class="cam" id="faixa" style="left:234.93px;top:737.88px;width:810.74px;height:171.18px"><img src="camadas/faixa.png"><i style="-webkit-mask:url(camadas/faixa.png) 0 0/100% 100%"></i></div><div class="cam" id="feliz" style="left:604.04px;top:318.83px;width:234.19px;height:115.31px"><img src="camadas/feliz.png"><i style="-webkit-mask:url(camadas/feliz.png) 0 0/100% 100%"></i></div><div class="cam" id="ano" style="left:397.19px;top:379.46px;width:471.94px;height:204.47px"><img src="camadas/ano.png"><i style="-webkit-mask:url(camadas/ano.png) 0 0/100% 100%"></i></div><div class="cam" id="novo" style="left:359.15px;top:564.31px;width:574.77px;height:220.52px"><img src="camadas/novo.png"><i style="-webkit-mask:url(camadas/novo.png) 0 0/100% 100%"></i></div><div id="cx27" style="position:absolute;inset:0;transform-origin:640px 830px"><svg class="ano" id="ano27" style="overflow:visible;transform-origin:0 0;transform:translate(123.9px,-20.7px) scale(.9557)" width="1080" height="1350"><defs><path id="c" d="M330 940 Q540 917 750 876"/>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94691F"/><stop offset="1" stop-color="#7A5416"/></linearGradient></defs>
+<g class="sombra"><text transform="translate(2.5 5)" fill="#5E4010" stroke="#5E4010" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text><text transform="translate(2.0 4)" fill="#5E4010" stroke="#5E4010" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text><text transform="translate(1.5 3)" fill="#5E4010" stroke="#5E4010" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text><text transform="translate(1.0 2)" fill="#5E4010" stroke="#5E4010" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text><text transform="translate(0.5 1)" fill="#5E4010" stroke="#5E4010" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text></g><text transform="translate(0 0)" fill="#E9CB8A" stroke="#E9CB8A" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text><text transform="translate(0 0)" fill="url(#g)"><textPath href="#c" startOffset="50%">2027</textPath></text></svg></div>
+<div class="lado"><div class="msg"><div>Que este novo ciclo</div><div>seja repleto de conquistas</div><div>e que todos os seus</div><div>sonhos se realizem!</div></div>
+<img id="logo" src="../../identidade/logo-itamar-3d-transparente.png"></div>
+<script>
+const T={faixa:7.6,feliz:9.2,ano:10.2,novo:11.2,n27:12.4,msg:14,logo:16.2,brilho:[13.3,17.6]};
+const $=i=>document.getElementById(i),p=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)),sai=x=>1-(1-x)**3,mola=x=>{const c=1.4;return 1+(c+1)*(x-1)**3+c*(x-1)**2};
+window.quadro=t=>{
+  $('inicio').style.opacity=1-sai(p(t,.25,1.1));
+  $('flash').style.opacity=t<1.1?sai(p(t,.1,.7))*.9:.9*(1-sai(p(t,1.1,1.6)));$('flash').style.transform=`scale(${.3+.7*sai(p(t,.1,1.4))})`;
+  const f=sai(p(t,T.faixa,1.3));$('faixa').style.opacity=f>0?1:0;const m=f>=1?'none':`linear-gradient(90deg,transparent ${50-62*f}%,#000 ${58-62*f}%,#000 ${42+62*f}%,transparent ${50+62*f}%)`;$('faixa').style.webkitMaskImage=m;
+  for(const n of ['feliz','ano','novo']){const x=p(t,T[n],.75),e=$(n);e.style.opacity=p(t,T[n],.3);e.style.transform=`translateY(${-46*(1-mola(x))}px) scale(${1.45-.45*mola(x)})`;e.style.filter=x<1&&x>0?`blur(${7*(1-sai(x))}px)`:'none'}
+  const y=p(t,T.n27,.65);$('ano27').style.opacity=p(t,T.n27,.25);$('cx27').style.transform=`scale(${.4+.6*mola(y)})`;
+  document.querySelectorAll('.msg div').forEach((e,i)=>{const x=sai(p(t,T.msg+i*.45,.8));e.style.opacity=x;e.style.transform=`translateY(${34*(1-x)}px)`});
+  const l=p(t,T.logo,.8);$('logo').style.opacity=p(t,T.logo,.3);$('logo').style.transform=`scale(${.6+.4*mola(l)})`;
+  ['faixa','feliz','ano','novo'].forEach((n,i)=>{const b=T.brilho.map(a=>p(t,a+i*.12,1.3)).find(v=>v>0&&v<1);const e=document.querySelector('#'+n+' i');e.style.opacity=b?1:0;if(b)e.style.backgroundPosition=(100-100*b)+'% 0'});
+
+  // brilho da estrela: luz correndo na moldura, varredura no tecido e faíscas nas pontas
+  const voltas=[[1.3,2.6],[3.6,2.4],[17.4,2.4]],v=voltas.find(([a,d])=>t>a&&t<a+d);$('corre').style.opacity=v?Math.min(1,Math.sin(Math.PI*p(t,v[0],v[1]))*2.2):0;
+  if(v)document.querySelectorAll('.tr').forEach(e=>{e.style.strokeDasharray='110 390';e.style.strokeDashoffset=-1000*p(t,v[0],v[1])});
+  const w=[2.1,4.1].find(a=>t>a&&t<a+1.3);$('varre').style.opacity=w?1:0;if(w)$('varre').setAttribute('transform',`translate(${-150+1500*p(t,w,1.3)} 0) rotate(18)`);
+  document.querySelectorAll('.pt').forEach((g,i)=>{let a=0;for(const b of [1.5+i*.31,3.7+((i*3)%7)*.27,8.9+((i*2)%7)*.9,15.6+((i*3)%7)*.6]){const x=p(t,b,.95);if(x>0&&x<1)a=Math.max(a,Math.sin(Math.PI*x))}
+    g.style.opacity=a;g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) rotate(${t*25}) scale(${.2+.65*a})`)});
+};quadro(0);
+</script></body></html>

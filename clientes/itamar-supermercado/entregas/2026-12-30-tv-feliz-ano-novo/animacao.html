@@ -9,10 +9,13 @@
 #faixa img{filter:drop-shadow(4px 12px 12px rgba(70,52,25,.30))}
 .cam i{position:absolute;inset:0;background:linear-gradient(105deg,transparent 46%,rgba(255,255,255,.75) 50%,transparent 54%) no-repeat;background-size:300% 100%}
 .ano{position:absolute;left:0;top:0}.ano text{font:700 82px "Oleo Script";letter-spacing:8px;text-anchor:middle;stroke-linejoin:round}.sombra{filter:drop-shadow(3px 7px 5px rgba(60,40,10,.35))}
-#ano27{opacity:0}.lado{position:absolute;left:1120px;width:660px;top:255px;text-align:center}
+#ano27{opacity:0}#heroi,#confetes{position:absolute;inset:0}#confetes i{position:absolute;left:0;top:0;display:block}.lado{perspective:1600px;position:absolute;left:1120px;width:660px;top:255px;text-align:center}
 .msg div{font:400 50px/68px Inter;opacity:0}#logo{width:400px;margin-top:58px;opacity:0;filter:drop-shadow(0 10px 16px rgba(40,14,1,.28))}
 </style></head><body>
-<img id="inicio" src="quadro-0.jpg"><div id="flash"></div>
+<div id="confetes"></div>
+<div class="lado"><div class="msg"><div>Que este novo ciclo</div><div>seja repleto de conquistas</div><div>e que todos os seus</div><div>sonhos se realizem!</div></div>
+<img id="logo" src="../../identidade/logo-itamar-3d-transparente.png"></div>
+<div id="heroi"><div id="flash"></div><img id="inicio" src="estrela-4k.png">
 <svg id="luz" width="1920" height="1080" style="position:absolute;left:0;top:0"><defs>
 <filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="b2"><feGaussianBlur stdDeviation="3"/></filter>
 <radialGradient id="h"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFE29A" stop-opacity=".45"/><stop offset="1" stop-color="#FFE29A" stop-opacity="0"/></radialGradient>
@@ -24,19 +27,29 @@
 <div class="cam" id="faixa" style="left:234.93px;top:737.88px;width:810.74px;height:171.18px"><img src="camadas/faixa.png"><i style="-webkit-mask:url(camadas/faixa.png) 0 0/100% 100%"></i></div><div class="cam" id="feliz" style="left:604.04px;top:318.83px;width:234.19px;height:115.31px"><img src="camadas/feliz.png"><i style="-webkit-mask:url(camadas/feliz.png) 0 0/100% 100%"></i></div><div class="cam" id="ano" style="left:397.19px;top:379.46px;width:471.94px;height:204.47px"><img src="camadas/ano.png"><i style="-webkit-mask:url(camadas/ano.png) 0 0/100% 100%"></i></div><div class="cam" id="novo" style="left:359.15px;top:564.31px;width:574.77px;height:220.52px"><img src="camadas/novo.png"><i style="-webkit-mask:url(camadas/novo.png) 0 0/100% 100%"></i></div><div id="cx27" style="position:absolute;inset:0;transform-origin:640px 830px"><svg class="ano" id="ano27" style="overflow:visible;transform-origin:0 0;transform:translate(123.9px,-20.7px) scale(.9557)" width="1080" height="1350"><defs><path id="c" d="M330 940 Q540 917 750 876"/>
 <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94691F"/><stop offset="1" stop-color="#7A5416"/></linearGradient></defs>
 <g class="sombra"><text transform="translate(2.5 5)" fill="#5E4010" stroke="#5E4010" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text><text transform="translate(2.0 4)" fill="#5E4010" stroke="#5E4010" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text><text transform="translate(1.5 3)" fill="#5E4010" stroke="#5E4010" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text><text transform="translate(1.0 2)" fill="#5E4010" stroke="#5E4010" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text><text transform="translate(0.5 1)" fill="#5E4010" stroke="#5E4010" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text></g><text transform="translate(0 0)" fill="#E9CB8A" stroke="#E9CB8A" stroke-width="4"><textPath href="#c" startOffset="50%">2027</textPath></text><text transform="translate(0 0)" fill="url(#g)"><textPath href="#c" startOffset="50%">2027</textPath></text></svg></div>
-<div class="lado"><div class="msg"><div>Que este novo ciclo</div><div>seja repleto de conquistas</div><div>e que todos os seus</div><div>sonhos se realizem!</div></div>
-<img id="logo" src="../../identidade/logo-itamar-3d-transparente.png"></div>
+</div>
 <script>
-const T={faixa:7.6,feliz:9.2,ano:10.2,novo:11.2,n27:12.4,msg:14,logo:16.2,brilho:[13.3,17.6]};
+const T={faixa:7.0,feliz:8.4,ano:9.3,novo:10.2,n27:11.3,lado:13,logo:13.45,brilho:[12.0,17.6]};
+// lado: a estrela pronta sai do centro (+320 px) para a esquerda e a mensagem faz o mesmo caminho espelhado, para a direita
+const suave=x=>x<.5?4*x**3:1-(2-2*x)**3/2;
 const $=i=>document.getElementById(i),p=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)),sai=x=>1-(1-x)**3,mola=x=>{const c=1.4;return 1+(c+1)*(x-1)**3+c*(x-1)**2};
+// confetes, estrelinhas e luzes desfocadas (sempre iguais: sorteio com semente fixa)
+let sem=27;const rnd=()=>(sem=(sem*16807)%2147483647)/2147483647;
+for(let i=0;i<46;i++){const e=document.createElement('i'),k=i%5,luz=k==4,est=k==0,w=luz?40+rnd()*70:est?20+rnd()*16:8+rnd()*9;
+  e.d={x:rnd()*1880,y:rnd()*1240,v:luz?14+rnd()*12:38+rnd()*40,s:.5+rnd()*.6,f:rnd()*6,g:luz?0:40+rnd()*70,o:luz?.55:1,a:rnd()*2};
+  e.style.cssText=`width:${w}px;height:${luz||est?w:w*.6}px;`+(luz?'border-radius:50%;background:rgba(255,246,226,.9);filter:blur(5px)':`background:linear-gradient(135deg,#F3DDA6,#C79A4B 55%,#9C7230);`+(est?'clip-path:polygon(50% 0,62% 36%,98% 36%,69% 58%,80% 94%,50% 72%,20% 94%,31% 58%,2% 36%,38% 36%)':i%3==0?'filter:blur(2px)':''));
+  $('confetes').appendChild(e)}
 window.quadro=t=>{
-  $('inicio').style.opacity=1-sai(p(t,.25,1.1));
+  $('inicio').style.opacity=sai(p(t,.25,1.1));
+  const mv=suave(p(t,T.lado,1.7));$('heroi').style.transform=`translateX(${320*(1-mv)}px)`;
   $('flash').style.opacity=t<1.1?sai(p(t,.1,.7))*.9:.9*(1-sai(p(t,1.1,1.6)));$('flash').style.transform=`scale(${.3+.7*sai(p(t,.1,1.4))})`;
   const f=sai(p(t,T.faixa,1.3));$('faixa').style.opacity=f>0?1:0;const m=f>=1?'none':`linear-gradient(90deg,transparent ${50-62*f}%,#000 ${58-62*f}%,#000 ${42+62*f}%,transparent ${50+62*f}%)`;$('faixa').style.webkitMaskImage=m;
   for(const n of ['feliz','ano','novo']){const x=p(t,T[n],.75),e=$(n);e.style.opacity=p(t,T[n],.3);e.style.transform=`translateY(${-46*(1-mola(x))}px) scale(${1.45-.45*mola(x)})`;e.style.filter=x<1&&x>0?`blur(${7*(1-sai(x))}px)`:'none'}
   const y=p(t,T.n27,.65);$('ano27').style.opacity=p(t,T.n27,.25);$('cx27').style.transform=`scale(${.4+.6*mola(y)})`;
-  document.querySelectorAll('.msg div').forEach((e,i)=>{const x=sai(p(t,T.msg+i*.45,.8));e.style.opacity=x;e.style.transform=`translateY(${34*(1-x)}px)`});
-  const l=p(t,T.logo,.8);$('logo').style.opacity=p(t,T.logo,.3);$('logo').style.transform=`scale(${.6+.4*mola(l)})`;
+  const espelho=(e,ini)=>{const x=p(t,ini,1.7),m=suave(x);e.style.opacity=p(x,.3,.35);e.style.transform=`translateX(${-490*(1-m)}px) rotateY(${-88*(1-m)}deg)`};
+  document.querySelectorAll('.msg div').forEach((e,i)=>espelho(e,T.lado+i*.09));espelho($('logo'),T.logo);
+  document.querySelectorAll('#confetes i').forEach(e=>{const d=e.d,y=((d.y+d.v*(t-5))%1240+1240)%1240-80;e.style.opacity=d.o*p(t,5+d.a,1.2);
+    e.style.transform=`translate(${d.x+Math.sin(t*d.s+d.f)*26}px,${y}px) rotate(${d.f*60+t*d.g}deg) rotateX(${t*d.g*1.7}deg)`});
   ['faixa','feliz','ano','novo'].forEach((n,i)=>{const b=T.brilho.map(a=>p(t,a+i*.12,1.3)).find(v=>v>0&&v<1);const e=document.querySelector('#'+n+' i');e.style.opacity=b?1:0;if(b)e.style.backgroundPosition=(100-100*b)+'% 0'});
 
   // brilho da estrela: luz correndo na moldura, varredura no tecido e faíscas nas pontas

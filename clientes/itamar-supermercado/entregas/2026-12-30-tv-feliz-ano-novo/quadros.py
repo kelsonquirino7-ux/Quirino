@@ -29,4 +29,4 @@ cola(q2,ra*tl,1.8,0,0); cola(q2,ra*bd,2.2,W-1080*2.2,H-(h/S)*2.2); salva(q2,'qua
 m=Image.new('L',(W,H),0); ImageDraw.Draw(m).polygon([(x*1.8*2+200,y*2272/752/S*2-160) for x,y in V],fill=255)
 m=m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2)); e=Image.open('quadro-1.jpg').convert('RGB'); e.putalpha(m); e.save('estrela-4k.png')
 def meia(r,esc,ox,oy): t=np.zeros((H,W,3),np.float32); cola(t,r,esc,ox,oy); return t.reshape(H//2,2,W//2,2,3).mean((1,3)).astype(np.float16)
-np.savez(__import__('sys').argv[1],tl=meia(ra*tl,1.8,0,0),br=meia(ra*bd,2.2,W-1080*2.2,H-(h/S)*2.2),conf=meia(ra*(1-heroi)*(1-tl)*(1-bd)*(1-fora)*den,2,200,-160),fundo=meia(re_*lim,2,200,-160)+B[::2,::2].astype(np.float16))
+np.savez(__import__('sys').argv[1],limpo=B[::2,::2].astype(np.float16),tl=meia(ra*tl,1.8,0,0),br=meia(ra*bd,2.2,W-1080*2.2,H-(h/S)*2.2),conf=meia(ra*(1-heroi)*(1-tl)*(1-bd)*(1-fora)*den,2,200,-160),fundo=meia(re_*lim,2,200,-160)+B[::2,::2].astype(np.float16))

@@ -3,8 +3,9 @@
 - Nome oficial: Caboge [PREENCHER: nome completo / como assina]
 - Responsável pelo contato / aprovação:
 - Redes sociais (@): [PREENCHER]
-- Cores oficiais (HEX): [PREENCHER]
-- Arquivos de marca em `identidade/`: nenhum recebido. No card de Ano Novo o nome entrou só em texto (Solway 700), não é logo.
+- Slogan no logo: "É da gente"
+- Cores (tiradas do logo): verde-limão `#A8CF45`, verde escuro `#078A4F`, grafite `#373435` [confirmar com o cliente]
+- Arquivos de marca em `identidade/`: `logo-caboge.png` (original, fundo transparente). Falta versão vetorial.
 - Formatos: card 1080×1350
 - Assinatura Quirino permitida? (sim/não, onde):
 - Observações: fotos em `fotos/` (família, original e tratada em 2x)

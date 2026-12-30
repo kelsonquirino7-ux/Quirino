@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1080x1350">
+<link rel="stylesheet" href="../../../../ferramentas/fontes.css">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#f5e6cd;font-family:Solway}
+body>*{position:absolute}
+.fundo{inset:0;background:url(fundo.jpg) center/cover}
+.desfoque{inset:-10px;background:url(fundo.jpg) center/cover;filter:blur(5px) brightness(1.03);
+ -webkit-mask:radial-gradient(ellipse 430px 520px at 50% 22%,#000 60%,transparent)}
+.halo{left:0;top:60px;width:1080px;height:760px;background:radial-gradient(ellipse at center,rgba(255,240,208,.65),transparent 68%)}
+.familia{left:-10px;top:128px;width:1118px;height:744px;background:url(familia-recorte.png) center/100% 100%;
+ -webkit-mask:linear-gradient(#000 66%,rgba(0,0,0,.55) 82%,transparent 97%)}
+.sombra{filter:drop-shadow(0 6px 22px rgba(92,56,20,.28));inset:0}
+.sombra .familia{position:absolute}
+.nevoa{left:0;top:640px;width:1080px;height:480px;background:radial-gradient(ellipse 60% 50% at 46% 55%,rgba(251,240,219,.95),rgba(251,240,219,0))}
+.luz{inset:0;mix-blend-mode:screen;background:
+ radial-gradient(circle at 8% 40%,rgba(255,190,90,.32),transparent 24%),
+ radial-gradient(circle at 95% 34%,rgba(255,200,110,.3),transparent 24%)}
+.feliz{left:112px;top:764px;font:500 142px/1 WindSong;color:#6b4122;padding:20px 40px;-webkit-text-stroke:1.5px #6b4122}
+.titulo{left:130px;top:902px;font-weight:800;font-size:154px;line-height:.86;letter-spacing:-5px;padding-right:12px;padding-bottom:10px;
+ background:linear-gradient(100deg,#5e3318,#8f5828 60%,#73431d);-webkit-background-clip:text;color:transparent}
+.msg{left:622px;top:934px;font-size:29px;line-height:1.42;color:#5a3a20;border-left:3px solid #b98238;padding-left:24px}
+.msg b{font-weight:700}
+.nome{left:0;width:1080px;top:1230px;text-align:center;font-weight:700;font-size:50px;letter-spacing:.5px;color:#5e3318}
+</style></head><body>
+<div class="fundo"></div><div class="desfoque"></div><div class="halo"></div>
+<div class="sombra"><div class="familia"></div></div>
+<div class="nevoa"></div><div class="luz"></div>
+<div class="feliz">Feliz</div>
+<div class="titulo">Ano<br>Novo</div>
+<div class="msg">Que a paz<br>e a harmonia<br>estejam sempre<br><b>presentes em<br>seu lar.</b></div>
+<div class="nome">Caboge</div>
+</body></html>

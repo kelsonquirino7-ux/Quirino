@@ -13,95 +13,62 @@ B0,B=.08,.6                         # fase e duração da batida da trilha
 T=lambda n:B0+B*n
 NAVY,AZUL,CLARO,BRANCO=(0x67,0x2F,0),(0x8F,0x4F,0x1D),(0xF8,0xEE,0xE7),(255,255,255)  # BGR do brief
 PX=sys.argv[1]
-F=lambda w,s:ImageFont.truetype(f'{REPO}/ferramentas/fontes/ttf/exo-2-latin-{w}-normal.ttf',s)
+F=lambda w,s:ImageFont.truetype(f'{REPO}/ferramentas/fontes/ttf/gloock-latin-400-normal.ttf',s)
 
-# (batida, tipo, mídias, legenda, transição)  mídia: 'nome' ou 'nome@início'
+# (batida, tipo, mídias, legenda, transição[, título])  mídia: 'nome' ou 'nome@início'
+CASA='Novos veículos para o município'
 ROTEIRO=[
 (0,'abertura',[],None,None),
-(9,'titulo',['infra',880],AZUL,'sobe'),
-(12,'cheio',['53'],'Pavimentação de ruas da sede','janela'),
-(15,'cheio',['03'],'Pavimentação de ruas da sede','fusao'),
-(18,'cheio',['55'],'Pavimentação de ruas da sede','fusao'),
-(21,'cheio',['v54'],'Pavimentação de ruas da sede','fusao'),
-(24,'faixas',['57','04','56'],'Pavimentação da Serra do Cruzeiro','faixas'),
-(27,'cheio',['52'],'Pavimentação do Mocambo','sobe'),
-(29,'cheio',['51'],'Pavimentação do Mocambo',None),
-(31,'cheio',['58'],'Pavimentação do Sobrado','lado'),
-(33,'cheio',['59'],'Pavimentação do Sobrado',None),
-(35,'cheio',['48'],'Pavimentação asfáltica rumo ao Alto Alegre','sobe'),
-(37,'cheio',['49'],'Pavimentação asfáltica rumo ao Alto Alegre',None),
-(39,'cheio',['50@1'],'Pavimentação asfáltica rumo ao Alto Alegre',None),
-(41,'cheio',['v43'],'Manutenção das estradas','lado'),
-(43,'cheio',['07'],'Água encanada','sobe'),
-(45,'cheio',['62'],'Extensão da rede de água',None),
-(47,'cheio',['47'],'Nova praça da Boa Espera','lado'),
-(49,'cheio',['46'],'Nova praça da Boa Espera',None),
-(51,'titulo',['educacao',820],NAVY,'sobe'),
-(54,'cheio',['01'],'Construção da nova escola municipal','janela'),
-(56,'cheio',['27@1'],'Construção da nova escola municipal',None),
-(58,'cheio',['02'],'Construção da nova escola municipal',None),
-(60,'faixas',['63','68'],'Reforma das escolas','faixas'),
-(63,'cheio',['65'],'Reforma das escolas','sobe'),
-(65,'cheio',['67'],'Reforma das escolas',None),
-(67,'cheio',['66'],'Reforma das escolas',None),
-(69,'terco',['v61'],None,'lado'),
-(74,'indice',['v87'],None,'sobe'),
-(78,'cheio',['26'],'Circo para os estudantes','lado'),
-(80,'titulo',['saude',700],AZUL,'sobe'),
-(83,'cheio',['83'],'UBS da sede','janela'),
-(85,'faixas',['39','40','41'],'UBS da sede','faixas'),
-(88,'cheio',['82@2.4'],'UBS da sede','sobe'),
-(90,'cheio',['81'],'UBS da sede',None),
-(92,'faixas',['74','64'],'Reforma da UBS da sede','faixas'),
-(95,'cheio',['28@2.6'],'Construção da UBS Jurema dos Milagres','sobe'),
-(97,'cheio',['29'],'Construção da UBS Jurema dos Milagres',None),
-(99,'cheio',['71'],'Reforma do posto de saúde da Queimada Grande','lado'),
-(101,'faixas',['70','69@1.6'],'Reforma do posto de saúde da Queimada Grande','faixas'),
-(104,'faixas',['72','75'],'Reforma da USF da Boa Espera','faixas'),
-(107,'cheio',['73'],'Reforma dos PSFs','sobe'),
-(109,'cheio',['v76'],'Sala de raio-X','lado'),
-(111,'faixas',['S3','S2','S1'],'Equipamentos da Sala Vermelha','faixas'),
-(114,'cheio',['10'],'Ambulância do SAMU','sobe'),
-(116,'cheio',['79'],'Base descentralizada do SAMU',None),
-(118,'faixas',['78','12','77'],'Base descentralizada do SAMU','faixas'),
-(121,'titulo',['frota',600],NAVY,'sobe'),
-(124,'cheio',['23'],'Novos veículos para o município','janela'),
-(126,'cheio',['25'],'Novos veículos para o município',None),
-(128,'grade',['19','20@1','24','22'],'Novos veículos para o município','grade'),
-(131,'cheio',['v21'],'Carro da Saúde Bucal','lado'),
-(133,'titulo',['esporte',780],AZUL,'sobe'),
-(136,'cheio',['v13'],'Campeonato de futebol','janela'),
-(138,'cheio',['30'],'Copa Jotamar','sobe'),
-(140,'cheio',['31'],'Copa Portal do Sertão','lado'),
-(142,'grade',['32','33@1','34','60'],['Corrida Bom Sucesso','Corrida Santanópolis','Corrida Santanópolis','Pedala Santanópolis'],'grade'),
-(145,'titulo',['cultura',800],NAVY,'sobe'),
-(148,'cheio',['06'],'7 de Setembro','janela'),
-(150,'cheio',['42'],'Lavagem da Igreja Senhor do Bomfim','lado'),
-(152,'cheio',['45'],'Nossa Páscoa','sobe'),
-(154,'cheio',['v35'],'Dia das Crianças','lado'),
-(156,'faixas',['08@0.8','09'],'Alecrim Fest','faixas'),
-(159,'grade',['05','14@2','16','17@2.4'],['Lavagem da Boa Espera','Candeal Fest','Carnalavagem Murici','Carnalavagem Rodeador'],'grade'),
-(162,'cheio',['44'],'São João antecipado','sobe'),
-(164,'cheio',['80'],'São Pedro nas comunidades','lado'),
-(166,'cheio',['11'],'Aniversário da cidade','sobe'),
-(168,'cheio',['84'],'Virada do ano na Queimada Grande',None),
-(170,'mensagem',[],None,'sobe'),
-(195,'cheio',['s36'],None,'janela'),
-(203,'cheio',['s38'],None,'fusao'),
-(208,'cheio',['s37@0.6'],None,'fusao'),
-(214,'cheio',['s86'],None,'fusao'),
-(218,'cheio',['s85'],None,'fusao'),
-(222,'cheio',['s18'],None,'fusao'),
-(227,'cheio',['s15'],None,'fusao'),
-(232,'mural',[],None,'fusao'),
-(245,'logo',[],None,'janela'),
-(261,None,[],None,None)]
-FIM=154.
-DUR={'sobe':.5,'lado':.5,'janela':.7,'fusao':.5,'faixas':.0,'grade':.0,None:0}
+(14,'cheio',['53'],'Pavimentação de ruas da sede','janela','Infraestrutura'),
+(21,'faixas',['03','v54','55'],'Pavimentação de ruas da sede',None),
+(27,'bento',['04','57','56'],'Pavimentação da Serra do Cruzeiro','sobe'),
+(34,'grade',['52','51','58','59'],['Pavimentação do Mocambo','Pavimentação do Mocambo','Pavimentação do Sobrado','Pavimentação do Sobrado'],None),
+(40,'faixas',['48','49','50@1'],'Pavimentação asfáltica rumo ao Alto Alegre',None),
+(46,'pilha',['v43','07','62'],['Manutenção das estradas','Água encanada','Extensão da rede de água'],None),
+(52,'cartoes',['47','46'],'Nova praça da Boa Espera',None),
+(57,'cheio',['01'],'Construção da nova escola municipal','quadros','Educação'),
+(63,'cartoes',['27','02'],'Construção da nova escola municipal',None),
+(68,'bento',['63','65','66','67','68'],'Reforma das escolas','lado'),
+(76,'terco',['v61'],None,'luz'),
+(82,'indice',['v87'],None,'fusao'),
+(88,'cheio',['26'],'Circo para os estudantes','luz'),
+(92,'cheio',['83'],'UBS da sede','quadros','Saúde'),
+(98,'bento',['82','81','39','40','41'],'UBS da sede','sobe'),
+(106,'cartoes',['74','64'],'Reforma da UBS da sede',None),
+(111,'cartoes',['28','29'],'Construção da UBS Jurema dos Milagres',None),
+(116,'faixas',['71','70','69'],'Reforma do posto de saúde da Queimada Grande',None),
+(122,'grade',['72','75','73','v76'],['Reforma da USF da Boa Espera','Reforma da USF da Boa Espera','Reforma dos PSFs','Sala de raio-X'],None),
+(129,'faixas',['S3','S2','S1'],'Equipamentos da Sala Vermelha',None),
+(135,'bento',['10','79','78','12','77'],'Ambulância e base descentralizada do SAMU','lado'),
+(143,'cheio',['23'],CASA,'quadros','Frota nova'),
+(149,'carrossel',['25','19','20','24','v21','22'],CASA,None),
+(158,'cheio',['mA'],'Campeonato Municipal','quadros','Esporte'),
+(165,'cheio',['mB'],'Campeonato Municipal','fusao'),
+(169,'cheio',['mCs'],'Campeonato Municipal','fusao'),
+(171.5,'pilha',['v13b','i30a','i30b'],['Campeonato de futebol','Copa Jotamar','Copa Jotamar'],None),
+(176.5,'cheio',['i31b'],'Intermunicipal|Copa Portal do Sertão','luz'),
+(182.5,'grade',['32','33@1','34','60'],['Corrida Bom Sucesso','Corrida Santanópolis','Corrida Santanópolis','Pedala Santanópolis'],None),
+(188,'cheio',['06'],'7 de Setembro','quadros','Cultura e tradição'),
+(194,'grade',['42','45','v35','11'],['Lavagem da Igreja Senhor do Bomfim','Nossa Páscoa','Dia das Crianças','Aniversário da cidade'],None),
+(200.5,'cartoes',['08','09'],'Alecrim Fest',None),
+(205,'grade',['80','14@.5','16','17'],['São Pedro nas comunidades','Candeal Fest','Carnalavagem Murici','Carnalavagem Rodeador'],None),
+(211.5,'pilha',['44','05','84'],['São João antecipado','Lavagem da Boa Espera','Virada do ano na Queimada Grande'],None),
+(218,'mensagem',[],None,'sobe'),
+(243,'cheio',['s36'],None,'janela'),
+(250,'cheio',['s38'],None,'luz'),
+(255,'cheio',['s37@0.6'],None,'fusao'),
+(261,'cheio',['s86'],None,'luz'),
+(266,'cheio',['s85'],None,'fusao'),
+(271,'cheio',['s18'],None,'fusao'),
+(276,'cheio',['s15'],None,'luz'),
+(281,'logo',[],None,'janela'),
+(300,None,[],None,None)]
+FIM=175.6
+DUR={'sobe':1.3,'lado':1.3,'janela':1.4,'fusao':1.2,'luz':1.4,'quadros':2.1,None:0}
 
 clamp=lambda x:max(0.,min(1.,x))
-io=lambda x:(lambda x:4*x**3 if x<.5 else 1-(-2*x+2)**3/2)(clamp(x))
-out=lambda x:1-(1-clamp(x))**4
+io=lambda x:(lambda x:x*x*(3-2*x))(clamp(x))      # curva suave, sem arranque
+out=lambda x:1-(1-clamp(x))**3
 
 # ---- cor de cinema: contraste suave, sombras frias, altas luzes quentes ----
 _x=np.arange(256)/255.
@@ -118,24 +85,30 @@ def cor(im,nome):
 
 # ---- mídia ----
 CAP={}
+VEL={}
 def quadro(m,t):
     nome,_,o=m.partition('@');o=float(o or 0)
     p=f'{PX}/{nome}.jpg'
     if os.path.exists(p):
         if nome not in CAP: CAP[nome]=cor(cv2.imread(p),nome)
         return CAP[nome]
-    k=int(round((o+max(0,t))*FPS));c=CAP.get(nome)
+    c=CAP.get(nome)
     if c is None:
         v=cv2.VideoCapture(f'{PX}/{nome}.mp4');assert v.isOpened(),nome
-        c=CAP[nome]=[v,-1,None,int(v.get(cv2.CAP_PROP_FRAME_COUNT))]
+        c=CAP[nome]=[v,-1,{},int(v.get(cv2.CAP_PROP_FRAME_COUNT))]
+    vel=min(1.,(c[3]/FPS-o-.05)/VEL.get(m,1.));k=(o+max(0,t)*vel)*FPS
+    if vel>.97: return _q(c,int(round(k)),nome)
+    a=int(k);r=k-a;x=_q(c,a,nome)
+    return x if r<.12 else _q(c,a+1,nome) if r>.88 else cv2.addWeighted(x,1-r,_q(c,a+1,nome),r,0)
+def _q(c,k,nome):
     k=min(k,c[3]-1)
-    if k!=c[1]:
-        if k<c[1] or k>c[1]+40: c[0].set(cv2.CAP_PROP_POS_FRAMES,k);c[1]=k-1
-        while c[1]<k:
-            ok=c[0].grab();c[1]+=1
-            assert ok,(nome,k)
-        c[2]=cor(c[0].retrieve()[1],nome)
-    return c[2]
+    if k in c[2]: return c[2][k]
+    if k<=c[1] or k>c[1]+40: c[0].set(cv2.CAP_PROP_POS_FRAMES,k);c[1]=k-1
+    while c[1]<k:
+        ok=c[0].grab();c[1]+=1
+        assert ok,(nome,k)
+    c[2]={i:v for i,v in c[2].items() if i>=k-2};c[2][k]=cor(c[0].retrieve()[1],nome)
+    return c[2][k]
 def cobre(im,w,h,z=1.,fx=.5,fy=.5):
     ih,iw=im.shape[:2];s=max(w/iw,h/ih)*z
     x=(iw-w/s)*fx;y=(ih-h/s)*fy
@@ -168,18 +141,43 @@ def ret(w,h,r):
         if len(_ma)>60:_ma.clear()
         _ma[k]=np.asarray(im.resize((w,h),Image.BOX))/255.
     return _ma[k]
-def palavra(f,s,tam,xc,y,c,t,sai=None,passo=.035,peso=800,esq=None):
-    """letras sobem de trás de uma máscara, uma a uma"""
-    ft=F(peso,tam);larg=ft.getlength(s);x=(xc-larg/2) if esq is None else esq;h=int(tam*1.35)
-    for i,ch in enumerate(s):
-        p=out((t-i*passo)/.45);q=io((t-sai-i*passo*.4)/.35) if sai is not None else 0
-        if ch!=' ' and p>0 and q<1: cola(f,np.array(c),texto(ch,tam,peso),x+ft.getlength(s[:i])-4,y+(1-p)*h-q*h,1,(y,y+h))
-        # posição de cada letra já inclui o kerning do prefixo
-def pilula(f,s,y,p,tam=42,xc=W/2,alfa=1.):
-    if p<=0:return
-    a=texto(s,tam,700);th,tw=a.shape;w,h=tw+64,int(tam*1.75);wa=max(h,int(w*out(p)))
-    x=xc-wa/2;cola(f,np.array(NAVY),ret(wa,h,h//2),x,y,.92*alfa)
-    if p>.35: cola(f,np.array(BRANCO),a,xc-tw/2,y+(h-th)/2-tam*.03,clamp((p-.35)/.4)*alfa)
+def quebra(s,tam,larg):
+    if '|' in s: return s.split('|')
+    ft=F(0,tam);w=s.split()
+    if ft.getlength(s)<=larg or len(w)==1:return [s]
+    for n in(2,3,4):
+        if n>len(w):break
+        import itertools
+        ops=[[' '.join(w[i:j]) for i,j in zip((0,)+c,c+(len(w),))] for c in itertools.combinations(range(1,len(w)),n-1)]
+        # evita terminar linha em preposição
+        b=min(ops,key=lambda o:max(ft.getlength(x) for x in o)+sum(90 for x in o[:-1] if len(x.split()[-1])<3))
+        if max(ft.getlength(x) for x in b)<=larg:return b
+    return b
+_so={}
+def sombra(f,ls,tam,xc,y,ent,al,forca=.62):
+    """escurece de leve a imagem em volta das letras: contraste sem caixa"""
+    if al<=0:return
+    k=(tuple(ls),tam,int(xc),int(y),ent)
+    if k not in _so:
+        m=np.zeros((H//4,W//4),np.float32)
+        for i,l in enumerate(ls):
+            w=F(0,tam).getlength(l);yy=y+i*ent
+            cv2.rectangle(m,(int((xc-w/2-20)/4),int((yy+tam*.15)/4)),(int((xc+w/2+20)/4),int((yy+tam*1.3)/4)),1.,-1)
+        m=np.clip(cv2.GaussianBlur(m,(0,0),max(8,tam*.13))*1.35,0,1);m=cv2.resize(m,(W,H),interpolation=cv2.INTER_LINEAR)
+        r=np.where(m.max(1)>.004)[0]
+        if not len(r):return
+        _so[k]=(r[0],r[-1]+1,m[r[0]:r[-1]+1,:,None])
+    a,b,m=_so[k];f[a:b]=(f[a:b]*(1-forca*al*m)+.5).astype(np.uint8)
+SAIDA=[1.]                          # o texto da cena some antes da próxima entrar
+def letra(f,ls,tam,xc,y,t,al=1.,c=BRANCO,ent=1.08,passo=.12,escurece=True,dur=.9):
+    """lettering: cada linha sobe de trás de uma máscara, sem pressa"""
+    e=int(tam*ent);al*=SAIDA[0]
+    if t<=0 or al<=0:return
+    if escurece: sombra(f,ls,tam,xc,y,e,al*clamp(t/dur))
+    for i,l in enumerate(ls):
+        p=out((t-i*passo)/(dur*1.2))
+        if p<=0: continue
+        a=texto(l,tam);h=a.shape[0];cola(f,np.array(c),a,xc-F(0,tam).getlength(l)/2-4,y+i*e+(1-p)*h*.55,al*clamp(p*1.3),(y+i*e,y+i*e+h))
 def linha(f,P,a,b,c,esp):
     """traço liso com pontas redondas; P = pontos densos, mostra o trecho [a,b]"""
     n=len(P);i,j=int(a*(n-1)),int(b*(n-1))
@@ -196,8 +194,8 @@ def spline(pts,n=700):
         o.append(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t**2+(3*b-a-3*c+d)*t**3))
     o=np.vstack(o+[pts[-1:]]);s=np.r_[0,np.cumsum(np.hypot(*np.diff(o,axis=0).T))];u=np.linspace(0,s[-1],n)
     return np.stack([np.interp(u,s,o[:,0]),np.interp(u,s,o[:,1])],1)
-L_AB=spline([(-60,1640),(200,1520),(470,1640),(740,1740),(960,1600),(1140,1470)])
-L_T=spline([(-60,1360),(200,1250),(470,1370),(740,1480),(960,1340),(1140,1210)])
+L_F=[spline(q) for q in([(-60,430),(180,300),(430,420),(700,560),(930,400),(1140,250)],[(-60,250),(190,120),(450,230),(720,370),(930,220),(1140,60)],[(-60,70),(200,-50),(470,60),(700,170),(860,60),(960,-60)])]
+L_G=spline([(-90,1560),(200,1230),(470,1330),(760,1500),(960,1250),(820,860),(470,640),(260,800),(360,990),(540,960)],1400)
 L_M=spline([(-60,1560),(230,1450),(500,1560),(780,1670),(980,1530),(1140,1390)])
 def logo_rgba(p,w):
     i=Image.open(f'{REPO}/clientes/prefeitura-santanopolis/identidade/{p}').convert('RGBA');i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS)
@@ -208,124 +206,149 @@ _p=np.pad(WM[1],14);WMS=cv2.GaussianBlur(_p,(0,0),4)
 def fundo(c): f=np.empty((H,W,3),np.uint8);f[:]=c;return f
 
 # ---- cenas: recebem t local e duração d ----
-_lt={}
-def arte(nome,w=None):
-    """lettering do Magnific: recorta a sobra e realça o filete interno no azul de apoio"""
-    k=(nome,w)
-    if k not in _lt:
-        i=Image.open(f'{AQUI}/lettering/{nome}.png').convert('RGBA');i=i.crop(i.getchannel('A').point(lambda v:255*(v>40)).getbbox())
-        if w: i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS)
-        x=np.asarray(i).astype(float);al=x[:,:,3]/255.
-        d=np.clip((255-x[:,:,0])/38.,0,1)*(al>.97)*.6
-        _lt[k]=(255*(1-d[...,None])+np.array(AZUL)*d[...,None],al)
-    return _lt[k]
-def revela(f,A,xc,y,p,q=0.,alfa=1.):
-    """entra num varrido suave da esquerda para a direita, subindo de leve; sai para cima esmaecendo"""
-    if p<=0 or q>=1:return
-    im,a=A;h,w=a.shape;m=a
-    if p<1:
-        d=np.arange(w)[None]+np.arange(h)[:,None]*.6;L=w+.6*h;m=a*np.clip((p*(L+300)-d)/300,0,1)
-    cola(f,im,m,xc-w/2,y+(1-out(p))*36-q*60,(1-q)*alfa)
-def _abre():
-    im,a=arte('retro',860);h=a.shape[0];lin=a.max(1)<.05;g=[i for i in range(int(h*.25),int(h*.5)) if lin[i]]
-    c=g[len(g)//2] if g else int(np.argmin(a[int(h*.3):int(h*.45)].sum(1)))+int(h*.3)
-    col=a[c+20:].sum(0);m=360+int(np.argmin(col[360:500]))
-    return (im[:c],a[:c]),(im[c:,:m],a[c:,:m]),(im[c:,m:],a[c:,m:]),c,m
+def pal(f,s,tam,x,y,al=1.,c=BRANCO): cola(f,np.array(c),texto(s,tam),x-4,y,al)
 def abertura(t,d,s):
-    f=fundo(NAVY);R,V,X,c,m=_ab();p=io((t-2.1)/.55);e=io((t-2.5)/.6);q=io((t-4.75)/.45)
-    linha(f,L_AB,0,io((t-2.7)/1.8),AZUL,22)
-    revela(f,R,W/2,760-270*p,io((t-.1)/1.),q)
-    z=1+.38*e;h=V[1].shape[0]
-    for k,(A,x0,y1) in enumerate(((V,110+m/2,650),(X,110+m+(860-m)/2,1035))):
-        B_=A if z==1 else (cv2.resize(A[0],None,fx=z,fy=z,interpolation=cv2.INTER_LINEAR),cv2.resize(A[1],None,fx=z,fy=z,interpolation=cv2.INTER_LINEAR))
-        revela(f,B_,x0+(W/2-x0)*e,760+c+(y1-760-c)*p,io((t-.55-.25*k)/.8),q)
+    """como no modelo: título e contador, as sílabas se reorganizam, linhas orgânicas, e a linha grossa vira janela"""
+    f=fundo(NAVY);G=lambda s,z:F(0,z).getlength(s)
+    sobe_=io((t-4.75)/.9);oy=-int(1500*sobe_)
+    if t<5.7:
+        for k,P in enumerate(L_F): 
+            q=io((t-3.3-.25*k)/1.2)
+            if q>0: linha(f,P+[0,oy],0,q,AZUL,15)
+        a=118;b=330;x0=(W-G('Retrospectiva',a))/2;y0=770;yn=890;xn=(W-G('2026',b))/2
+        w20=G('20',b);x26=xn+G('2026',b)-G('26',b)
+        p1,p2,p3,p4=io((t-2.2)/.6),io((t-2.5)/.6),io((t-2.85)/.6),io((t-3.3)/.65)
+        # Retros fica; pectiva desce para baixo dela depois que o 20 abriu espaço
+        y20=yn+140*p1-290*p4;X=x26
+        cut=G('Retros',a);sh=-40*p3
+        for i,ch in enumerate('Retrospectiva'):
+            al=io((t-.1-.06*i)/.45)
+            if i<6: pal(f,ch,a,x0+G('Retrospectiva'[:i],a)+sh,y0+oy,al)
+            else:
+                xi=x0+G('Retrospectiva'[:i],a);xf=x0+G('pectiva'[:i-6],a)
+                pal(f,ch,a,xi+(xf-xi)*p3+sh,y0+118*io((t-2.72)/.42)+oy,al)
+        v=int(round(2026*out((t-.6)/1.35)));al=io((t-.6)/.8)
+        if v<2026: n=str(v);pal(f,n,b,W/2-G(n,b)/2,yn+oy,al*.85)
+        else:
+            pal(f,'20',b,xn+(X-xn)*p2+30*p4,y20+oy,1);pal(f,'26',b,X+30*p4,y20+300*p1+oy,1)
+    if t>5.1:
+        q=io((t-5.1)/(d-5.1-.12))
+        linha(f,L_G,max(0,q-.42)*1.0 if q<1 else .58,q,CLARO,54)
     return f
-def _ab(m=[]):
-    if not m: m.append(_abre())
-    return m[0]
-def titulo(t,d,s):
-    f=fundo(s[3]);linha(f,L_T,0,io(t/1.3),NAVY if s[3]==AZUL else AZUL,20)
-    A=arte(*s[2]);revela(f,A,W/2,880-A[1].shape[0]/2,io((t-.1)/.85));return f
 def cheio(t,d,s,leg=True):
-    im=quadro(s[2][0],t);par=(s[0]//2)%2;u=clamp(t/(d+.5));z=1.03+.05*(u if par else 1-u)
-    return cv2.multiply(cobre(im,W,H,z),VIN,scale=1/255.)
+    im=quadro(s[2][0],t);par=ROTEIRO.index(s)%2;u=clamp(t/(d+1.));z=1.02+.05*(u if par else 1-u)
+    f=cv2.multiply(cobre(im,W,H,z),VIN,scale=1/255.)
+    if len(s)>5:
+        ls=quebra(s[5],190,960);tam=190
+        while max(F(0,tam).getlength(l) for l in ls)>940: tam-=2
+        letra(f,ls,tam,W/2,900-len(ls)*tam*.55,t-(1.65 if s[4]=='quadros' else 1.1),dur=1.2)
+    return f
+def rotulo(f,s,xc,ybase,larg,tam,t,maxl=3):
+    ls=quebra(s,tam,larg);letra(f,ls,tam,xc,ybase-len(ls)*int(tam*1.08)-int(tam*.25),t)
 def faixas(t,d,s):
-    ms=s[2];n=len(ms);g=10;h=(H-g*(n-1))//n;f=None
-    base=ANT(s,t);f=base
+    """três faixas independentes; a do meio carrega o lettering"""
+    ms=s[2];n=len(ms);g=12;f=ANT(s,t);hs=[610,676,610];y=0
     for i,m in enumerate(ms):
-        p=io((t-i*.09)/.5)
-        if p<=0: continue
-        z=1.02+.05*clamp(t/d);y=i*(h+g);hh=h if i<n-1 else H-y
-        tile=cobre(quadro(m,t),W,hh,z,.5,.5 if n>2 else .55);dx=int(round((1-p)*W))
-        # a borda clara acompanha a faixa e cobre o fundo por inteiro
-        y1=min(H,y+hh+g)
-        if i%2==0: f[y:y1,dx:]=CLARO;f[y:y+hh,dx:]=tile[:,:W-dx]
-        else: f[y:y1,:W-dx]=CLARO;f[y:y+hh,:W-dx]=tile[:,dx:]
+        p=io((t-i*.2)/1.);hh=hs[i];u=clamp(t/(d+1))
+        if p>0:
+            pan=(.15+.7*u) if i%2 else (.85-.7*u)
+            tile=cobre(quadro(m,t),W,hh,1.12,min(1,max(0,pan+(1-p)*(.25 if i%2 else -.25))),.5+.12*(u-.5));y1=min(H,y+hh+g)
+            x=np.arange(W)/W;x=x if i%2 else 1-x;mk=np.clip((p*1.9-x)/.9,0,1);mk=(mk*mk*(3-2*mk)).astype(np.float32)[None,:,None]
+            novo=np.empty((y1-y,W,3),np.uint8);novo[:]=CLARO;novo[:hh]=tile;f[y:y1]=(f[y:y1]*(1-mk)+novo*mk+.5).astype(np.uint8)
+        y+=hh+g
+    partes=s[3].split('|');ls=quebra(partes[0],104,960);tam=104;e=int(tam*1.08);tot=len(ls)*e+(76 if len(partes)>1 else 0);y=int(960-tot/2-10)
+    letra(f,ls,tam,W/2,y,t-.75)
+    if len(partes)>1: letra(f,[partes[1]],60,W/2,y+len(ls)*e+14,t-1.05)
     return f
-def grade(t,d,s):
-    f=ANT(s,t);p=io(t/.4);h=int(round(H*p))
-    if h>0: f[H-h:]=CLARO
-    g=20;w=(W-3*g)//2;hh=(H-3*g)//2
-    for i,m in enumerate(s[2]):
-        q=out((t-.12-.08*i)/.5)
+def pilha(t,d,s):
+    """três cartões empilhados, cada um com o seu nome"""
+    return _cartoes(t,d,s,[(28,28+i*631,1024,603) for i in range(3)])
+def cartoes(t,d,s): return _cartoes(t,d,s,[(28,28,1024,918),(28,974,1024,918)])
+def grade(t,d,s): return _cartoes(t,d,s,[(24+(i%2)*522,24+(i//2)*948,510,924) for i in range(4)])
+def _cartoes(t,d,s,cx):
+    f=ANT(s,t);p=io(t/1.1);u=clamp(t/(d+1));f=cv2.addWeighted(fundo(CLARO),p,f,1-p,0)
+    for i,(m,(x,y,w,hh)) in enumerate(zip(s[2],cx)):
+        q=out((t-.35-.18*i)/1.2)
         if q<=0: continue
-        x=g+(i%2)*(w+g);y=g+(i//2)*(hh+g);tile=cobre(quadro(m,t),w,hh,1.04+.04*clamp(t/d))
-        cola(f,tile,ret(w,hh,28),x,y+(1-q)*(H-y))
-        if isinstance(s[3],list): pilula(f,s[3][i],y+hh-92,(t-.5-.08*i)/.4,30,x+w/2)
+        tile=cobre(quadro(m,t),w,hh,1.03+.05*(u if i%2 else 1-u));yy=y+(1-q)*90;cola(f,tile,ret(w,hh,34),x,yy,io((t-.35-.18*i)/.9))
+        if isinstance(s[3],list): rotulo(f,s[3][i],x+w/2,y+hh-28,w-50,54 if w<600 else 72,t-.95-.16*i)
+    if isinstance(s[3],str): rotulo(f,s[3],W/2,cx[-1][1]+cx[-1][3]-60,900,84,t-1.)
     return f
+B3=[(40,590,1000,620),(40,1230,490,620),(550,1230,490,620)];TB3=(40,270,1000,300)
+B5=[(550,620,490,800),(40,620,490,390),(40,1030,490,390),(700,270,340,330),(40,1440,1000,410)];TB5=(40,270,640,330)
+def bento(t,d,s):
+    """a primeira cena ocupa a tela e encolhe até o seu lugar na grade (transição do modelo)"""
+    n=len(s[2]);cx,tx=(B3,TB3) if n==3 else (B5,TB5);t0=.65+.1*d;f=fundo(NAVY);u=clamp(t/(d+1));p=io((t-t0)/1.5)
+    if p>0:
+        for i in range(1,n):
+            q=out((t-t0-.75-.15*i)/1.);x,y,w,h=cx[i]
+            if q>0: cola(f,cobre(quadro(s[2][i],t),w,h,1.03+.05*u),ret(w,h,30),x,y+(1-q)*80,clamp(q*1.2))
+        q=out((t-t0-.95)/.9);x,y,w,h=tx
+        if q>0:
+            cola(f,np.array(AZUL),ret(w,h,30),x,y+(1-q)*-60,clamp(q*1.4))
+            tam=78 if n==3 else 66;ls=quebra(s[3],tam,w-70)
+            while len(ls)*tam*1.08>h-70: tam-=2;ls=quebra(s[3],tam,w-70)
+            e=int(tam*1.08);letra(f,ls,tam,x+w/2,int(y+h/2-len(ls)*e/2-tam*.08),t-t0-1.15,escurece=False)
+    x,y,w,h=cx[0];x,y=x*p,y*p;w=int(round(W+(w-W)*p));h=int(round(H+(h-H)*p));im=cobre(quadro(s[2][0],t),w,h,1.03+.04*u)
+    if p<=0: return im
+    cola(f,im,ret(w,h,int(30*min(1,p*3))),x,y);return f
+def carrossel(t,d,s):
+    f=ANT(s,t);p=io(t/1.1);u=clamp(t/(d+1));f=cv2.addWeighted(fundo(AZUL),p,f,1-p,0)
+    w,hh,g=560,640,28
+    for i,m in enumerate(s[2]):
+        r,k=divmod(i,3);q=out((t-.35-.12*k-.15*r)/1.);tot=3*w+2*g
+        if q<=0: continue
+        lim=tot-W+2*g;x=g-lim*u if r==0 else g-lim*(1-u)
+        x+=k*(w+g)+(1-q)*160*(1 if r==0 else -1);y=290+r*(hh+g)
+        if x>W or x<-w: continue
+        cola(f,cobre(quadro(m,t),w,hh,1.04),ret(w,hh,34),x,y,clamp(q*1.2))
+        if m=='v21': rotulo(f,'Carro da Saúde Bucal',int(x+w/2),y+hh-24,w-60,56,t-1.2)
+    letra(f,quebra(s[3],78,960),78,W/2,1655,t-.8,escurece=False);return f
+def cartao(f,t,linhas,h):
+    p=out((t-.6)/.9);y=H-int((h+130)*p)
+    cola(f,np.array(NAVY),ret(W-120,h,40),60,y,.94);yy=y+58
+    for i,(l,tam,c) in enumerate(linhas):
+        a=texto(l,tam);cola(f,np.array(c),a,W/2-F(0,tam).getlength(l)/2-4,yy,clamp((t-1.-.16*i)/.5));yy+=int(tam*1.3)
 def indice(t,d,s):
-    f=cheio(t,d,s,False);p=out((t-.25)/.5);h=560;y=H-int((h+190)*p)
-    cola(f,np.array(NAVY),ret(W-120,h-60,40),60,y,.94)
-    v=53.65*out((t-.35)/1.1);x=f'{v:.2f}%'.replace('.',',')
-    ft=F(800,200);w=ft.getlength('53,65%')
-    a=texto(x,200);cola(f,np.array(BRANCO),a,W/2-a.shape[1]/2,y+50)
-    for i,l in enumerate(('Índice de crianças','alfabetizadas')):
-        a=texto(l,64,700);cola(f,np.array(CLARO),a,W/2-a.shape[1]/2,y+305+i*74)
-    return f
+    f=cheio(t,d,s);v=53.65*out((t-.9)/1.7);x=f'{v:.2f}%'.replace('.',',')
+    cartao(f,t,((x,210,BRANCO),('Índice de crianças',74,CLARO),('alfabetizadas',74,CLARO)),560);return f
 def terco(t,d,s):
-    f=cheio(t,d,s,False);p=out((t-.2)/.5);h=560;y=H-int((h+190)*p)
-    cola(f,np.array(NAVY),ret(W-120,h-60,40),60,y,.94)
-    for i,(l,tam,pe,c,dy) in enumerate((('Pagamento do',56,700,CLARO,48),('terço de férias',124,800,BRANCO,112),('para os professores efetivos',56,700,CLARO,300),('da educação',56,700,CLARO,372))):
-        a=texto(l,tam,pe);cola(f,np.array(c),a,W/2-a.shape[1]/2,y+dy,clamp((t-.3-.1*i)/.3))
-    return f
-MSG=[(.15,4.7,'f1',880),(4.7,7.5,'f2',880),(7.5,11.7,'f3',800),(11.7,99,'f4',780)]
+    f=cheio(t,d,s);cartao(f,t,(('Pagamento do',62,CLARO),('terço de férias',140,BRANCO),('para os professores',62,CLARO),('efetivos da educação',62,CLARO)),530);return f
+MSG=[(.4,4.9,['Em 2026,','cumprimos nossa','obrigação com','Santanópolis.'],112),(4.9,7.7,['E com','excelência.'],176),(7.7,11.9,['Nosso','diferencial?','Nunca paramos','por aí:'],122),(11.9,99,['sempre','fazemos mais.'],150)]
 def mensagem(t,d,s):
-    f=fundo(NAVY);linha(f,L_M,0,io(t/3.5),AZUL,20)
-    for a,b,n,w in MSG:
-        if a<=t<b: A=arte(n,w);revela(f,A,W/2,820-A[1].shape[0]/2,io((t-a)/1.),io((t-b+.4)/.38))
-    return f
-MUR=['57','47','01','23','v35','83','06','60','S3','52','v61','79','42','31','26','10','44','v87','75','30','20','34','v13','15','48','80','25','72','33','45']
-_mu={}
-def mural(t,d,s):
-    f=fundo(CLARO);g=18;w=(W-4*g)//3;h=int(w*1.4);por=len(MUR)//3
-    for c in range(3):
-        off=t*62*(1 if c!=1 else -1)+c*140
-        for k in range(por):
-            y=((k*(h+g)-off)%(por*(h+g)))-h-g
-            if y>H or y<-h: continue
-            m=MUR[c*por+k]
-            if m not in _mu: _mu[m]=cobre(quadro(m,1.2),w,h,1.)
-            cola(f,_mu[m],ret(w,h,22),g+c*(w+g),y)
+    f=fundo(NAVY);linha(f,L_M+[0,120],0,io((t-.5)/4.5),AZUL,20)
+    for a,b,ls,tam in MSG:
+        if a<=t<b: e=int(tam*1.1);letra(f,ls,tam,W/2,880-len(ls)*e//2,t-a,1-io((t-b+.45)/.42),ent=1.1,passo=.3,escurece=False,dur=1.)
     return f
 def logo(t,d,s):
-    f=fundo(BRANCO);im,a=LG;h,w=a.shape;p=io((t-.45)/1.2)
-    if p<=0:return f
-    # revelação suave da esquerda para a direita
-    x=np.arange(w);m=np.clip((p*(w+260)-x)/260,0,1);m=a*m[None]
-    cola(f,im,m,(W-w)/2,(H-h)/2);return f
-CENA=dict(abertura=abertura,titulo=titulo,cheio=cheio,faixas=faixas,grade=grade,indice=indice,terco=terco,mensagem=mensagem,mural=mural,logo=logo)
-COM_MARCA={'cheio','faixas','grade','indice','terco'}
+    """linhas-guia constroem a área da logo, como no modelo, e somem quando ela aparece"""
+    f=fundo(BRANCO);im,a=LG;h,w=a.shape;x0,y0=(W-w)//2,(H-h)//2;g=1-io((t-2.5)/.7)
+    if g>0:
+        for i,yy in enumerate((y0-14,y0+h//2,y0+h+14)):
+            q=io((t-.75-.1*i)/1.);L=int((w+160)*q)
+            if L>4: cola(f,np.array(AZUL),np.ones((2,L)),x0-80,yy,.45*g)
+        for i in range(7):
+            q=io((t-.95-.08*i)/.9);L=int((h+120)*q)
+            if L>4: cola(f,np.array(AZUL),np.ones((L,2)),x0-14+i*(w+28)//6,y0-60,.45*g)
+    p=io((t-1.6)/1.3)
+    if p>0:
+        x=np.arange(w);m=a*np.clip((p*(w+260)-x)/260,0,1)[None];cola(f,im,m,x0,y0)
+    return f
+CENA=dict(abertura=abertura,cheio=cheio,faixas=faixas,pilha=pilha,cartoes=cartoes,grade=grade,bento=bento,carrossel=carrossel,indice=indice,terco=terco,mensagem=mensagem,logo=logo)
+COM_MARCA=set(CENA)-{'abertura','mensagem','logo'}
 def idx(t):
     i=0
     while ROTEIRO[i+1][0] is not None and T(ROTEIRO[i+1][0])<=t+1e-6 and ROTEIRO[i+1][1]: i+=1
     return i
 def ini(i): return 0. if i==0 else T(ROTEIRO[i][0])
 def cena(i,t):
-    s=ROTEIRO[i];return CENA[s[1]](t-ini(i),ini(i+1)-ini(i),s)
+    s=ROTEIRO[i];d=ini(i+1)-ini(i)
+    for m in s[2]: VEL[m]=d+max(DUR[ROTEIRO[i+1][4]],1.3)
+    SAIDA[0]=1-io((t-ini(i)-d+.45)/.4);f=CENA[s[1]](t-ini(i),d,s);SAIDA[0]=1.;return f
 def ANT(s,t):
     """quadro da cena anterior, enquanto a nova ainda está cobrindo a tela"""
     i=ROTEIRO.index(s)
-    return cena(i-1,ini(i)+t).copy() if t<.85 else fundo(CLARO)
+    return cena(i-1,ini(i)+t).copy() if t<1.35 else fundo(CLARO)
 def janela(antes,novo,p,cx=W/2,cy=960):
     w=int(round(60+(W-60)*p));h=int(round(60+(H-60)*p));w+=w%2;h+=h%2
     if p>=.999:return novo
@@ -333,33 +356,46 @@ def janela(antes,novo,p,cx=W/2,cy=960):
     z=1+.0*p;f=antes.copy()
     k=max(w/W,h/H);n=cv2.resize(novo,(max(w,int(W*k)),max(h,int(H*k))),interpolation=cv2.INTER_AREA)
     ox,oy=(n.shape[1]-w)//2,(n.shape[0]-h)//2;cola(f,n[oy:oy+h,ox:ox+w],ret(w,h,min(r,w//2,h//2)),x,y);return f
+def quadros(an,novo,p):
+    """retângulos concêntricos coloridos abrindo do centro (transição do modelo)"""
+    f=an.copy();x=p*1.75
+    for k,c in enumerate((AZUL,CLARO,NAVY)):
+        q=io(x-.22*k)
+        if q>0: w,h=max(2,int(W*q)//2*2),max(2,int(H*q)//2*2);cola(f,np.array(c),ret(w,h,int(min(w,h)*.06*(1-q)+.5)),(W-w)/2,(H-h)/2)
+    q=io(x-.75)
+    return f if q<=0 else novo if q>=.999 else janela(f,novo,q)
+_g=np.hypot((np.arange(W//4)[None]-W/4*1.02)/(W/4),(np.arange(H//4)[:,None]-H/4*.95)/(H/4*.62)).astype(np.float32)
+def varrido(an,novo,p,vert):
+    n=H if vert else W;d=int(round(n*.07*p));e=int(round(n*.07*(1-p)))
+    o=1.16;mv=lambda im,k:cv2.warpAffine(im,np.float32([[1+(o-1)*abs(k)/(n*.07),0,-(o-1)*abs(k)/(n*.07)*W/2-(0 if vert else k)],[0,1+(o-1)*abs(k)/(n*.07),-(o-1)*abs(k)/(n*.07)*H/2-(k if vert else 0)]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    A=mv(an,d) if d else an;B_=mv(novo,-e) if e else novo
+    x=1-np.arange(n)/n;m=np.clip((p*1.8-x)/.8,0,1);m=(m*m*(3-2*m)).astype(np.float32);m=m[:,None,None] if vert else m[None,:,None]
+    return (A*(1-m)+B_*m+.5).astype(np.uint8)
+def luz(an,novo,p):
+    """fusão com vazamento de luz quente"""
+    f=cv2.addWeighted(novo,p,an,1-p,0);k=math.sin(math.pi*p)
+    g=np.clip(1.15-np.abs(_g-(1.5-1.4*p))*1.1,0,1)**2*k;g=cv2.resize(g,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]
+    c=np.array([70,150,255],np.float32);x=f.astype(np.float32);return (x+(255-x)*(c/255.)*g*.45).astype(np.uint8)
 def legendas(f,i,t):
-    s=ROTEIRO[i];leg=s[3]
-    if s[1] not in('cheio','faixas','grade') or not isinstance(leg,str): return
-    # a mesma legenda atravessa cortes seguidos sem piscar
-    a=i
-    while ROTEIRO[a-1][3]==leg: a-=1
-    b=i
-    while ROTEIRO[b+1][3]==leg: b+=1
-    ta,tb=ini(a),ini(b+1);p=(t-ta-.3)/.45;al=1-clamp((t-(tb-.16))/.14)
-    partes=[leg]
-    if F(700,42).getlength(leg)>860:
-        w=leg.split();k=min(range(1,len(w)),key=lambda k:abs(len(' '.join(w[:k]))-len(' '.join(w[k:]))));partes=[' '.join(w[:k]),' '.join(w[k:])]
-    y=1500-(len(partes)-1)*82
-    for j,x in enumerate(partes): pilula(f,x,y+j*82,p-.12*j,42,W/2,al)
+    s=ROTEIRO[i]
+    if s[1]!='cheio' or not s[3]: return
+    tit=len(s)>5;partes=s[3].split('|');ta=ini(i)+(2.2 if s[4]=='quadros' else 1.7 if tit else 1.)
+    # legenda igual em cenas seguidas atravessa o corte sem piscar
+    if ROTEIRO[i-1][1]=='cheio' and ROTEIRO[i-1][3]==s[3]: ta=ini(i)-9
+    al=1. if ROTEIRO[i+1][1]=='cheio' and ROTEIRO[i+1][3]==s[3] else 1-clamp((t-(ini(i+1)-.3))/.28)
+    tam=78 if len(partes)==1 else 104;ls=quebra(partes[0],tam,900);y=1560-len(ls)*int(tam*1.08)
+    letra(f,ls,tam,W/2,y,t-ta,al)
+    if len(partes)>1: letra(f,[partes[1]],64,W/2,1570,t-ta-.3,al)
 def compor(t):
     i=idx(t);s=ROTEIRO[i];u=t-ini(i);tr=s[4];D=DUR[tr]
     f=cena(i,t);mk=1. if s[1] in COM_MARCA else 0.
     if D and u<D:
-        an=cena(i-1,t);p=io(u/D);ma=1. if ROTEIRO[i-1][1] in COM_MARCA else 0.;mk=ma+(mk-ma)*p
-        if tr=='sobe':
-            y=int(round(H*(1-p)));g=an.copy();dy=int(round(H*.28*p))
-            g[:H-dy]=an[dy:];g[y:]=f[:H-y];f=g
-        elif tr=='lado':
-            x=int(round(W*(1-p)));dx=int(round(W*.28*p));g=an.copy();g[:,:W-dx]=an[:,dx:];g[:,x:]=f[:,:W-x];f=g
+        an=cena(i-1,t);x=u/D;p=io(x);ma=1. if ROTEIRO[i-1][1] in COM_MARCA else 0.;mk=ma+(mk-ma)*p
+        if tr in('sobe','lado'): f=varrido(an,f,p,tr=='sobe')
         elif tr=='janela': f=janela(an,f,p)
+        elif tr=='quadros': f=quadros(an,f,x)
+        elif tr=='luz': f=luz(an,f,p)
         elif tr=='fusao': f=cv2.addWeighted(f,p,an,1-p,0)
-    if ROTEIRO[i][1]=='mensagem': mk=min(mk,1)
     legendas(f,i,t)
     if mk>0:
         x,y=(W-WM[1].shape[1])/2,118

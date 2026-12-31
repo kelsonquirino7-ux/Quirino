@@ -1,8 +1,11 @@
-# Retrospectiva 2026: como refazer
-- `montagem.py`: roteiro (ordem, batidas, legendas, transições), cor e render.
-- `lettering/`: títulos e frases gerados no Magnific. `trilha.mp3`: trilha gerada no Magnific (100 BPM).
-- `drive-arquivos.tsv`: número → id e nome do arquivo no Drive do cliente. Os brutos (4,5 GB) não ficam no repositório.
-- `trechos.txt`: número e segundo inicial de cada trecho; `preparar-*.sh` convertem os brutos (`drive/NN.bin`) para `px/`.
-  Verticais: 43 5 .5 · 54 4 .45 · 61 0 .2 · 87 1 .35 · 76 0 .3 · 21 0 .8 · 13 11 .5 · 35 3 .5
-  Câmera lenta: 36 0.5 · 37 0.9 · 38 0 · 85 0 · 86 0 · 18 0.3 · 15 3
-  Fotos vão para `px/NN.jpg` (2400 px de largura); Sala Vermelha = `S1`, `S2`, `S3` (originais em `fotos/saude/`).
+# Retrospectiva 2026 (versão 2): como refazer
+- `montagem.py`: roteiro (ordem, batidas, legendas, transições), cor e render. Letra: Gloock (OFL), em `ferramentas/fontes/`.
+- Uso: `montagem.py <pasta px> still <seg>` confere um quadro; `montagem.py <pasta px> saida.mp4 <ini> <fim>` gera um trecho (5268 quadros no total).
+- `trilha.mp3`: trilha original do Magnific (100 BPM). `trilha-montagem.py` faz as emendas na batida até 175,6 s, sem gerar outra.
+- `drive-arquivos.tsv`: número → id e nome no Drive. Os brutos (4,5 GB) não ficam no repositório.
+- `trechos.txt` + `preparar-trecho.sh` etc. convertem os brutos (`drive/NN.bin`) para `px/`. Trechos da versão 2:
+  - `preparar-longo.sh` (7 s): 63 5 · 65 0 · 67 0 · 68 1 · 12 4 · 78 1 · 79 6 · 10 0 · 25 14.5 · 19 4 · 20 0 · 24 0 · 22 0 · 81 0
+  - `preparar-vertical-longo.sh`: v13b 13 .2 5 .62 · v61 61 0 6 .2 · v87 87 1 6 .35 · v43 43 5 5 .5 · v54 54 4 5 .45 · v35 35 0 5.2 .35 · v76 76 0 5 .3 · v21 21 0 3.3 .8 (depois 2x mais lento)
+  - `preparar-inteiro.sh`: i30a 30 0 5.5 · i30b 30 7 6 · i31b 31 12 7
+  - Campeonato Municipal (`campeonato-municipal.mov`, HDR → SDR): mA 0,1–6,25 s · mB 6,4–9,85 s · mC 9,97–11,37 s (`mCs` = 2x mais lento)
+- `lettering/`: letterings da versão 1 (Magnific). Não são usados na versão 2.

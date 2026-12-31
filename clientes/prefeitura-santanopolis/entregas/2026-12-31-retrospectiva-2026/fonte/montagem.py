@@ -21,50 +21,51 @@ ROTEIRO=[
 (0,'abertura',[],None,None),
 (14,'cheio',['53'],'Pavimentação de ruas da sede','janela','Infraestrutura'),
 (21,'faixas',['03','v54','55'],'Pavimentação de ruas da sede',None),
-(27,'bento',['04','57','56'],'Pavimentação da Serra do Cruzeiro','sobe'),
+(27, 'bento', ['04', '57', '56'], 'Pavimentação da Serra do Cruzeiro', 'colunas'),
 (34,'grade',['52','51','58','59'],['Pavimentação do Mocambo','Pavimentação do Mocambo','Pavimentação do Sobrado','Pavimentação do Sobrado'],None),
 (40,'faixas',['48','49','50@1'],'Pavimentação asfáltica rumo ao Alto Alegre',None),
-(46,'pilha',['v43','07','62'],['Manutenção das estradas','Água encanada','Extensão da rede de água'],None),
+(46, 'pilha', ['v43', '07', '62'], ['Manutenção das estradas', 'Água encanada', 'Extensão da rede de água'], 'painel'),
 (52,'cartoes',['47','46'],'Nova praça da Boa Espera',None),
 (57,'cheio',['01'],'Construção da nova escola municipal','quadros','Educação'),
 (63,'cartoes',['27','02'],'Construção da nova escola municipal',None),
-(68,'bento',['63','65','66','67','68'],'Reforma das escolas','lado'),
+(68, 'bento', ['63', '65', '66', '67', '68'], 'Reforma das escolas', 'borrao'),
 (76,'terco',['v61'],None,'luz'),
-(82,'indice',['v87'],None,'fusao'),
-(88,'cheio',['26'],'Circo para os estudantes','luz'),
-(92,'cheio',['83'],'UBS da sede','quadros','Saúde'),
-(98,'bento',['82','81','39','40','41'],'UBS da sede','sobe'),
+(82, 'indice', ['v87'], None, 'moldura'),
+(88, 'cheio', ['26'], 'Circo para os estudantes', 'ponto'),
+(92, 'cheio', ['83'], 'UBS da sede', 'blocos', 'Saúde'),
+(98, 'bento', ['82', '81', '39', '40', '41'], 'UBS da sede', 'moldura'),
 (106,'cartoes',['74','64'],'Reforma da UBS da sede',None),
-(111,'cartoes',['28','29'],'Construção da UBS Jurema dos Milagres',None),
+(111, 'cartoes', ['28', '29'], 'Construção da UBS Jurema dos Milagres', 'borrao'),
 (116,'faixas',['71','70','69'],'Reforma do posto de saúde da Queimada Grande',None),
 (122,'grade',['72','75','73','v76'],['Reforma da USF da Boa Espera','Reforma da USF da Boa Espera','Reforma dos PSFs','Sala de raio-X'],None),
 (129,'faixas',['S3','S2','S1'],'Equipamentos da Sala Vermelha',None),
-(135,'bento',['10','79','78','12','77'],'Ambulância e base descentralizada do SAMU','lado'),
-(143,'cheio',['23'],CASA,'quadros','Frota nova'),
+(135, 'bento', ['10', '79', '78', '12', '77'], 'Ambulância e base descentralizada do SAMU', 'colunas'),
+(143, 'cheio', ['23'], 'Novos veículos para o município', 'painel', 'Frota nova'),
 (149,'carrossel',['25','19','20','24','v21','22'],CASA,None),
-(158,'cheio',['mA'],'Campeonato Municipal','quadros','Esporte'),
-(165,'cheio',['mB'],'Campeonato Municipal','fusao'),
+(158, 'cheio', ['mA'], 'Campeonato Municipal', 'ponto', 'Esporte'),
+(165, 'cheio', ['mB'], 'Campeonato Municipal', 'borrao'),
 (169,'cheio',['mCs'],'Campeonato Municipal','fusao'),
 (171.5,'pilha',['v13b','i30a','i30b'],['Campeonato de futebol','Copa Jotamar','Copa Jotamar'],None),
-(176.5,'cheio',['i31b'],'Intermunicipal|Copa Portal do Sertão','luz'),
+(176.5, 'cheio', ['i31b'], 'Intermunicipal|Copa Portal do Sertão', 'moldura'),
 (182.5,'grade',['32','33@1','34','60'],['Corrida Bom Sucesso','Corrida Santanópolis','Corrida Santanópolis','Pedala Santanópolis'],None),
-(188,'cheio',['06'],'7 de Setembro','quadros','Cultura e tradição'),
+(188, 'cheio', ['06'], '7 de Setembro', 'onda', 'Cultura e tradição'),
 (194,'grade',['42','45','v35','11'],['Lavagem da Igreja Senhor do Bomfim','Nossa Páscoa','Dia das Crianças','Aniversário da cidade'],None),
-(200.5,'cartoes',['08','09'],'Alecrim Fest',None),
+(200.5, 'cartoes', ['08', '09'], 'Alecrim Fest', 'luz'),
 (205,'grade',['80','14@.5','16','17'],['São Pedro nas comunidades','Candeal Fest','Carnalavagem Murici','Carnalavagem Rodeador'],None),
-(211.5,'pilha',['44','05','84'],['São João antecipado','Lavagem da Boa Espera','Virada do ano na Queimada Grande'],None),
-(218,'mensagem',[],None,'sobe'),
+(211.5, 'pilha', ['44', '05', '84'], ['São João antecipado', 'Lavagem da Boa Espera', 'Virada do ano na Queimada Grande'], 'borrao'),
+(218, 'mensagem', [], None, 'onda'),
 (243,'cheio',['s36'],None,'janela'),
 (250,'cheio',['s38'],None,'luz'),
-(255,'cheio',['s37@0.6'],None,'fusao'),
+(255, 'cheio', ['s37@0.6'], None, 'moldura'),
 (261,'cheio',['s86'],None,'luz'),
 (266,'cheio',['s85'],None,'fusao'),
 (271,'cheio',['s18'],None,'fusao'),
 (276,'cheio',['s15'],None,'luz'),
-(281,'logo',[],None,'janela'),
+(281, 'logo', [], None, 'ponto'),
 (300,None,[],None,None)]
 FIM=175.6
-DUR={'sobe':1.3,'lado':1.3,'janela':1.4,'fusao':1.2,'luz':1.4,'quadros':2.1,None:0}
+DUR={'janela':1.4,'fusao':1.2,'luz':1.4,'quadros':2.1,'blocos':2.2,'painel':1.8,'ponto':1.9,'onda':2.1,'moldura':1.7,'colunas':1.6,'borrao':1.2,None:0}
+LENTAS={'quadros','blocos','painel','ponto','onda'}
 
 clamp=lambda x:max(0.,min(1.,x))
 io=lambda x:(lambda x:x*x*(3-2*x))(clamp(x))      # curva suave, sem arranque
@@ -195,7 +196,9 @@ def spline(pts,n=700):
     o=np.vstack(o+[pts[-1:]]);s=np.r_[0,np.cumsum(np.hypot(*np.diff(o,axis=0).T))];u=np.linspace(0,s[-1],n)
     return np.stack([np.interp(u,s,o[:,0]),np.interp(u,s,o[:,1])],1)
 L_F=[spline(q) for q in([(-60,430),(180,300),(430,420),(700,560),(930,400),(1140,250)],[(-60,250),(190,120),(450,230),(720,370),(930,220),(1140,60)],[(-60,70),(200,-50),(470,60),(700,170),(860,60),(960,-60)])]
-L_G=spline([(-90,1560),(200,1230),(470,1330),(760,1500),(960,1250),(820,860),(470,640),(260,800),(360,990),(540,960)],1400)
+_X=np.linspace(-80,1160,900)
+def onda_y(A,x=_X): v=(x-540)/1080*2*math.pi; return 960+A*np.sin(v*.95)*.92
+def L_G(A): return np.stack([_X,onda_y(A)],1)
 L_M=spline([(-60,1560),(230,1450),(500,1560),(780,1670),(980,1530),(1140,1390)])
 def logo_rgba(p,w):
     i=Image.open(f'{REPO}/clientes/prefeitura-santanopolis/identidade/{p}').convert('RGBA');i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS)
@@ -213,7 +216,7 @@ def abertura(t,d,s):
     sobe_=io((t-4.75)/.9);oy=-int(1500*sobe_)
     if t<5.7:
         for k,P in enumerate(L_F): 
-            q=io((t-3.3-.25*k)/1.2)
+            q=io((t-3.3-.18*k)/1.05)
             if q>0: linha(f,P+[0,oy],0,q,AZUL,15)
         a=118;b=330;x0=(W-G('Retrospectiva',a))/2;y0=770;yn=890;xn=(W-G('2026',b))/2
         w20=G('20',b);x26=xn+G('2026',b)-G('26',b)
@@ -231,9 +234,7 @@ def abertura(t,d,s):
         if v<2026: n=str(v);pal(f,n,b,W/2-G(n,b)/2,yn+oy,al*.85)
         else:
             pal(f,'20',b,xn+(X-xn)*p2+30*p4,y20+oy,1);pal(f,'26',b,X+30*p4,y20+300*p1+oy,1)
-    if t>5.1:
-        q=io((t-5.1)/(d-5.1-.12))
-        linha(f,L_G,max(0,q-.42)*1.0 if q<1 else .58,q,CLARO,54)
+    if t>5.1: linha(f,L_G(330-90*io((t-5.1)/4.5)),0,io((t-5.1)/2.3),CLARO,54)
     return f
 def cheio(t,d,s,leg=True):
     im=quadro(s[2][0],t);par=ROTEIRO.index(s)%2;u=clamp(t/(d+1.));z=1.02+.05*(u if par else 1-u)
@@ -241,7 +242,7 @@ def cheio(t,d,s,leg=True):
     if len(s)>5:
         ls=quebra(s[5],190,960);tam=190
         while max(F(0,tam).getlength(l) for l in ls)>940: tam-=2
-        letra(f,ls,tam,W/2,900-len(ls)*tam*.55,t-(1.65 if s[4]=='quadros' else 1.1),dur=1.2)
+        letra(f,ls,tam,W/2,900-len(ls)*tam*.55,t-(DUR[s[4]]-.45 if s[4] in LENTAS else 1.1),dur=1.2)
     return f
 def rotulo(f,s,xc,ybase,larg,tam,t,maxl=3):
     ls=quebra(s,tam,larg);letra(f,ls,tam,xc,ybase-len(ls)*int(tam*1.08)-int(tam*.25),t)
@@ -316,7 +317,7 @@ def terco(t,d,s):
     f=cheio(t,d,s);cartao(f,t,(('Pagamento do',62,CLARO),('terço de férias',140,BRANCO),('para os professores',62,CLARO),('efetivos da educação',62,CLARO)),530);return f
 MSG=[(.4,4.9,['Em 2026,','cumprimos nossa','obrigação com','Santanópolis.'],112),(4.9,7.7,['E com','excelência.'],176),(7.7,11.9,['Nosso','diferencial?','Nunca paramos','por aí:'],122),(11.9,99,['sempre','fazemos mais.'],150)]
 def mensagem(t,d,s):
-    f=fundo(NAVY);linha(f,L_M+[0,120],0,io((t-.5)/4.5),AZUL,20)
+    f=fundo(NAVY);linha(f,L_M+[0,120],0,io((t-1.2)/2.6),AZUL,20)
     for a,b,ls,tam in MSG:
         if a<=t<b: e=int(tam*1.1);letra(f,ls,tam,W/2,880-len(ls)*e//2,t-a,1-io((t-b+.45)/.42),ent=1.1,passo=.3,escurece=False,dur=1.)
     return f
@@ -347,6 +348,7 @@ def cena(i,t):
     SAIDA[0]=1-io((t-ini(i)-d+.45)/.4);f=CENA[s[1]](t-ini(i),d,s);SAIDA[0]=1.;return f
 def ANT(s,t):
     """quadro da cena anterior, enquanto a nova ainda está cobrindo a tela"""
+    if s[4]: return fundo(AZUL if s[1]=='carrossel' else CLARO)   # a transição já cuida da passagem
     i=ROTEIRO.index(s)
     return cena(i-1,ini(i)+t).copy() if t<1.35 else fundo(CLARO)
 def janela(antes,novo,p,cx=W/2,cy=960):
@@ -364,22 +366,97 @@ def quadros(an,novo,p):
         if q>0: w,h=max(2,int(W*q)//2*2),max(2,int(H*q)//2*2);cola(f,np.array(c),ret(w,h,int(min(w,h)*.06*(1-q)+.5)),(W-w)/2,(H-h)/2)
     q=io(x-.75)
     return f if q<=0 else novo if q>=.999 else janela(f,novo,q)
-_g=np.hypot((np.arange(W//4)[None]-W/4*1.02)/(W/4),(np.arange(H//4)[:,None]-H/4*.95)/(H/4*.62)).astype(np.float32)
-def varrido(an,novo,p,vert):
-    n=H if vert else W;d=int(round(n*.07*p));e=int(round(n*.07*(1-p)))
-    o=1.16;mv=lambda im,k:cv2.warpAffine(im,np.float32([[1+(o-1)*abs(k)/(n*.07),0,-(o-1)*abs(k)/(n*.07)*W/2-(0 if vert else k)],[0,1+(o-1)*abs(k)/(n*.07),-(o-1)*abs(k)/(n*.07)*H/2-(k if vert else 0)]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-    A=mv(an,d) if d else an;B_=mv(novo,-e) if e else novo
-    x=1-np.arange(n)/n;m=np.clip((p*1.8-x)/.8,0,1);m=(m*m*(3-2*m)).astype(np.float32);m=m[:,None,None] if vert else m[None,:,None]
-    return (A*(1-m)+B_*m+.5).astype(np.uint8)
-def luz(an,novo,p):
-    """fusão com vazamento de luz quente"""
-    f=cv2.addWeighted(novo,p,an,1-p,0);k=math.sin(math.pi*p)
-    g=np.clip(1.15-np.abs(_g-(1.5-1.4*p))*1.1,0,1)**2*k;g=cv2.resize(g,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]
-    c=np.array([70,150,255],np.float32);x=f.astype(np.float32);return (x+(255-x)*(c/255.)*g*.45).astype(np.uint8)
+def borrao(an,novo,x,horiz):
+    """varrido de movimento: as duas cenas se fundem dentro de um borrão direcional"""
+    p=io(x);L=int(150*math.sin(math.pi*x)**1.5)*2+1
+    f=cv2.addWeighted(novo,p,an,1-p,0)
+    if L<4: return f
+    g=cv2.resize(f,(W//2,H//2),interpolation=cv2.INTER_AREA);k=(L,1) if horiz else (1,L)
+    g=cv2.blur(cv2.blur(g,k,borderType=cv2.BORDER_REFLECT),k,borderType=cv2.BORDER_REFLECT);g=cv2.resize(g,(W,H),interpolation=cv2.INTER_LINEAR)
+    m=clamp((L-1)/40);return cv2.addWeighted(g,m,f,1-m,0)
+def colunas(an,novo,x):
+    """quatro colunas se revelam alternadas, com borda difusa"""
+    f=an.copy();n=4;w=W//n;y=np.arange(H)/H
+    for i in range(n):
+        p=io((x-.13*i)/.6);yy=y if i%2 else 1-y;m=np.clip((p*1.5-yy)/.5,0,1);m=(m*m*(3-2*m)).astype(np.float32)[:,None,None]
+        s=slice(i*w,(i+1)*w);d=int((1-p)*70)*(1 if i%2==0 else -1);c=np.roll(novo[:,s],d,0) if d else novo[:,s]
+        if d>0: c[:d]=novo[:1,s]
+        elif d<0: c[d:]=novo[-1:,s]
+        f[:,s]=(f[:,s]*(1-m)+c*m+.5).astype(np.uint8)
+    return f
+def painel(an,novo,x):
+    """painéis de cor sobem em sequência e entregam a próxima cena"""
+    f=an.copy();y=[int(round(H*(1-io((x-.16*k)/.62)))) for k in range(3)]
+    for yy,c in zip(y[:2],(AZUL,CLARO)): f[yy:]=c
+    if y[2]<H:
+        d=int(y[2]*.12);f[y[2]:]=cv2.warpAffine(novo,np.float32([[1,0,0],[0,1,d]]),(W,H),borderMode=cv2.BORDER_REPLICATE)[y[2]:] if d else novo[y[2]:]
+    return f
+def moldura(an,novo,x):
+    """a próxima cena nasce num quadro sobre a anterior desfocada e cresce até ocupar a tela"""
+    k=io(x/.4);g=cv2.resize(an,(W//4,H//4),interpolation=cv2.INTER_AREA);g=cv2.GaussianBlur(g,(0,0),.6+7*k);g=cv2.resize(g,(W,H),interpolation=cv2.INTER_LINEAR)
+    f=cv2.addWeighted(g,k*.72,an,1-k,0) if k<1 else cv2.convertScaleAbs(g,alpha=.72)
+    q=io((x-.34)/.66);e=.5+.04*io(x/.4);z=e+(1-e)*q
+    if q>=.999:return novo
+    w,h=int(W*z)//2*2,int(H*z)//2*2;n=cv2.resize(novo,(w,h),interpolation=cv2.INTER_AREA)
+    cola(f,n,ret(w,h,max(1,int(44*(1-q)))),(W-w)/2,(H-h)/2,io((x-.08)/.32));return f
+_rc=np.hypot(np.arange(W)[None]-W/2+.5,np.arange(H)[:,None]-H/2+.5).astype(np.float32)
+def ponto(an,novo,x,cor_=None):
+    """um ponto surge no centro e se abre em círculo"""
+    f=an
+    r0=26*out(x/.18)
+    for c,ini_ in((cor_ or CLARO,.16),(None if cor_ else AZUL,.24),('n',.34)):
+        if c is None: continue
+        q=clamp((x-ini_)/(1-ini_));R=(r0 if c!='n' and ini_==.16 else 0)+1130*(q*q*(3-2*q))
+        if R<=.5: continue
+        m=np.clip(R-_rc+.5,0,1)[...,None];f=(f*(1-m)+(novo if isinstance(c,str) else np.array(c,np.float32))*m+.5).astype(np.uint8)
+    return f
+def blocos(an,novo,x):
+    """três blocos crescem lado a lado, viram colunas de cor e se abrem para a cena"""
+    f=an.copy();w=W//3
+    for i,c in enumerate((AZUL,CLARO,NAVY)):
+        a1=io((x-.07*i)/.3);b=io((x-.3-.05*i)/.32);z=io((x-.62-.06*i)/.27)
+        if a1<=0: continue
+        l=int(230*a1+(w-230)*b);h=int(230*a1+(H-230)*b);cx=w*i+w/2
+        if l<2: continue
+        if b>=.999:
+            f[:,w*i:w*(i+1)]=c
+            if z>0:
+                hh=int(H*z)//2*2;y0=(H-hh)//2
+                if hh: f[y0:y0+hh,w*i:w*(i+1)]=novo[y0:y0+hh,w*i:w*(i+1)]
+        else: cola(f,np.array(c),ret(l,h,int(34*(1-b))),cx-l/2,(H-h)/2)
+    return f
+def onda(an,novo,x,c):
+    """a linha da abertura volta: atravessa a tela inteira, engrossa até cobrir tudo e revela a cena"""
+    A=300-60*x;q=io(x/.42);g=io((x-.36)/.34)
+    f=an.copy()
+    if g<=0: linha(f,L_G(A),0,q,c,54);return f
+    X=np.arange(W);y=onda_y(A*(1-.75*g),X);dy=np.gradient(y);h=(27+1500*g*g)*np.sqrt(1+dy*dy*(1-g))
+    d=h[None]-np.abs(np.arange(H)[:,None]-y[None]);m=np.clip(d+.5,0,1)[...,None]
+    f=(f*(1-m)+np.array(c,np.float32)*m+.5).astype(np.uint8);z=io((x-.62)/.38)
+    return cv2.addWeighted(novo,z,f,1-z,0) if z>0 else f
+# luzes de cinema (Magnific) somadas por cima das passagens: batida -> (camada, espelha, força)
+LUZES={76:('clarao',0,.85),169:('brilho',1,.7),200.5:('clarao',1,.85),250:('reflexo',0,.8),261:('clarao',0,.85),266:('brilho',0,.75),271:('reflexo',1,.8),276:('clarao',1,.85)}
+_LZ={}
+def luzes(f,t):
+    for b,(nome,esp,k) in LUZES.items():
+        x=(t-(T(b)-.6))/2.6                       # o pico cai no meio da fusão
+        if not 0<x<1: continue
+        if nome not in _LZ:
+            c=cv2.VideoCapture(f'{AQUI}/luzes/{nome}.avi');v=[]
+            while 1:
+                ok,q=c.read()
+                if not ok: break
+                v.append(q)
+            _LZ[nome]=v
+        v=_LZ[nome];n=x*(80 if nome!='brilho' else 60);i=int(n);r=n-i
+        g=cv2.addWeighted(v[i],1-r,v[i+1],r,0);g=g[:,::-1] if esp else g
+        g=cv2.resize(np.ascontiguousarray(g),(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)*(k*math.sin(math.pi*x)**1.3/255)
+        z=f.astype(np.float32);f=np.clip(z+(255-z)*g+.5,0,255).astype(np.uint8)
+    return f
 def legendas(f,i,t):
     s=ROTEIRO[i]
     if s[1]!='cheio' or not s[3]: return
-    tit=len(s)>5;partes=s[3].split('|');ta=ini(i)+(2.2 if s[4]=='quadros' else 1.7 if tit else 1.)
+    tit=len(s)>5;partes=s[3].split('|');ta=ini(i)+(DUR[s[4]]+(.1 if tit else -.4) if s[4] in LENTAS else 1.7 if tit else 1.)
     # legenda igual em cenas seguidas atravessa o corte sem piscar
     if ROTEIRO[i-1][1]=='cheio' and ROTEIRO[i-1][3]==s[3]: ta=ini(i)-9
     al=1. if ROTEIRO[i+1][1]=='cheio' and ROTEIRO[i+1][3]==s[3] else 1-clamp((t-(ini(i+1)-.3))/.28)
@@ -391,12 +468,13 @@ def compor(t):
     f=cena(i,t);mk=1. if s[1] in COM_MARCA else 0.
     if D and u<D:
         an=cena(i-1,t);x=u/D;p=io(x);ma=1. if ROTEIRO[i-1][1] in COM_MARCA else 0.;mk=ma+(mk-ma)*p
-        if tr in('sobe','lado'): f=varrido(an,f,p,tr=='sobe')
-        elif tr=='janela': f=janela(an,f,p)
-        elif tr=='quadros': f=quadros(an,f,x)
-        elif tr=='luz': f=luz(an,f,p)
-        elif tr=='fusao': f=cv2.addWeighted(f,p,an,1-p,0)
-    legendas(f,i,t)
+        if tr=='janela': f=janela(an,f,p)
+        elif tr in('fusao','luz'): f=cv2.addWeighted(f,p,an,1-p,0)
+        elif tr=='borrao': f=borrao(an,f,x,ROTEIRO[i][0] in(111,165))
+        elif tr=='onda': f=onda(an,f,x,NAVY if s[1]=='mensagem' else AZUL)
+        elif tr=='ponto': f=ponto(an,f,x,BRANCO if s[1]=='logo' else None)
+        else: f=dict(quadros=quadros,blocos=blocos,painel=painel,moldura=moldura,colunas=colunas)[tr](an,f,x)
+    f=luzes(f,t);legendas(f,i,t)
     if mk>0:
         x,y=(W-WM[1].shape[1])/2,118
         cola(f,np.array((40,22,5)),WMS,x-14,y-14,.42*mk);cola(f,np.array(BRANCO),WM[1],x,y,.58*mk)

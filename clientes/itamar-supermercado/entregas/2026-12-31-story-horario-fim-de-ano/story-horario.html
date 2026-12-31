@@ -1,28 +1,27 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="tamanho" content="1080x1920"><link rel="stylesheet" href="../../../../ferramentas/fontes.css">
-<!-- Story 1080x1920: horário de fim de ano. Cenário em cenario.jpg; textos editáveis abaixo. -->
+<!-- Story 1080x1920. Fundo: python3 cenario.py relogio.png cenario.jpg. Textos editáveis abaixo. -->
 <style>
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1920px;position:relative;overflow:hidden;background:url(cenario.jpg) 0 0/1080px 1920px;color:#5A2A0C;font-family:Inter,sans-serif}
-.titulo{position:absolute;left:64px;top:250px;width:560px;text-align:center;font-family:Chonburi,serif;font-weight:400;filter:url(#gasto)}
-.titulo small{display:block;font-size:40px;line-height:1.2}
-.titulo b{display:block;font-weight:400;font-size:190px;line-height:.8;letter-spacing:-2px;-webkit-text-stroke:3px #5A2A0C}
-.titulo b:first-of-type{margin-top:4px}
-.marca{position:absolute;left:660px;top:292px;width:354px;text-align:center}
-.marca img{width:330px;display:block;margin:0 auto 24px;filter:drop-shadow(0 8px 12px rgba(40,14,1,.28))}
-.ig{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:27px;white-space:nowrap}
-.cartao{position:absolute;left:374px;top:812px;width:640px;height:843px;text-align:center}
-.d{position:absolute;left:66px;width:564px}
-.dia{font-size:40px;line-height:1.2}
-.h{font-weight:600;font-size:56px;line-height:1.2;letter-spacing:-1px}
-.boas{position:absolute;left:88px;width:520px;top:586px;font:400 78px/1.1 "Nothing You Could Do";transform:rotate(-8deg)}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:url(cenario.jpg) 0 0/1080px 1920px;color:#6B3710;font-family:Inter,sans-serif}
+.titulo{position:absolute;left:30px;top:358px;width:430px;text-align:center}
+.titulo small{display:block;font:400 37px/1.15 Chonburi,serif;color:#5F2E0C}
+.titulo div{filter:url(#gasto);margin-top:24px}
+.titulo b{display:block;font:700 150px/150px "Libre Caslon Text",serif;letter-spacing:-5px;-webkit-text-stroke:3px #874814;color:#874814;transform:scaleY(1.22);height:158px;white-space:nowrap}
+.marca{position:absolute;left:470px;top:414px;width:560px;display:flex;align-items:center;justify-content:space-between}
+.marca img{width:232px;filter:drop-shadow(0 6px 9px rgba(40,14,1,.25))}
+.ig{font-weight:600;font-size:27px;color:#5F2E0C}.ig svg{display:block;margin-bottom:9px}
+.relogio{position:absolute;left:100px;top:850px;width:530px;height:709px}
+.d{position:absolute;left:500px;width:530px;text-align:center}
+.dia{font-size:36px;line-height:1.2}.h{font-weight:600;font-size:47px;line-height:1.2;letter-spacing:-.5px}
+.boas{position:absolute;left:652px;top:1125px;font:400 92px/1 "La Belle Aurore";transform:rotate(-8deg);white-space:nowrap;color:#874814}
 </style>
-<svg width="0" height="0" style="position:absolute"><filter id="gasto" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="3" seed="7" result="n"/><feTurbulence type="fractalNoise" baseFrequency=".009" numOctaves="2" seed="4" result="g"/><feComposite in="n" in2="g" operator="arithmetic" k2="1" k3=".9" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -14 0 0 0 12.1" result="k"/><feComposite in="SourceGraphic" in2="k" operator="in"/></filter></svg>
-<div class="titulo"><small>HORÁRIO DE<br>FUNCIONAMENTO</small><b>FIM</b><b>DE</b><b>ANO</b></div>
+<svg width="0" height="0" style="position:absolute"><filter id="gasto" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="115%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" seed="7" result="n"/><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="11" result="g"/><feComposite in="n" in2="g" operator="arithmetic" k2="1" k3=".9" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -14 0 0 0 10.9" result="k"/><feComposite in="SourceGraphic" in2="k" operator="in"/></filter></svg>
+<div class="titulo"><small>HORÁRIO DE<br>FUNCIONAMENTO</small><div><b>FIM</b><b>DE</b><b>ANO</b></div></div>
 <div class="marca"><img src="../../identidade/logo-itamar-3d-transparente.png" alt="Itamar Supermercado">
-<div class="ig"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#5A2A0C"/><g fill="none" stroke="#F3E3CC" stroke-width="2.4"><rect x="7" y="7" width="18" height="18" rx="5.5"/><circle cx="16" cy="16" r="4.3"/></g><circle cx="21.2" cy="10.8" r="1.4" fill="#F3E3CC"/></svg>@itamarsupermercado</div></div>
-<div class="cartao">
-<div class="d" style="top:72px"><p class="dia">Quinta-feira</p><p class="h">das 7h às 18h</p></div>
-<div class="d" style="top:246px"><p class="dia">Sexta-feira</p><p class="h">Fechado</p></div>
-<div class="d" style="top:420px"><p class="dia">Sábado e domingo</p><p class="h">Horário normal</p></div>
-<div class="boas">Boas<br>&nbsp;&nbsp;Festas!</div>
-</div></html>
+<div class="ig"><svg width="44" height="44" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#5F2E0C"/><g fill="none" stroke="#F3E8D8" stroke-width="2.4"><rect x="7" y="7" width="18" height="18" rx="5.5"/><circle cx="16" cy="16" r="4.3"/></g><circle cx="21.2" cy="10.8" r="1.4" fill="#F3E8D8"/></svg>@itamarsupermercado</div></div>
+<div class="d" style="top:618px"><p class="dia">Quinta-feira</p><p class="h">das 7h às 18h</p></div>
+<div class="d" style="top:754px"><p class="dia">Sexta-feira</p><p class="h">Fechado</p></div>
+<div class="d" style="top:890px"><p class="dia">Sábado e domingo</p><p class="h">Horário normal</p></div>
+<div class="boas">Boas<br>&nbsp;Festas!</div>
+<img class="relogio" src="relogio.png" alt="">
+</html>
